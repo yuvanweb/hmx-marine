@@ -1,0 +1,16 @@
+# ── Sensitive / credentials ───────────────────────────────────────────────
+dblive.txt
+db.sql
+*.sql
+
+# ── Claude AI session data ─────────────────────────────────────────────────
+.claude/
+
+# ── Root-level binary duplicates (canonical copies live in docs/brand-assets/)
+HMX_Marine_Shipbuilding_Brochure_Updated.pdf
+logo.jpeg
+
+# ── OS noise ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,144 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use App\Enums\ClientRole;
+use App\Enums\InquiryStatus;
+use App\Enums\Urgency;
+use App\Mail\RfqAlertMail;
+use App\Mail\RfqReceivedMail;
+use App\Mail\RfqStatusUpdateMail;
+use App\Models\Inquiry;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+use Illuminate\Mail\Mailable;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
+use Throwable;
+
+/**
+ * Verifies the .env SMTP settings by sending immediately (no queue).
+ * Nothing is written to the database: --templates uses an unsaved sample RFQ.
+ */
+#[Signature('hmx:mail-test {to : Recipient address} {--templates : Also send the 3 RFQ email templates with sample data}')]
+#[Description('Send a test email through the configured mailer and diagnose SMTP problems')]
+class MailTestCommand extends Command
+{
+    public function handle(): int
+    {
+        $to = (string) $this->argument('to');
+        if (Validator::make(['to' => $to], ['to' => 'required|email'])->fails()) {
+            $this->error("“{$to}” is not a valid email address.");
+
+            return self::INVALID;
+        }
+
+        $mailer = (string) config('mail.default');
+        $this->printConfig($mailer);
+
+        if (in_array($mailer, ['log', 'array'], true)) {
+            $this->warn("MAIL_MAILER={$mailer}: nothing leaves this server ("
+                .($mailer === 'log' ? 'messages are written to storage/logs/laravel.log' : 'messages are discarded').').');
+            $this->warn('Set MAIL_MAILER=smtp in .env, then run: php artisan config:clear');
+        }
+
+        $messages = ['Connection test' => fn (): Mailable => $this->plainTest()];
+        if ($this->option('templates')) {
+            $sample = $this->sampleInquiry($to);
+            $messages['Client ticket confirmation'] = fn (): Mailable => new RfqReceivedMail($sample);
+            $messages['Internal RFQ alert'] = fn (): Mailable => new RfqAlertMail($sample);
+            $messages['Client status update'] = fn (): Mailable => new RfqStatusUpdateMail($sample, InquiryStatus::QuotationSent);
+        }
+
+        foreach ($messages as $label => $make) {
+            try {
+                Mail::to($to)->sendNow($make());
+                $this->info("✓ {$label} sent to {$to}");
+            } catch (Throwable $e) {
+                $this->error("✗ {$label} failed: ".$e->getMessage());
+                $this->line('  '.$this->diagnose($e->getMessage()));
+
+                return self::FAILURE;
+            }
+        }
+
+        if (! in_array($mailer, ['log', 'array'], true)) {
+            $this->newLine();
+            $this->line('Accepted by the mail server. If nothing arrives within a few minutes, check the spam folder and');
+            $this->line('that the hmxmarine.com DNS has SPF/DKIM records for this provider.');
+        }
+
+        return self::SUCCESS;
+    }
+
+    private function printConfig(string $mailer): void
+    {
+        // For log/array, still show the SMTP values from .env so they can be checked before switching.
+        $c = (array) config('mail.mailers.'.(in_array($mailer, ['log', 'array'], true) ? 'smtp' : $mailer), []);
+        $password = (string) ($c['password'] ?? '');
+
+        $this->table(['Setting', 'Value'], [
+            ['MAIL_MAILER', $mailer],
+            ['MAIL_HOST', (string) ($c['host'] ?? '—')],
+            ['MAIL_PORT', (string) ($c['port'] ?? '—')],
+            ['MAIL_SCHEME', (string) ($c['scheme'] ?? 'auto ('.((int) ($c['port'] ?? 0) === 465 ? 'SSL' : 'STARTTLS').')')],
+            ['MAIL_USERNAME', (string) ($c['username'] ?? '') ?: '(empty)'],
+            ['MAIL_PASSWORD', $password === '' ? '(empty)' : str_repeat('•', 8).' ('.strlen($password).' chars)'],
+            ['MAIL_FROM', config('mail.from.name').' <'.config('mail.from.address').'>'],
+        ]);
+    }
+
+    private function plainTest(): Mailable
+    {
+        return new class extends Mailable
+        {
+            public function build(): self
+            {
+                return $this->subject('HMX Marine — SMTP test')
+                    ->html('<p>This is a test message from the HMX Marine CMS.</p><p>Outgoing mail is configured correctly.</p>');
+            }
+        };
+    }
+
+    private function sampleInquiry(string $to): Inquiry
+    {
+        $inquiry = new Inquiry;
+        $inquiry->forceFill([
+            'ticket_id' => 'HMX-'.now()->format('Y').'-TEST',
+            'contact_name' => 'Mail Test',
+            'role' => ClientRole::ChiefEngineer,
+            'company' => 'Sample data — not a real RFQ',
+            'email' => $to,
+            'phone' => '+971 00 000 0000',
+            'vessel_name' => 'TEST VESSEL',
+            'imo_number' => null,
+            'port_of_call' => 'Jebel Ali',
+            'eta' => now()->addDays(3),
+            'urgency' => Urgency::Standard,
+            'category' => 'Marine Electrical & Automation',
+            'message' => 'Sample RFQ generated by php artisan hmx:mail-test. No action required.',
+            'status' => InquiryStatus::QuotationSent,
+            'source' => 'mail-test',
+            'items' => [],
+        ]);
+        $inquiry->created_at = now();
+
+        return $inquiry;
+    }
+
+    private function diagnose(string $message): string
+    {
+        $m = strtolower($message);
+
+        return match (true) {
+            str_contains($m, '535') || str_contains($m, 'authentication') || str_contains($m, 'username and password') => 'Login rejected: check MAIL_USERNAME / MAIL_PASSWORD. Gmail/Google Workspace needs an App Password; Microsoft 365 needs SMTP AUTH enabled for the mailbox.',
+            str_contains($m, 'certificate') || str_contains($m, 'ssl') || str_contains($m, 'tls') || str_contains($m, 'crypto') => 'TLS problem: use port 587 for STARTTLS or 465 for SSL, leave MAIL_SCHEME=null, and make sure MAIL_HOST matches the server certificate name.',
+            str_contains($m, 'timed out') || str_contains($m, 'connection refused') || str_contains($m, 'unable to connect') || str_contains($m, 'getaddrinfo') || str_contains($m, 'connection could not be established') => 'Cannot reach the mail server: check MAIL_HOST / MAIL_PORT, and that the hosting firewall allows outbound SMTP (some hosts block 25/465/587).',
+            str_contains($m, '550') || str_contains($m, '553') || str_contains($m, '554') || str_contains($m, 'sender') || str_contains($m, 'not allowed') => 'Sender refused: MAIL_FROM_ADDRESS must be the SMTP mailbox or an alias it may send as.',
+            default => 'Check the MAIL_* values in .env and run php artisan config:clear after every change.',
+        };
+    }
+}

@@ -1,0 +1,25 @@
+name: portfolio
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: portfolio_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: portfolio
+      MYSQL_USER: portfolio
+      MYSQL_PASSWORD: portfolio_secret
+      MYSQL_ROOT_PASSWORD: portfolio_root
+    ports:
+      # 3306 on this host belongs to another project — keep HMX on 3310.
+      - "127.0.0.1:3310:3306"
+    volumes:
+      - portfolio_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pportfolio_root"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  portfolio_mysql_data:

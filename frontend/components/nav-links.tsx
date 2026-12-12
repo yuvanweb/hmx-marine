@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import type { NavItem } from "@/lib/types";
+import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+
+function useIsActive() {
+  const pathname = usePathname();
+  return (path: string) => (path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`));
+}
+
+export function DesktopNav({ items }: { items: NavItem[] }) {
+  const isActive = useIsActive();
+
+  return (
+    <ul className="hidden items-stretch lg:flex">
+      {items.map((item) => {
+        const active = isActive(item.path);
+        return (
+          <li key={item.slug} className="flex">
+            <Link
+              href={item.path}
+              aria-current={active ? "page" : undefined}
+              className={`relative flex items-center px-3 font-display text-[15px] font-semibold tracking-wide transition-colors xl:px-4 ${
+                active ? "text-navy" : "text-steel hover:text-navy"
+              }`}
+            >
+              {item.label}
+              <span
+                aria-hidden
+                className={`absolute inset-x-3 bottom-0 h-[3px] xl:inset-x-4 ${active ? "bg-signal" : "bg-transparent"}`}
+              />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+type MobileProps = {
+  items: NavItem[];
+  phoneHref: string;
+  phoneDisplay: string;
+  whatsappHref: string | null;
+};
+
+export function MobileNav({ items, phoneHref, phoneDisplay, whatsappHref }: MobileProps) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = useIsActive();
+  const button = useRef<HTMLButtonElement>(null);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  // Close the drawer after navigation (state adjustment during render, no effect).
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <div className="lg:hidden">
+      <button
+        ref={button}
+        type="button"
+        className="flex size-11 items-center justify-center border border-line-strong text-navy"
+        aria-expanded={open}
+        aria-controls="mobile-nav"
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
+      </button>
+
+      <div
+        id="mobile-nav"
+        hidden={!open}
+        className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 overflow-y-auto border-t border-line bg-white"
+      >
+        <nav aria-label="Mobile" className="wrap py-4">
+          <ul className="divide-y divide-line border-b border-line">
+            {items.map((item) => {
+              const active = isActive(item.path);
+              return (
+                <li key={item.slug}>
+                  <Link
+                    href={item.path}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-between py-4 font-display text-lg font-semibold ${active ? "text-navy" : "text-slate"}`}
+                  >
+                    {item.label}
+                    {active && <span aria-hidden className="h-2 w-2 bg-signal" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 grid gap-3">
+            <a href={phoneHref} className="btn btn-signal">
+              <PhoneIcon size={18} /> Call {phoneDisplay}
+            </a>
+            {whatsappHref && (
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+                <WhatsAppIcon size={18} /> WhatsApp the port desk
+              </a>
+            )}
+          </div>
+        </nav>
+      </div>
+    </div>
+  );
+}

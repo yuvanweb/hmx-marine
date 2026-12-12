@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* HMX palette — see CLAUDE.md §3 (contrast-checked). */
+@theme {
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --font-display: 'Barlow', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+    --color-navy: #0b1f3a;
+    --color-navy-deep: #07162a;
+    --color-navy-line: #1d3557;
+    --color-slate: #1e293b;
+    --color-steel: #64748b;
+    --color-steel-light: #94a3b8;
+    --color-hairline: #e2e8f0;
+    --color-rule: #cbd5e1;
+    --color-surface: #f8fafc;
+    --color-signal: #ed9936;
+    --color-signal-hover: #f2ad5c;
+    --color-ink: #9a5208;
+    --color-hull: #0a4222;
+    --color-alert: #b42318;
+}
+
+@layer base {
+    html { -webkit-font-smoothing: antialiased; }
+    body { @apply bg-surface text-slate; font-size: 14px; }
+    h1, h2, h3 { @apply font-display text-navy; font-weight: 700; letter-spacing: -0.01em; }
+    :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+}
+
+@layer components {
+    .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-ink; }
+
+    .card { @apply border border-hairline bg-white; }
+    .card-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-3; }
+    .card-head h2 { @apply text-base; }
+    .card-body { @apply p-5; }
+
+    .label { @apply mb-1 block text-[12px] font-semibold uppercase tracking-wide text-steel; }
+    .input {
+        @apply block w-full border border-rule bg-white px-3 py-2 text-[14px] text-navy placeholder:text-steel-light
+               focus:border-navy focus:outline-none focus:ring-2 focus:ring-signal/40;
+    }
+    .input-error { @apply border-alert; }
+    .help { @apply mt-1 text-[12px] text-steel; }
+    .error { @apply mt-1 text-[12px] font-medium text-alert; }
+    .check { @apply h-4 w-4 border-rule accent-navy; }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 border px-4 py-2 text-[13px] font-semibold
+               transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    /* Orange carries navy text (7.24:1) — never white. */
+    .btn-signal { @apply border-signal bg-signal text-navy hover:bg-signal-hover; }
+    .btn-navy { @apply border-navy bg-navy text-white hover:bg-slate; }
+    .btn-ghost { @apply border-rule bg-white text-navy hover:border-navy; }
+    .btn-danger { @apply border-alert/40 bg-white text-alert hover:bg-alert hover:text-white; }
+    .btn-sm { @apply px-2.5 py-1 text-[12px]; }
+
+    .table { @apply w-full border-collapse text-left text-[13px]; }
+    .table th { @apply border-b border-rule bg-surface px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-steel; }
+    .table td { @apply border-b border-hairline px-3 py-2.5 align-top; }
+    .table tr:hover td { @apply bg-surface/60; }
+
+    .badge { @apply inline-flex items-center gap-1 border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap; }
+    .badge-urgent { @apply border-navy bg-navy text-signal; }
+    .badge-muted { @apply border-rule bg-surface text-steel; }
+    .badge-ok { @apply border-hull/30 bg-white text-hull; }
+
+    .nav-link { @apply flex items-center justify-between border-l-2 border-transparent px-5 py-2 text-[13px] text-steel-light hover:bg-navy-line/40 hover:text-white; }
+    .nav-link[aria-current='page'] { @apply border-signal bg-navy-line/60 text-white; }
+
+    .dropzone { @apply flex cursor-pointer flex-col items-center justify-center gap-1 border-2 border-dashed border-rule bg-surface px-4 py-6 text-center text-steel transition-colors; }
+    .dropzone.is-over { @apply border-signal bg-signal/10 text-navy; }
+}
