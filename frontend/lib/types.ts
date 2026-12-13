@@ -48,6 +48,9 @@ export interface Settings {
   site_url: string;
   site_name: string;
   default_meta_description: string;
+  theme_primary_navy?: string | null;
+  theme_accent_orange?: string | null;
+  theme_hull_green?: string | null;
 }
 
 export interface NavItem {

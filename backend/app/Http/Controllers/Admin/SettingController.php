@@ -18,6 +18,7 @@ class SettingController extends Controller
         'company' => 'Company & Port Desk',
         'notifications' => 'RFQ Notifications',
         'seo' => 'SEO Defaults',
+        'theme' => 'Brand & Theme Colours',
     ];
 
     public function edit(): View

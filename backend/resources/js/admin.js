@@ -147,6 +147,34 @@ function initCharCounters() {
     });
 }
 
+function initColorPickers() {
+    document.querySelectorAll('[data-color-picker]').forEach((wrap) => {
+        const colorInput = wrap.querySelector('input[type="color"]');
+        const hexInput = wrap.querySelector('[data-hex-mirror]');
+        const preview = wrap.querySelector('[data-color-preview]');
+        if (!colorInput || !hexInput) return;
+
+        const apply = (hex) => {
+            if (preview) preview.style.background = hex;
+            if (colorInput.value !== hex) colorInput.value = hex;
+            if (hexInput.value !== hex) hexInput.value = hex.toUpperCase();
+        };
+
+        // Native picker → sync text + preview
+        colorInput.addEventListener('input', () => apply(colorInput.value));
+
+        // Manual hex typing → sync picker + preview when value is a valid 6-char hex
+        hexInput.addEventListener('input', () => {
+            let val = hexInput.value.trim();
+            if (!val.startsWith('#')) val = '#' + val;
+            if (/^#[0-9A-Fa-f]{6}$/.test(val)) apply(val.toLowerCase());
+        });
+
+        // Uppercase display on initial load
+        hexInput.value = hexInput.value.toUpperCase();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initDropzones();
     initSortable();
@@ -154,4 +182,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initRepeaters();
     initWhatsAppPicker();
     initCharCounters();
+    initColorPickers();
 });

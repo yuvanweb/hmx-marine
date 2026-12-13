@@ -37,6 +37,7 @@ final class PageContentService
         'office_location', 'service_area', 'port_desk_hours',
         'whatsapp_enabled', 'whatsapp_phone_number', 'whatsapp_default_message', 'whatsapp_button_label',
         'site_url', 'site_name', 'default_meta_description',
+        'theme_primary_navy', 'theme_accent_orange', 'theme_hull_green',
     ];
 
     /** @return array<string, mixed> */

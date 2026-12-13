@@ -40,6 +40,7 @@ class SettingsRequest extends FormRequest
                 'phone' => ['required', 'digits_between:7,15'],
                 'url' => ['required', 'url:https,http', 'max:255'],
                 'text' => ['nullable', 'string', 'max:1000'],
+                'color' => ['required', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
                 default => ['nullable', 'string', 'max:255'],
             };
         }

@@ -29,6 +29,35 @@
                             @case('phone')
                                 <x-admin.field :name="$name" :label="$s->label" :value="$s->value" :help="$s->help ?? 'International format, digits only — e.g. 971568177357. Spaces and + are removed on save.'" />
                                 @break
+                            @case('color')
+                                @php
+                                    $colorId = 'f_'.preg_replace('/[^a-z0-9_]+/i', '_', $name);
+                                    $colorDotted = trim(str_replace(['[', ']'], ['.', ''], $name), '.');
+                                    $colorCurrent = old($colorDotted, $s->value) ?? '#000000';
+                                    $colorHasError = $errors->has($colorDotted);
+                                @endphp
+                                <div>
+                                    <label class="label" for="{{ $colorId }}">{{ $s->label }}</label>
+                                    <div class="color-picker-wrap" data-color-picker>
+                                        <input type="color"
+                                               id="{{ $colorId }}"
+                                               name="{{ $name }}"
+                                               value="{{ $colorCurrent }}"
+                                               class="color-swatch @if ($colorHasError) ring-2 ring-alert @endif"
+                                               aria-label="{{ $s->label }} colour picker">
+                                        <input type="text"
+                                               class="color-hex @if ($colorHasError) input-error @endif"
+                                               value="{{ $colorCurrent }}"
+                                               placeholder="#rrggbb"
+                                               maxlength="7"
+                                               aria-label="{{ $s->label }} hex value"
+                                               data-hex-mirror>
+                                        <span class="color-preview" data-color-preview style="background:{{ $colorCurrent }}"></span>
+                                    </div>
+                                    @if ($s->help)<p class="help">{{ $s->help }}</p>@endif
+                                    @error($colorDotted)<p class="error">{{ $message }}</p>@enderror
+                                </div>
+                                @break
                             @default
                                 <x-admin.field :name="$name" :label="$s->label" :type="in_array($s->type, ['email', 'url'], true) ? $s->type : 'text'" :value="$s->value" :help="$s->help" />
                         @endswitch

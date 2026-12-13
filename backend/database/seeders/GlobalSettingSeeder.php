@@ -36,6 +36,11 @@ class GlobalSettingSeeder extends Seeder
             ['seo', 'site_url', 'https://hmxmarine.com', 'url', 'Canonical site URL'],
             ['seo', 'site_name', 'HMX Marine', 'string', 'Site name (OG / JSON-LD)'],
             ['seo', 'default_meta_description', 'HMX Marine (Humaex Shipping Services LLC) — marine electrical & automation, Pre-AMSA / Pre-USCG vessel inspection, and marine spare parts & ship stores for UAE and global ports.', 'text', 'Fallback meta description'],
+
+            // Theme colours
+            ['theme', 'theme_primary_navy', '#0b1f3a', 'color', 'Primary navy (backgrounds, headers, footers)'],
+            ['theme', 'theme_accent_orange', '#ed9936', 'color', 'Signal orange (CTAs, accents, urgent port calls)'],
+            ['theme', 'theme_hull_green', '#0a4222', 'color', 'Hull green (compliance marks, logo — light surfaces only)'],
         ];
 
         foreach ($settings as $i => [$group, $key, $value, $type, $label]) {

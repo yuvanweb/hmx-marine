@@ -76,4 +76,30 @@
 
     .dropzone { @apply flex cursor-pointer flex-col items-center justify-center gap-1 border-2 border-dashed border-rule bg-surface px-4 py-6 text-center text-steel transition-colors; }
     .dropzone.is-over { @apply border-signal bg-signal/10 text-navy; }
+
+    /* Colour picker control — native swatch + hex text + live preview swatch */
+    .color-picker-wrap {
+        @apply flex items-center gap-2 border border-rule bg-white px-2 py-1.5;
+    }
+    .color-swatch {
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        border: none;
+        cursor: pointer;
+        background: none;
+        flex-shrink: 0;
+    }
+    .color-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-swatch::-webkit-color-swatch { border: 1px solid var(--color-rule); }
+    .color-swatch::-moz-color-swatch { border: 1px solid var(--color-rule); }
+    .color-hex {
+        @apply flex-1 font-mono text-[13px] text-navy focus:outline-none;
+        background: transparent;
+        border: none;
+        min-width: 0;
+    }
+    .color-preview {
+        @apply h-7 w-7 flex-shrink-0 border border-rule;
+    }
 }

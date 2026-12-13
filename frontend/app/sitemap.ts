@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getSite, getSitemap } from "@/lib/api";
 
+export const dynamic = "force-static";
+
 const PRIORITY: Record<string, number> = {
   "/": 1,
   "/electrical-automation": 0.9,

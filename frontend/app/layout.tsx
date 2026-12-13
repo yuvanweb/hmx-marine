@@ -1,3 +1,4 @@
+import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { Barlow, Inter } from "next/font/google";
 import { JsonLd } from "@/components/blocks";
@@ -37,8 +38,15 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const site = await getSite();
 
+  const { theme_primary_navy, theme_accent_orange, theme_hull_green } = site.settings;
+  const themeVars = {
+    ...(theme_primary_navy ? { "--color-navy": theme_primary_navy, "--color-navy-deep": theme_primary_navy } : {}),
+    ...(theme_accent_orange ? { "--color-signal": theme_accent_orange } : {}),
+    ...(theme_hull_green ? { "--color-hull": theme_hull_green } : {}),
+  } as React.CSSProperties;
+
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`} style={themeVars}>
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <SiteHeader site={site} />
         <main id="main" className="flex-1">
