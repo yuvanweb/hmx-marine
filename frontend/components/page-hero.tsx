@@ -4,6 +4,7 @@ import type { Page } from "@/lib/types";
 import { Backdrop } from "./backdrop";
 import { CmsImage } from "./cms-image";
 import { LineDiagram } from "./line-diagram";
+import type { MarineVariant } from "./marine-backdrop";
 
 export type Crumb = { label: string; path: string };
 
@@ -15,6 +16,7 @@ type Props = {
   footer?: ReactNode;
   /** Page-specific animated graphic, shown when the CMS has no foreground hero photo. */
   graphic?: ReactNode;
+  marineVariant?: MarineVariant;
   compact?: boolean;
 };
 
@@ -32,7 +34,7 @@ export function PageHero({ page, crumbs, actions, footer, graphic, compact = fal
           compact ? "" : "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]"
         }`}
       >
-        <div className="max-w-2xl">
+        <div className="hmx-hero-enter max-w-2xl">
           {crumbs && crumbs.length > 0 && (
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-2 text-[13px] text-steel-light">
@@ -63,7 +65,7 @@ export function PageHero({ page, crumbs, actions, footer, graphic, compact = fal
         </div>
 
         {!compact && (
-          <div className="relative hidden aspect-[4/3] w-full sm:block lg:aspect-auto lg:h-full lg:min-h-[22rem]">
+          <div className="hmx-hero-enter-delay relative aspect-[16/9] max-h-56 w-full sm:aspect-[4/3] sm:max-h-none lg:aspect-auto lg:h-full lg:min-h-[22rem]">
             {page.hero ? (
               <figure className="absolute inset-0 border border-white/15 bg-navy-deep">
                 <CmsImage image={page.hero} fill preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
@@ -72,7 +74,7 @@ export function PageHero({ page, crumbs, actions, footer, graphic, compact = fal
                 )}
               </figure>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center border border-white/10 bg-navy-deep/55 p-6 backdrop-blur-[2px]">
+              <div className="absolute inset-0 flex items-center justify-center border border-white/10 bg-navy-deep/70 p-6">
                 {graphic ?? <LineDiagram className="h-full max-h-80 w-full" />}
               </div>
             )}

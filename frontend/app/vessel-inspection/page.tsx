@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ComplianceStrip, CtaBand, DocumentLink, JsonLd, rfqHref, SectionHeading, WorkflowSteps } from "@/components/blocks";
 import { RadarSweep } from "@/components/graphics";
 import { ArrowRightIcon, DownloadIcon } from "@/components/icons";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { ServiceRow } from "@/components/service-row";
 import { getPage, getSite } from "@/lib/api";
@@ -33,6 +34,7 @@ export default async function VesselInspectionPage() {
       <PageHero
         page={page}
         crumbs={crumbs}
+        marineVariant="sonar"
         graphic={<RadarSweep className="h-full max-h-80 w-full" />}
         actions={
           <>
@@ -51,8 +53,9 @@ export default async function VesselInspectionPage() {
       {services.length > 0 && <JsonLd data={serviceListLd(s, page.path, services)} />}
 
       {services.length > 0 && (
-        <section aria-labelledby="inspection-services" className="bg-white">
-          <div className="wrap py-16 lg:py-20">
+        <section aria-labelledby="inspection-services" className="relative overflow-hidden bg-white">
+          <MarineBackdrop variant="sonar" tone="light" />
+          <div className="wrap relative py-16 lg:py-20">
             <SectionHeading
               id="inspection-services"
               eyebrow={related.division?.name ?? "Inspection & survey"}
@@ -71,7 +74,7 @@ export default async function VesselInspectionPage() {
 
       {checklist && (
         <section aria-labelledby="checklist-title" className="border-t border-line bg-mist">
-          <div className="wrap grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+          <div data-reveal className="wrap grid gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
             <div>
               <p className="eyebrow">Before arrival</p>
               <h2 id="checklist-title" className="mt-2 text-3xl">
@@ -79,7 +82,7 @@ export default async function VesselInspectionPage() {
               </h2>
               {text(checklistSec, "text") && <p className="mt-3 text-steel">{text(checklistSec, "text")}</p>}
             </div>
-            <div className="space-y-3">
+            <div data-reveal-stagger className="space-y-3">
               {page.documents.map((d) => (
                 <DocumentLink key={d.id} doc={d} />
               ))}

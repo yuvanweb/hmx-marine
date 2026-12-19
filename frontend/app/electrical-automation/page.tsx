@@ -4,6 +4,7 @@ import { CtaBand, DocumentLink, JsonLd, rfqHref, SectionHeading } from "@/compon
 import { Backdrop } from "@/components/backdrop";
 import { CmsImage } from "@/components/cms-image";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { ServiceRow } from "@/components/service-row";
 import { getPage, getSite } from "@/lib/api";
@@ -50,6 +51,7 @@ export default async function ElectricalAutomationPage() {
       <PageHero
         page={page}
         crumbs={crumbs}
+        marineVariant="telemetry"
         actions={
           <>
             <a href="#in-service" className="btn btn-signal">
@@ -65,8 +67,9 @@ export default async function ElectricalAutomationPage() {
       {all.length > 0 && <JsonLd data={serviceListLd(s, page.path, all)} />}
 
       {inService.length > 0 && (
-        <section id="in-service" aria-labelledby="in-service-title" className="scroll-mt-24 bg-white">
-          <div className="wrap py-16 lg:py-20">
+        <section id="in-service" aria-labelledby="in-service-title" className="relative scroll-mt-24 overflow-hidden bg-white">
+          <MarineBackdrop variant="telemetry" tone="light" />
+          <div className="wrap relative py-16 lg:py-20">
             <SectionHeading
               id="in-service-title"
               eyebrow={`Track 01 · ${inService.length} systems`}
@@ -74,12 +77,12 @@ export default async function ElectricalAutomationPage() {
               text={text(ins, "text")}
             />
 
-            <nav aria-label="Shipboard systems" className="mt-8 flex flex-wrap gap-2">
+            <nav aria-label="Shipboard systems" className="-mx-5 mt-8 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {groupBySystem(inService).map(([group, items]) => (
                 <a
                   key={group}
                   href={`#${items[0].slug}`}
-                  className="border border-line-strong px-3 py-1.5 text-[13px] font-medium text-navy hover:border-navy"
+                  className="shrink-0 whitespace-nowrap border border-line-strong px-3 py-1.5 text-[13px] font-medium text-navy transition-colors hover:border-navy hover:bg-mist"
                 >
                   {group}
                 </a>
@@ -157,6 +160,7 @@ export default async function ElectricalAutomationPage() {
 
       <section aria-labelledby="brief-title" className="relative isolate overflow-hidden bg-navy text-white">
         <Backdrop image={page.backgrounds?.[2]} tone="band" />
+        <MarineBackdrop variant="telemetry" tone="navy" />
         <div aria-hidden className="grid-lines absolute inset-0" />
         <div data-reveal className="wrap relative grid gap-10 py-16 lg:grid-cols-2 lg:py-20">
           <div>
@@ -175,7 +179,7 @@ export default async function ElectricalAutomationPage() {
             {briefItems.length > 0 && (
               <div className="border border-white/15 bg-navy-deep/60 p-6">
                 <h3 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">Send us with the brief</h3>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <ul data-reveal-stagger className="mt-4 grid gap-3 sm:grid-cols-2">
                   {briefItems.map((item) => (
                     <li key={item} className="flex gap-3 text-sm text-steel-light">
                       <CheckIcon size={18} className="shrink-0 text-signal" />

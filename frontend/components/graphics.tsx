@@ -109,7 +109,7 @@ export function SupplyRoute({ className = "" }: { className?: string }) {
 export function CompassRose({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 340 340" className={className} fill="none" aria-hidden focusable={false}>
-      <g stroke="currentColor" className="text-white/30" strokeWidth="1.25">
+      <g stroke="currentColor" className="hmx-compass-ring text-white/30" strokeWidth="1.25">
         <circle cx={170} cy={170} r={150} />
         <circle cx={170} cy={170} r={118} strokeDasharray="2 6" />
         {Array.from({ length: 72 }, (_, i) => {

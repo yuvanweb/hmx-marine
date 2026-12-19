@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/blocks";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { PortClock } from "@/components/port-clock";
 import { RfqForm, RfqFormFallback } from "@/components/rfq-form";
@@ -25,12 +26,13 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero page={page} crumbs={crumbs} compact />
+      <PageHero page={page} crumbs={crumbs} marineVariant="harbor" compact />
       <JsonLd data={breadcrumbLd(s, crumbs)} />
 
-      <section className="bg-mist">
-        <div className="wrap grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:py-16">
-          <div id="rfq" className="scroll-mt-24">
+      <section className="relative overflow-hidden bg-mist">
+        <MarineBackdrop variant="harbor" tone="light" />
+        <div className="wrap relative grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:py-16">
+          <div data-reveal id="rfq" className="scroll-mt-24">
             <h2 className="mb-5 text-3xl">{text(section(sec, "form"), "title", "Maritime RFQ")}</h2>
             {options ? (
               <Suspense fallback={<RfqFormFallback phoneHref={telHref(s.company_phone)} phoneDisplay={s.company_phone_display} email={s.company_email} />}>
@@ -41,7 +43,7 @@ export default async function ContactPage() {
             )}
           </div>
 
-          <aside aria-labelledby="desk-title" className="space-y-6 lg:pt-14">
+          <aside data-reveal-stagger aria-labelledby="desk-title" className="space-y-6 lg:pt-14">
             <div className="border border-line-strong bg-navy text-white">
               <div className="border-b border-white/10 p-6">
                 <p className="eyebrow-dark">{s.port_desk_hours}</p>

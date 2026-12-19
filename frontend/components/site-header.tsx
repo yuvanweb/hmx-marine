@@ -5,6 +5,7 @@ import type { SiteData } from "@/lib/types";
 import { ClockIcon, MailIcon, PhoneIcon } from "./icons";
 import { DesktopNav, MobileNav } from "./nav-links";
 import { PortClock } from "./port-clock";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader({ site }: { site: SiteData }) {
   const s = site.settings;
@@ -43,12 +44,14 @@ export function SiteHeader({ site }: { site: SiteData }) {
       <header className="sticky top-0 z-50 border-b border-line bg-white">
         <nav aria-label="Main" className="wrap flex h-[var(--header-h)] items-stretch justify-between gap-4">
           <Link href="/" className="flex shrink-0 items-center" aria-label={`${s.company_brand} — home`}>
-            <Image src="/brand/hmx-marine-logo.png" alt={s.company_brand} width={772} height={353} className="h-11 w-auto" preload unoptimized />
+            <Image src="/brand/hmx-marine-logo.png" alt={s.company_brand} width={772} height={353} className="hmx-logo-light h-11 w-auto" preload unoptimized />
+            <Image src="/brand/hmx-marine-logo-reversed.png" alt={s.company_brand} width={772} height={353} className="hmx-logo-dark hidden h-11 w-auto" preload unoptimized />
           </Link>
 
           <DesktopNav items={site.navigation} />
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             <a href={phone} className="btn btn-signal hidden px-4 sm:inline-flex">
               <PhoneIcon size={18} />
               <span className="hidden xl:inline">24/7</span> {s.company_phone_display}

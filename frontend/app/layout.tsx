@@ -46,7 +46,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   } as React.CSSProperties;
 
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`} style={themeVars}>
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`} style={themeVars} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("hmx-theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.style.colorScheme="light";}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <SiteHeader site={site} />
         <main id="main" className="flex-1">

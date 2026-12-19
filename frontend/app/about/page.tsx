@@ -4,6 +4,7 @@ import { ComplianceStrip, CtaBand, JsonLd, SectionHeading, WorkflowSteps } from 
 import { Gallery } from "@/components/gallery";
 import { CompassRose } from "@/components/graphics";
 import { ArrowRightIcon, CheckIcon } from "@/components/icons";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { getPage, getSite } from "@/lib/api";
 import { list, rows, section, text } from "@/lib/content";
@@ -30,7 +31,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero page={page} crumbs={crumbs} graphic={<CompassRose className="h-full max-h-80 w-full" />} />
+      <PageHero page={page} crumbs={crumbs} marineVariant="compass" graphic={<CompassRose className="h-full max-h-80 w-full" />} />
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />
 
       {pillars.length > 0 && (
@@ -51,11 +52,13 @@ export default async function AboutPage() {
       )}
 
       {(text(leadership, "title") || roles.length > 0) && (
-        <section aria-labelledby="leadership-title" className="border-t border-line bg-mist">
-          <div className="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-20">
+        <section aria-labelledby="leadership-title" className="relative overflow-hidden border-t border-line bg-mist">
+          <MarineBackdrop variant="compass" tone="light" />
+          <div className="wrap relative grid gap-10 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-20">
             <SectionHeading id="leadership-title" eyebrow="Leadership" title={text(leadership, "title", "Leadership")} text={text(leadership, "text")} />
             {roles.length > 0 && (
-              <table className="w-full border-collapse border border-line-strong bg-white text-left text-sm">
+              <div data-reveal className="overflow-x-auto border border-line-strong bg-white">
+                <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
                 <caption className="sr-only">Technical leadership roles and focus areas</caption>
                 <thead className="bg-navy text-white">
                   <tr>
@@ -77,7 +80,8 @@ export default async function AboutPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+                </table>
+              </div>
             )}
           </div>
         </section>
@@ -111,7 +115,7 @@ export default async function AboutPage() {
         <section aria-labelledby="about-divisions" className="bg-white">
           <div className="wrap py-16">
             <SectionHeading id="about-divisions" eyebrow="What we do" title="Three divisions" />
-            <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
+            <ul data-reveal-stagger className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
               {related.divisions!.map((d) => (
                 <li key={d.slug} className="bg-white">
                   <Link href={`/${d.page_slug}`} className="group flex h-full flex-col p-6 hover:bg-mist">
@@ -133,7 +137,7 @@ export default async function AboutPage() {
         <section aria-labelledby="gallery-title" className="border-t border-line bg-mist">
           <div className="wrap py-16 lg:py-20">
             <SectionHeading id="gallery-title" eyebrow="Gallery" title={text(gallery, "title", "Onboard & facility")} />
-            <div className="mt-10">
+            <div data-reveal className="mt-10">
               <Gallery images={page.gallery} label={text(gallery, "title", "Onboard & facility photos")} />
             </div>
           </div>

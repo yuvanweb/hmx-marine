@@ -22,7 +22,7 @@ export function ServiceRow({
   const photos = [...(service.hero ? [service.hero] : []), ...(service.gallery ?? []).filter((g) => g.id !== service.hero?.id)];
 
   return (
-    <article id={service.slug} className="grid scroll-mt-28 gap-6 border-b border-line py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-10">
+    <article data-reveal id={service.slug} className="grid scroll-mt-28 gap-6 border-b border-line py-8 transition-colors hover:bg-mist/50 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-10">
       <div>
         <h3 className="text-xl leading-snug">{service.name}</h3>
         {service.headline && <p className="mt-1 font-medium text-navy">{service.headline}</p>}
@@ -56,7 +56,7 @@ export function ServiceRow({
         <div className="hidden lg:block" />
       )}
 
-      <div className="flex flex-row flex-wrap gap-2 lg:w-48 lg:flex-col">
+      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-row sm:flex-wrap lg:w-48 lg:flex-col">
         <Link href={rfqHref({ service: service.slug, category })} className="btn btn-navy px-4 text-sm">
           {requestLabel} <ArrowRightIcon size={16} />
         </Link>

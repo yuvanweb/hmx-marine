@@ -4,6 +4,7 @@ import { CtaBand, JsonLd, rfqHref, SectionHeading } from "@/components/blocks";
 import { Catalog } from "@/components/catalog";
 import { SupplyRoute } from "@/components/graphics";
 import { ArrowRightIcon } from "@/components/icons";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { ProductCard } from "@/components/product-card";
 import { getPage, getSite } from "@/lib/api";
@@ -31,6 +32,7 @@ export default async function SparePartsPage() {
       <PageHero
         page={page}
         crumbs={crumbs}
+        marineVariant="shipping"
         graphic={<SupplyRoute className="h-full max-h-80 w-full" />}
         actions={
           <>
@@ -54,7 +56,7 @@ export default async function SparePartsPage() {
             title={text(section(sec, "catalog"), "title", "Supply catalog")}
             text="Add items to an RFQ list, then send the list with vessel and port details — or WhatsApp a single item."
           />
-          <div className="mt-8">
+          <div data-reveal className="mt-8">
             <Catalog index={catalogIndex(products)} categories={categories}>
               {products.map((p) => (
                 <li key={p.slug} data-slug={p.slug}>
@@ -67,8 +69,9 @@ export default async function SparePartsPage() {
       </section>
 
       {(text(delivery, "title") || supply.length > 0) && (
-        <section aria-labelledby="delivery-title" className="border-t border-line bg-mist">
-          <div className="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-20">
+        <section aria-labelledby="delivery-title" className="relative overflow-hidden border-t border-line bg-mist">
+          <MarineBackdrop variant="shipping" tone="light" />
+          <div className="wrap relative grid gap-10 py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:py-20">
             <SectionHeading id="delivery-title" eyebrow="Logistics" title={text(delivery, "title", "Port delivery")} text={text(delivery, "text")} />
             {supply.length > 0 && (
               <ul data-reveal-stagger className="grid gap-px border border-line bg-line sm:grid-cols-2">

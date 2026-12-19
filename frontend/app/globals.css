@@ -73,7 +73,11 @@
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 font-display text-[15px] font-semibold tracking-wide whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 font-display text-[15px] font-semibold tracking-wide whitespace-nowrap transition duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .hmx-card {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-navy;
   }
 
   /* Orange buttons always carry navy text (7.24:1). */
@@ -164,6 +168,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -180,90 +185,126 @@
     stroke-dashoffset: -40;
   }
 }
+
 @keyframes hmx-spin {
   to {
     transform: rotate(360deg);
   }
 }
+
 @keyframes hmx-blink {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.15;
   }
 }
+
 @keyframes hmx-ping {
   0% {
     transform: scale(0.6);
     opacity: 0.9;
   }
+
   100% {
     transform: scale(2.2);
     opacity: 0;
   }
 }
+
 @keyframes hmx-blip {
+
   0%,
   8% {
     opacity: 0;
   }
+
   14%,
   60% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
   }
 }
+
 @keyframes hmx-route {
   from {
     stroke-dashoffset: 100;
   }
+
   to {
     stroke-dashoffset: 0;
   }
 }
+
 @keyframes hmx-cargo {
   0% {
     offset-distance: 0%;
     opacity: 0;
   }
+
   8%,
   88% {
     opacity: 1;
   }
+
   100% {
     offset-distance: 100%;
     opacity: 0;
   }
 }
+
 @keyframes hmx-waves {
+
   0%,
   100% {
     transform: translateX(0);
   }
+
   50% {
     transform: translateX(-8px);
   }
 }
+
 @keyframes hmx-needle {
+
   0%,
   100% {
     transform: rotate(-9deg);
   }
+
   45% {
     transform: rotate(7deg);
   }
+
   70% {
     transform: rotate(-3deg);
   }
 }
+
+@keyframes hmx-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes hmx-drift {
   from {
     transform: scale(1.02);
   }
+
   to {
     transform: scale(1.08) translateX(-1%);
   }
@@ -274,30 +315,37 @@
 .hmx-flow-bus {
   stroke-dasharray: 2 18;
 }
+
 .hmx-route {
   stroke-dasharray: 100;
   stroke-dashoffset: 0;
 }
+
 .hmx-cargo {
   offset-distance: 100%;
   offset-rotate: 0deg;
 }
+
 .hmx-sweep,
 .hmx-needle,
 .hmx-spin {
   transform-box: view-box;
 }
+
 .hmx-sweep {
   transform-origin: 200px 170px;
 }
+
 .hmx-needle {
   transform-origin: 170px 170px;
 }
+
 .hmx-spin,
 .hmx-ping {
   transform-box: fill-box;
   transform-origin: center;
 }
+
 .hmx-spin {
   transform-origin: bottom center;
 }
@@ -306,67 +354,97 @@
   .hmx-flow {
     animation: hmx-flow 1.6s linear infinite;
   }
+
   .hmx-flow-bus {
     animation: hmx-flow 2.4s linear infinite;
   }
+
   .hmx-spin {
     animation: hmx-spin 3s linear infinite;
   }
+
   .hmx-blink {
     animation: hmx-blink 2.2s ease-in-out infinite;
   }
+
   .hmx-ping {
     animation: hmx-ping 2s ease-out infinite;
   }
+
   .hmx-sweep {
     animation: hmx-spin 4.8s linear infinite;
   }
+
   .hmx-blip {
     opacity: 0;
     animation: hmx-blip 4.8s linear infinite;
   }
+
   .hmx-route {
     animation: hmx-route 6s ease-in-out infinite;
   }
+
   .hmx-cargo {
     animation: hmx-cargo 6s ease-in-out infinite;
   }
+
   .hmx-waves {
     animation: hmx-waves 5s ease-in-out infinite;
   }
+
   .hmx-needle {
     animation: hmx-needle 9s ease-in-out infinite;
   }
+
   .hmx-drift {
     animation: hmx-drift 28s ease-in-out infinite alternate;
+  }
+
+  .hmx-hero-enter {
+    animation: hmx-hero-enter 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hmx-hero-enter-delay {
+    animation: hmx-hero-enter 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+  }
+  .hmx-compass-ring {
+    transform-box: view-box;
+    transform-origin: 170px 170px;
+    animation: hmx-spin 90s linear infinite;
   }
 
   /* Reveal on scroll — only once JS (components/scroll-reveal.tsx) has marked the page ready,
      so content is never hidden if scripts fail. */
   .reveal-ready [data-reveal]:not(.is-visible),
-  .reveal-ready [data-reveal-stagger]:not(.is-visible) > * {
+  .reveal-ready [data-reveal-stagger]:not(.is-visible)>* {
     opacity: 0;
     transform: translateY(18px);
   }
+
   [data-reveal],
-  [data-reveal-stagger] > * {
+  [data-reveal-stagger]>* {
     transition:
       opacity 0.6s ease,
       transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  [data-reveal-stagger] > :nth-child(2) {
+
+  [data-reveal-stagger]> :nth-child(2) {
     transition-delay: 0.08s;
   }
-  [data-reveal-stagger] > :nth-child(3) {
+
+  [data-reveal-stagger]> :nth-child(3) {
     transition-delay: 0.16s;
   }
-  [data-reveal-stagger] > :nth-child(4) {
+
+  [data-reveal-stagger]> :nth-child(4) {
     transition-delay: 0.24s;
   }
-  [data-reveal-stagger] > :nth-child(5) {
+
+  [data-reveal-stagger]> :nth-child(5) {
     transition-delay: 0.32s;
   }
-  [data-reveal-stagger] > :nth-child(n + 6) {
+
+  [data-reveal-stagger]> :nth-child(n + 6) {
     transition-delay: 0.4s;
   }
 
@@ -375,7 +453,137 @@
     transform-origin: left;
     transition: transform 0.9s ease 0.3s;
   }
+
   .reveal-ready [data-reveal-stagger]:not(.is-visible) .workflow-line {
     transform: scaleX(0);
   }
+}
+
+
+/* ───────────────────────── Complete Dark Mode Template (html.dark) ───────────────────────── */
+html.dark body {
+  background-color: #071322;
+  color: #cbd5e1;
+}
+
+html.dark .hmx-logo-light {
+  display: none;
+}
+
+html.dark .hmx-logo-dark {
+  display: block;
+}
+
+html.dark header.bg-white,
+html.dark .bg-white {
+  background-color: #0b1b30;
+}
+
+html.dark .bg-mist {
+  background-color: #071322;
+}
+
+html.dark .bg-line {
+  background-color: #1e293b;
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark .text-navy {
+  color: #f8fafc;
+}
+
+html.dark .bg-navy .text-white,
+html.dark .bg-navy-deep .text-white,
+html.dark .text-white {
+  color: #ffffff;
+}
+
+html.dark .text-slate {
+  color: #cbd5e1;
+}
+
+html.dark .text-steel {
+  color: #94a3b8;
+}
+
+html.dark .text-ink,
+html.dark .eyebrow,
+html.dark .link {
+  color: #f2ad5c;
+}
+
+html.dark .text-hull,
+html.dark .border-hull {
+  color: #4ade80;
+  border-color: rgb(74 222 128 / 0.45);
+}
+
+html.dark .border-line,
+html.dark .divide-line > :not(:first-child) {
+  border-color: #1e293b;
+}
+
+html.dark .border-line-strong {
+  border-color: #334155;
+}
+
+html.dark .hover\:border-navy:hover {
+  border-color: #ed9936;
+}
+
+html.dark .hover\:bg-mist:hover,
+html.dark .hover\:bg-mist\/50:hover,
+html.dark .hover\:bg-mist\/70:hover {
+  background-color: #11243d;
+}
+
+html.dark .field {
+  background-color: #071322;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .field::placeholder {
+  color: #64748b;
+}
+
+html.dark .btn-signal,
+html.dark .bg-signal.text-navy {
+  color: #0b1f3a;
+}
+
+html.dark .btn-navy {
+  background-color: #162b47;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .btn-navy:hover {
+  background-color: #1e3a5f;
+  border-color: #ed9936;
+}
+
+html.dark .btn-outline {
+  background-color: #0b1b30;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .btn-outline:hover {
+  border-color: #ed9936;
+}
+
+html.dark .spec-table th,
+html.dark .spec-table td,
+html.dark .prose-cms th,
+html.dark .prose-cms td {
+  border-color: #1e293b;
+}
+
+html.dark #mobile-nav {
+  background-color: #071322;
+  border-color: #1e293b;
 }

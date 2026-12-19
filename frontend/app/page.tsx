@@ -5,7 +5,8 @@ import { Backdrop } from "@/components/backdrop";
 import { CmsImage } from "@/components/cms-image";
 import { DivisionIcon } from "@/components/graphics";
 import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
-import { PageHero } from "@/components/page-hero";
+import { HomeScrollHero } from "@/components/home-scroll-hero";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { ProductCard } from "@/components/product-card";
 import { getPage, getSite } from "@/lib/api";
 import { RFQ_CATEGORIES, section, telHref, text, whatsappUrl } from "@/lib/content";
@@ -31,7 +32,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <PageHero
+      <HomeScrollHero
         page={page}
         actions={
           <>
@@ -46,10 +47,7 @@ export default async function HomePage() {
         footer={
           <div className="wrap flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
-              <span className="relative mt-1.5 flex size-3 shrink-0">
-                <span className="absolute inline-flex size-full animate-ping bg-signal opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-3 bg-signal" />
-              </span>
+              <span aria-hidden className="mt-2 size-2.5 shrink-0 bg-signal" />
               <div>
                 <h2 className="font-display text-lg font-semibold text-white">{text(urgent, "title", "24/7 Urgent Port Call")}</h2>
                 <p className="mt-1 max-w-2xl text-sm text-steel-light">{text(urgent, "text")}</p>
@@ -77,15 +75,16 @@ export default async function HomePage() {
       <ComplianceStrip items={related.compliance ?? []} title={text(section(sec, "compliance"), "title", "Regulatory frameworks")} />
 
       {divisions.length > 0 && (
-        <section aria-labelledby="divisions-title" className="bg-white">
-          <div className="wrap py-16 lg:py-20">
+        <section aria-labelledby="divisions-title" className="relative overflow-hidden bg-white">
+          <MarineBackdrop variant="chart" tone="light" />
+          <div className="wrap relative py-16 lg:py-20">
             <SectionHeading id="divisions-title" eyebrow="Core divisions" title={text(section(sec, "divisions"), "title", "Our divisions")} />
             <ul data-reveal-stagger className="mt-10 grid gap-6 lg:grid-cols-3">
               {divisions.map((d) => (
                 <li key={d.slug}>
                   <Link
                     href={`/${d.page_slug}`}
-                    className="group flex h-full flex-col border border-line bg-white transition-colors hover:border-navy"
+                    className="hmx-card group flex h-full flex-col border border-line bg-white"
                   >
                     {d.hero && (
                       <div className="relative aspect-[16/9] border-b border-line">
@@ -179,6 +178,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="quick-rfq-title" className="relative isolate overflow-hidden border-t-4 border-signal bg-navy-deep text-white">
         <Backdrop image={page.backgrounds?.[1]} tone="band" />
+        <MarineBackdrop variant="shipping" tone="navy" />
         <div data-reveal className="wrap relative grid gap-8 py-14 lg:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:items-end">
           <div>
             <h2 id="quick-rfq-title" className="text-3xl text-white">

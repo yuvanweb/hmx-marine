@@ -14,10 +14,10 @@ export function ProductCard({ product, whatsapp, headingLevel = "h3" }: { produc
   const waMessage = `Hello HMX Marine, please quote: ${product.name}${product.part_number ? ` (P/N ${product.part_number})` : ""}. Vessel: ___ / Port: ___ / Qty: ___`;
 
   return (
-    <article id={product.slug} className="flex h-full scroll-mt-28 flex-col border border-line bg-white">
+    <article id={product.slug} className="hmx-card group flex h-full scroll-mt-28 flex-col border border-line bg-white">
       {product.hero ? (
-        <div className="relative aspect-[16/10] border-b border-line bg-mist">
-          <CmsImage image={product.hero} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" className="object-cover" />
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-mist">
+          <CmsImage image={product.hero} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
         </div>
       ) : (
         <div aria-hidden className="h-1 bg-navy" />
