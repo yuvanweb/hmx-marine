@@ -5,7 +5,7 @@ import { CtaBand, JsonLd } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { Gallery } from "@/components/gallery";
 import { ArrowRightIcon, ClockIcon } from "@/components/icons";
-import { getBlogPost, getBlogPosts, getSite } from "@/lib/api";
+import { getBlogPost, getSite } from "@/lib/api";
 import { breadcrumbLd, crumbsFor } from "@/lib/seo";
 
 type Props = {
@@ -13,13 +13,7 @@ type Props = {
 };
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  try {
-    const res = await getBlogPosts();
-    const slugs = (res?.data ?? []).map((p) => ({ slug: p.slug }));
-    return slugs.length > 0 ? slugs : [{ slug: "integrating-ams-and-plc-retrofits-for-trading-vessels" }];
-  } catch {
-    return [{ slug: "integrating-ams-and-plc-retrofits-for-trading-vessels" }];
-  }
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

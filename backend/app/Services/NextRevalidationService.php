@@ -62,14 +62,14 @@ final class NextRevalidationService
     /** Clear Laravel-level API payload caches that overlap with the given Next.js tags. */
     private function flushLocalCache(array $tags): void
     {
-        $siteKeys = ['settings', 'pages', 'divisions', 'compliance', 'workflow', 'media'];
+        $siteKeys = ['settings', 'pages', 'divisions', 'compliance', 'workflow', 'media', 'blog'];
         if (array_intersect($tags, $siteKeys) !== []) {
             Cache::forget('api.site.v1');
         }
 
-        $pageKeys = ['pages', 'services', 'catalog', 'media', 'workflow', 'compliance'];
+        $pageKeys = ['pages', 'services', 'catalog', 'media', 'workflow', 'compliance', 'blog'];
         if (array_intersect($tags, $pageKeys) !== []) {
-            foreach (['home', 'about', 'electrical-automation', 'vessel-inspection', 'spare-parts-stores', 'contact'] as $slug) {
+            foreach (['home', 'about', 'services', 'ai-solutions', 'blog', 'contact'] as $slug) {
                 Cache::forget("api.related.{$slug}.v1");
             }
         }

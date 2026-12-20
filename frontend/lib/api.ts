@@ -7,10 +7,10 @@ const API = (process.env.HMX_API_URL ?? "http://127.0.0.1:8001/api/v1").replace(
 
 class ApiNotFound extends Error {}
 
-async function getJson<T>(path: string): Promise<T> {
+async function getJson<T>(path: string, tags: string[]): Promise<T> {
   const res = await fetch(`${API}${path}`, {
     headers: { Accept: "application/json" },
-    cache: "force-cache",
+    next: { tags, revalidate: 60 },
   });
 
   if (res.status === 404) {
@@ -24,12 +24,13 @@ async function getJson<T>(path: string): Promise<T> {
 }
 
 export async function getSite(): Promise<SiteData> {
-  return (await getJson<{ data: SiteData }>("/site")).data;
+  return (await getJson<{ data: SiteData }>("/site", ["settings", "pages", "divisions", "blog"])).data;
 }
 
 async function fetchPage(slug: string): Promise<PagePayload | null> {
+  const tags = ["pages", `page:${slug}`, "settings", "divisions", "services", "workflow", "media", "blog"];
   try {
-    return await getJson<PagePayload>(`/pages/${encodeURIComponent(slug)}`);
+    return await getJson<PagePayload>(`/pages/${encodeURIComponent(slug)}`, tags);
   } catch (e) {
     if (e instanceof ApiNotFound) {
       return null;
@@ -47,12 +48,12 @@ export async function getPage(slug: string): Promise<PagePayload> {
 }
 
 export async function getSitemap(): Promise<SitemapData> {
-  return (await getJson<{ data: SitemapData }>("/sitemap")).data;
+  return (await getJson<{ data: SitemapData }>("/sitemap", ["pages", "services", "blog"])).data;
 }
 
 export async function getBlogPosts(): Promise<{ data: BlogPost[]; categories: string[] } | null> {
   try {
-    return await getJson<{ data: BlogPost[]; categories: string[] }>("/blog");
+    return await getJson<{ data: BlogPost[]; categories: string[] }>("/blog", ["blog", "page:blog", "settings"]);
   } catch (e) {
     if (e instanceof ApiNotFound) {
       return null;
@@ -63,7 +64,10 @@ export async function getBlogPosts(): Promise<{ data: BlogPost[]; categories: st
 
 export async function getBlogPost(slug: string): Promise<{ data: BlogPost; related: BlogPost[] } | null> {
   try {
-    return await getJson<{ data: BlogPost; related: BlogPost[] }>(`/blog/${encodeURIComponent(slug)}`);
+    return await getJson<{ data: BlogPost; related: BlogPost[] }>(
+      `/blog/${encodeURIComponent(slug)}`,
+      ["blog", `blog:${slug}`, "settings"],
+    );
   } catch (e) {
     if (e instanceof ApiNotFound) {
       return null;
