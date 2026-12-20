@@ -90,7 +90,7 @@ export default async function BlogIndexPage() {
 
       <CtaBand
         settings={site.settings}
-        background={page.backgrounds?.[0] ?? pageBackground("blog", 1)}
+        background={page.backgrounds?.[1] ?? page.backgrounds?.[0] ?? pageBackground("blog", 1)}
         title="Have an engineering or AI question?"
         text="Reach our technical team for vessel retrofits, automation, instrumentation, AI monitoring, or spare parts."
         rfqHref="/contact"

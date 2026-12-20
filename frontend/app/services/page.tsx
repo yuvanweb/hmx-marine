@@ -107,7 +107,7 @@ export default async function ServicesPage() {
 
       <CtaBand
         settings={s}
-        background={page.backgrounds?.[1] ?? pageBackground("services", 1)}
+        background={page.backgrounds?.[1] ?? page.backgrounds?.[0] ?? pageBackground("services", 1)}
         title="Need engineering, automation, spares, or UAE logistics?"
         text="Send your project scope, vessel details, or spare parts inquiry to our technical desk."
         rfqHref="/contact"

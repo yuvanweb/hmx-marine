@@ -28,11 +28,13 @@ class MediaController extends Controller
         $stored = [];
         $errors = [];
 
+        $isSingleImage = $collection === 'hero' || str_starts_with((string) $collection, 'section_');
+
         foreach ($request->file('files') as $i => $file) {
             try {
                 $stored[] = match (true) {
                     $request->kind() === 'document' => $this->media->storeDocument($file, $owner, $collection, $request->input('alt'), $userId),
-                    $collection === 'hero' => $this->media->replaceHero($file, $owner, $request->input('alt'), $userId),
+                    $isSingleImage => $this->media->replaceSingleImage($file, $owner, $collection, $request->input('alt'), $userId),
                     default => $this->media->storeImage($file, $owner, $collection, $request->input('alt'), $request->input('caption'), $userId),
                 };
             } catch (ValidationException $e) {
@@ -40,7 +42,7 @@ class MediaController extends Controller
             }
         }
 
-        $message = count($stored).' file(s) uploaded'.($collection === 'hero' || $request->kind() === 'image' ? ' and converted to WebP' : '').'.';
+        $message = count($stored).' file(s) uploaded'.($isSingleImage || $request->kind() === 'image' ? ' and converted to WebP' : '').'.';
 
         if ($request->expectsJson()) {
             return response()->json(['message' => $message, 'errors' => $errors, 'ids' => array_map(fn (Media $m) => $m->id, $stored)], $stored === [] ? 422 : 201);

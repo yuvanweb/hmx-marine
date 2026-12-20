@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { NavItem } from "@/lib/types";
-import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { ArrowRightIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 
 function useIsActive() {
   const pathname = usePathname();
@@ -89,41 +90,49 @@ export function MobileNav({ items, phoneHref, phoneDisplay, whatsappHref }: Mobi
         {open ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
       </button>
 
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 overflow-y-auto border-t border-line bg-white"
-      >
-        <nav aria-label="Mobile" className="wrap py-4">
-          <ul className="divide-y divide-line border-b border-line">
-            {items.map((item) => {
-              const active = isActive(item.path);
-              return (
-                <li key={item.slug}>
-                  <Link
-                    href={item.path}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between py-4 font-display text-lg font-semibold ${active ? "text-navy" : "text-slate"}`}
-                  >
-                    {item.label}
-                    {active && <span aria-hidden className="h-2 w-2 bg-signal" />}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-6 grid gap-3">
-            <a href={phoneHref} className="btn btn-signal">
-              <PhoneIcon size={18} /> Call {phoneDisplay}
-            </a>
-            {whatsappHref && (
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
-                <WhatsAppIcon size={18} /> WhatsApp the port desk
-              </a>
-            )}
-          </div>
-        </nav>
-      </div>
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            id="mobile-nav"
+            className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-50 overflow-y-auto border-t border-line bg-white"
+          >
+            <nav aria-label="Mobile" className="wrap py-4 pb-24">
+              <ul className="divide-y divide-line border-b border-line">
+                {items.map((item) => {
+                  const active = isActive(item.path);
+                  return (
+                    <li key={item.slug}>
+                      <Link
+                        href={item.path}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={`flex items-center justify-between py-4 font-display text-lg font-semibold ${active ? "text-navy" : "text-slate"}`}
+                      >
+                        {item.label}
+                        {active && <span aria-hidden className="h-2 w-2 bg-signal" />}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="mt-6 grid gap-3">
+                <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-navy">
+                  Send Inquiry <ArrowRightIcon size={18} />
+                </Link>
+                <a href={phoneHref} className="btn btn-signal">
+                  <PhoneIcon size={18} /> Call {phoneDisplay}
+                </a>
+                {whatsappHref && (
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+                    <WhatsAppIcon size={18} /> WhatsApp the port desk
+                  </a>
+                )}
+              </div>
+            </nav>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

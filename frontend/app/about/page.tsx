@@ -41,7 +41,7 @@ export default async function AboutPage() {
             <div className="prose-cms max-w-4xl text-base leading-relaxed text-slate" dangerouslySetInnerHTML={{ __html: page.body }} />
             <figure className="relative aspect-[4/3] overflow-hidden border border-line-strong bg-navy-deep">
               <CmsImage
-                image={SECTION_IMAGES.aboutOverview}
+                image={page.section_images?.overview ?? SECTION_IMAGES.aboutOverview}
                 fill
                 sizes="(min-width: 1024px) 36vw, 92vw"
                 className="object-cover"
@@ -58,7 +58,7 @@ export default async function AboutPage() {
             <article data-reveal="left" className="hmx-card group flex flex-col border border-line-strong bg-white">
               <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-navy-deep">
                 <CmsImage
-                  image={SECTION_IMAGES.vision}
+                  image={page.section_images?.vision ?? SECTION_IMAGES.vision}
                   fill
                   sizes="(min-width: 768px) 46vw, 92vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -74,7 +74,7 @@ export default async function AboutPage() {
             <article data-reveal="right" className="hmx-card group flex flex-col border border-line-strong bg-white">
               <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-navy-deep">
                 <CmsImage
-                  image={SECTION_IMAGES.mission}
+                  image={page.section_images?.mission ?? SECTION_IMAGES.mission}
                   fill
                   sizes="(min-width: 768px) 46vw, 92vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -137,7 +137,7 @@ export default async function AboutPage() {
 
       <CtaBand
         settings={site.settings}
-        background={page.backgrounds?.[1] ?? pageBackground("about", 1)}
+        background={page.backgrounds?.[1] ?? page.backgrounds?.[0] ?? pageBackground("about", 1)}
         title="Discuss your project or vessel requirement"
         text="Our engineering team supports new installations, retrofits, troubleshooting, AI monitoring, and spare parts supply worldwide."
         rfqHref="/contact"

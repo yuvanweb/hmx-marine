@@ -30,6 +30,17 @@ class PageResource extends JsonResource
             'backgrounds' => MediaResource::collection($this->whenLoaded('backgrounds')),
             'gallery' => MediaResource::collection($this->whenLoaded('gallery')),
             'documents' => MediaResource::collection($this->whenLoaded('documents')),
+            'section_images' => $this->whenLoaded('media', function () {
+                $map = [];
+                foreach ($this->media as $m) {
+                    if (str_starts_with($m->collection, 'section_')) {
+                        $key = substr($m->collection, 8);
+                        $map[$key] = new MediaResource($m);
+                    }
+                }
+
+                return (object) $map;
+            }),
             'seo' => [
                 'meta_title' => $this->meta_title ?: $this->title.' | HMX Marine',
                 'meta_description' => $this->meta_description,

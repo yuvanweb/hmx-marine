@@ -140,8 +140,13 @@ final class MediaService
     /** Hero is single: uploading a new one replaces the old one. */
     public function replaceHero(UploadedFile $file, Model $owner, ?string $alt, ?int $userId): Media
     {
-        $previous = $owner->media()->where('collection', 'hero')->get();
-        $media = $this->storeImage($file, $owner, 'hero', $alt, null, $userId);
+        return $this->replaceSingleImage($file, $owner, 'hero', $alt, $userId);
+    }
+
+    public function replaceSingleImage(UploadedFile $file, Model $owner, string $collection, ?string $alt, ?int $userId): Media
+    {
+        $previous = $owner->media()->where('collection', $collection)->get();
+        $media = $this->storeImage($file, $owner, $collection, $alt, null, $userId);
         $previous->each(fn (Media $m) => $this->delete($m));
 
         return $media;

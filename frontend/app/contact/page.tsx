@@ -54,7 +54,7 @@ export default async function ContactPage() {
             <div className="border border-line-strong bg-navy text-white">
               <div className="relative aspect-[16/9] overflow-hidden border-b border-white/10 bg-navy-deep">
                 <CmsImage
-                  image={SECTION_IMAGES.portDesk}
+                  image={page.section_images?.port_desk ?? SECTION_IMAGES.portDesk}
                   fill
                   sizes="(min-width: 1024px) 24rem, 92vw"
                   className="object-cover"

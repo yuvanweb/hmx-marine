@@ -175,6 +175,7 @@ export interface Page {
   backgrounds?: ImageMedia[];
   gallery: ImageMedia[];
   documents: DocumentMedia[];
+  section_images?: Record<string, ImageMedia>;
   seo: Seo;
   updated_at: string | null;
 }

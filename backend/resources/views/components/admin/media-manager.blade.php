@@ -17,7 +17,7 @@
             @php
                 $kind = $kinds[$collection];
                 $items = $media->where('collection', $collection)->sortBy('sort_order')->values();
-                $multiple = $collection !== 'hero';
+                $multiple = $collection !== 'hero' && ! str_starts_with($collection, 'section_');
             @endphp
             <div class="card-body">
                 <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">

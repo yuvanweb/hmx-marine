@@ -26,7 +26,7 @@ class ContentController extends Controller
 
     public function page(string $slug): JsonResponse
     {
-        $page = Page::published()->where('slug', $slug)->with(['hero', 'backgrounds', 'gallery', 'documents'])->firstOrFail();
+        $page = Page::published()->where('slug', $slug)->with(['hero', 'backgrounds', 'gallery', 'documents', 'media'])->firstOrFail();
 
         return response()->json([
             'data' => (new PageResource($page))->resolve(),

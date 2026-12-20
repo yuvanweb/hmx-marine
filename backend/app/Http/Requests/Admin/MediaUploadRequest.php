@@ -17,15 +17,31 @@ class MediaUploadRequest extends FormRequest
         'hero' => 'image',
         'background' => 'image',
         'gallery' => 'image',
+        'section_overview' => 'image',
+        'section_vision' => 'image',
+        'section_mission' => 'image',
+        'section_ai_showcase' => 'image',
+        'section_port_desk' => 'image',
         'downloads' => 'document',
         'datasheet' => 'document',
     ];
 
     /** owner alias => allowed collections */
     public const OWNER_COLLECTIONS = [
-        'page' => ['hero', 'background', 'gallery', 'downloads'],
+        'page' => [
+            'hero',
+            'background',
+            'gallery',
+            'downloads',
+            'section_overview',
+            'section_vision',
+            'section_mission',
+            'section_ai_showcase',
+            'section_port_desk',
+        ],
         'division' => ['hero'],
         'service' => ['hero', 'gallery'],
+        'post' => ['hero', 'gallery'],
         'product' => ['hero', 'gallery', 'datasheet'],
     ];
 

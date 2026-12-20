@@ -2,9 +2,18 @@
     $siteUrl = rtrim((string) \App\Models\GlobalSetting::get('site_url', 'https://hmxmarine.com'), '/');
     $collections = [
         'hero' => 'Hero image (LCP — shown at the top of the page)',
-        'background' => 'Background images — 1st: page header band · 2nd: call-to-action band · 3rd: feature band (decorative, shown under a navy overlay)',
-        'gallery' => 'Photo gallery',
+        'background' => 'Background images — 1st: page header band · 2nd: call-to-action / Quick RFQ band (decorative, shown under a navy overlay)',
     ];
+    if ($page->slug === 'about') {
+        $collections['section_overview'] = 'Company Overview photo (beside overview text)';
+        $collections['section_vision'] = 'Our Vision (01) card photo';
+        $collections['section_mission'] = 'Our Mission (02) card photo';
+    } elseif ($page->slug === 'ai-solutions') {
+        $collections['section_ai_showcase'] = 'AI Telemetry & Vision showcase photo';
+    } elseif ($page->slug === 'contact') {
+        $collections['section_port_desk'] = '24/7 Port Desk sidebar photo';
+    }
+    $collections['gallery'] = 'Photo gallery';
     if (in_array($page->slug, ['electrical-automation', 'vessel-inspection'], true)) {
         $collections['downloads'] = $page->slug === 'vessel-inspection' ? 'Downloads — inspection checklist PDF' : 'Downloads — shipbuilding brochure PDF';
     }

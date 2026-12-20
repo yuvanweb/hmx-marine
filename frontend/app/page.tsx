@@ -185,7 +185,7 @@ export default async function HomePage() {
 
       {s.show_quick_rfq !== false && (
         <section aria-labelledby="quick-rfq-title" className="relative isolate overflow-hidden border-t-4 border-signal bg-navy-deep text-white">
-          <Backdrop image={page.backgrounds?.[1] ?? pageBackground("home", 1)} tone="band" />
+          <Backdrop image={page.backgrounds?.[1] ?? page.backgrounds?.[0] ?? pageBackground("home", 1)} tone="band" />
           <MarineBackdrop variant="shipping" tone="navy" />
           <div data-reveal="zoom" className="wrap relative grid gap-8 py-14 lg:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:items-end">
             <div>

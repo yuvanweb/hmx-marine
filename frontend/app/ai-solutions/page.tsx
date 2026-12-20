@@ -66,7 +66,7 @@ export default async function AiSolutionsPage() {
               <div className="prose-cms max-w-3xl text-steel" dangerouslySetInnerHTML={{ __html: page.body }} />
               <figure className="relative aspect-[16/9] overflow-hidden border border-line-strong bg-navy-deep">
                 <CmsImage
-                  image={SECTION_IMAGES.aiShowcase}
+                  image={page.section_images?.ai_showcase ?? SECTION_IMAGES.aiShowcase}
                   fill
                   sizes="(min-width: 1024px) 34vw, 92vw"
                   className="object-cover"
@@ -93,7 +93,7 @@ export default async function AiSolutionsPage() {
 
       <CtaBand
         settings={s}
-        background={page.backgrounds?.[1] ?? pageBackground("ai-solutions", 1)}
+        background={page.backgrounds?.[1] ?? page.backgrounds?.[0] ?? pageBackground("ai-solutions", 1)}
         title={text(cta, "title", "Scope an AI Solution")}
         text={text(cta, "text")}
         rfqHref="/contact?category=AI+Solutions+for+Marine+%26+Industrial+Operations"
