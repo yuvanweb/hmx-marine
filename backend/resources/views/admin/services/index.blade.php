@@ -16,14 +16,13 @@
                     </div>
                     <div class="overflow-x-auto">
                         <table class="table">
-                            <thead><tr><th class="w-12">#</th><th>Service</th><th>System group</th><th>Standards</th><th>Photos</th><th>State</th><th></th></tr></thead>
+                            <thead><tr><th class="w-12">#</th><th>Service</th><th>System group</th><th>Photos</th><th>State</th><th></th></tr></thead>
                             <tbody>
                             @foreach ($services as $s)
                                 <tr>
                                     <td class="tabular-nums text-steel">{{ $s->sort_order }}</td>
                                     <td><span class="font-semibold text-navy">{{ $s->name }}</span>@if ($s->headline)<br><span class="text-steel">{{ $s->headline }}</span>@endif</td>
                                     <td class="text-steel">{{ $s->system_group }}</td>
-                                    <td class="text-steel">{{ implode(', ', $s->standards ?? []) ?: '—' }}</td>
                                     <td class="tabular-nums">{{ $s->media_count }}</td>
                                     <td class="whitespace-nowrap">
                                         @if ($s->is_active)<span class="badge badge-ok">Live</span>@else<span class="badge badge-muted">Hidden</span>@endif

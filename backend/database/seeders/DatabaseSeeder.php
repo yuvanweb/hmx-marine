@@ -10,18 +10,19 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Idempotent: every seeder uses updateOrCreate, so re-running refreshes content
-     * without duplicating rows or touching CRM inquiries.
+     * Seeds the database exclusively with hmx-content.pdf content
+     * and removes legacy CMS/catalog content without touching CRM inquiries or users.
      */
     public function run(): void
     {
         $this->call([
             AdminUserSeeder::class,
             GlobalSettingSeeder::class,
+            OfficeSeeder::class,
             CompanyStructureSeeder::class,
             PageSeeder::class,
+            BlogPostSeeder::class,
             CatalogSeeder::class,
-            BrandAssetSeeder::class,
             IllustrativeBackgroundSeeder::class,
         ]);
 

@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DivisionController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\OfficeController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ServiceController;
@@ -39,8 +42,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('pages', [PageController::class, 'index'])->name('pages.index');
         Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
         Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
+        Route::post('pages/{page}/toggle-publish', [PageController::class, 'togglePublish'])->name('pages.toggle-publish');
 
+        Route::post('posts/toggle-blog', [BlogPostController::class, 'toggleBlogPage'])->name('posts.toggle-blog');
+        Route::post('posts/{post}/toggle-publish', [BlogPostController::class, 'togglePublish'])->name('posts.toggle-publish');
+        Route::resource('posts', BlogPostController::class)->except('show');
+
+        Route::resource('divisions', DivisionController::class)->only(['index', 'edit', 'update']);
         Route::resource('services', ServiceController::class)->except('show');
+        Route::resource('offices', OfficeController::class)->except('show');
         Route::resource('products', ProductController::class)->except('show');
         Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
         Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');

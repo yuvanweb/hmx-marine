@@ -7,8 +7,9 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\InquiryStatus;
 use App\Enums\Urgency;
 use App\Http\Controllers\Controller;
+use App\Models\Division;
 use App\Models\Inquiry;
-use App\Models\Product;
+use App\Models\Office;
 use App\Models\Service;
 use Illuminate\View\View;
 
@@ -27,7 +28,8 @@ class DashboardController extends Controller
             'newToday' => Inquiry::whereDate('created_at', today())->count(),
             'recent' => Inquiry::latest()->limit(8)->get(),
             'serviceCount' => Service::where('is_active', true)->count(),
-            'productCount' => Product::where('is_active', true)->count(),
+            'divisionCount' => Division::count(),
+            'officeCount' => Office::where('is_active', true)->count(),
         ]);
     }
 }

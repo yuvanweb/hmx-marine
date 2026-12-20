@@ -48,4 +48,16 @@ class PageController extends Controller
 
         return redirect()->route('admin.pages.edit', $page)->with('status', "“{$page->nav_label}” saved — the public page will refresh shortly.");
     }
+
+    public function togglePublish(Page $page): RedirectResponse
+    {
+        $page->update(['is_published' => ! $page->is_published]);
+
+        if ($page->slug === 'blog') {
+            \App\Models\GlobalSetting::where('key', 'blog_enabled')->update(['value' => $page->is_published ? '1' : '0']);
+            \App\Models\GlobalSetting::flushCache();
+        }
+
+        return back()->with('status', $page->is_published ? "“{$page->nav_label}” is now published." : "“{$page->nav_label}” is now hidden from the menu.");
+    }
 }

@@ -25,8 +25,8 @@
                     <x-admin.field name="eyebrow" label="Eyebrow" :value="$page->eyebrow" max="120" />
                     <x-admin.field class="sm:col-span-2" name="title" label="Page heading (H1)" :value="$page->title" max="150" required help="The single H1 for this page — include the main search phrase." />
                     <x-admin.field class="sm:col-span-2" name="lead" label="Lead paragraph" type="textarea" rows="3" :value="$page->lead" max="1000" />
-                    <x-admin.field class="sm:col-span-2" name="body" label="Body (rich text, optional)" type="textarea" rows="6" :value="$page->body"
-                        help="Allowed: paragraphs, h2–h4, bold, italic, lists, links, tables. Everything else (scripts, styles, images, iframes) is removed on save." />
+                    <x-admin.field class="sm:col-span-2" name="body" label="Body (rich text, optional)" type="richtext" rows="8" :value="$page->body"
+                        help="Allowed: paragraphs, h2–h4, bold, italic, lists, links, blockquotes. Everything else is removed on save." />
                 </div>
             </section>
 

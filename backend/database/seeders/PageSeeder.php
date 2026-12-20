@@ -11,168 +11,139 @@ class PageSeeder extends Seeder
 {
     public function run(): void
     {
+        $keepSlugs = ['home', 'about', 'services', 'ai-solutions', 'blog', 'contact'];
+        Page::whereNotIn('slug', $keepSlugs)->delete();
+
         $pages = [
             [
                 'slug' => 'home',
                 'route_path' => '/',
                 'nav_label' => 'Home',
                 'eyebrow' => 'Humaex Shipping Services LLC',
-                'title' => 'Marine Electrical, Vessel Inspection & Ship Supply for UAE and Global Ports',
-                'lead' => 'Shipboard electrical and automation repairs, Pre-AMSA and Pre-USCG inspection readiness, and spare parts & ship stores delivered to the vessel — run by marine engineers from a 24/7 port desk.',
+                'title' => 'Marine & Industrial Engineering, Automation and AI',
+                'lead' => 'HMX Marine delivers electrical engineering, automation, instrumentation, and AI solutions for vessels and industrial facilities worldwide. We support new installations, retrofits, and system upgrades, from initial assessment and design through installation, testing, and commissioning.',
+                'body' => '<p>Through Humaex Shipping Services, we also provide onboard, on-site, and remote troubleshooting, source marine spare parts worldwide, and coordinate road transportation across the UAE.</p>',
                 'sections' => [
                     'hero' => [
-                        'primary_cta' => 'Request an Engineer',
-                        'secondary_cta' => 'Send Requisition',
+                        'primary_cta' => 'Explore Services',
+                        'secondary_cta' => 'Contact Us',
                     ],
-                    'urgent' => [
-                        'title' => '24/7 Urgent Port Call',
-                        'text' => 'Vessel alongside or at anchor with a fault before sailing or inspection? Call or WhatsApp the port desk with the vessel name, port and ETA.',
+                    'humaex' => [
+                        'title' => 'Humaex Shipping Services',
+                        'text' => 'Through Humaex Shipping Services, we also provide onboard, on-site, and remote troubleshooting, source marine spare parts worldwide, and coordinate road transportation across the UAE.',
                     ],
-                    'divisions' => ['title' => 'Three divisions. One point of contact onboard.'],
-                    'workflow' => ['title' => 'Execution methodology'],
-                    'compliance' => ['title' => 'Inspection & regulatory frameworks we prepare vessels for'],
-                    'featured' => ['title' => 'Frequently requested systems'],
+                    'services' => [
+                        'title' => 'Our Services',
+                    ],
+                    'workflow' => [
+                        'title' => 'Execution Workflow',
+                    ],
+                    'featured' => [
+                        'title' => 'Detailed Service Capabilities',
+                    ],
                     'quick_rfq' => [
-                        'title' => 'Quick RFQ',
-                        'text' => 'Vessel name, port of call and what you need — the port desk replies with a ticket ID.',
+                        'title' => 'Request Engineering or Supply Support',
+                        'text' => 'Share your vessel or facility details, project scope, or spare parts requirements — our engineering team will respond promptly.',
                     ],
                 ],
-                'meta_title' => 'HMX Marine | Marine Electrical, Vessel Inspection & Ship Supply UAE',
-                'meta_description' => 'Marine electrical & automation repairs, Pre-AMSA / Pre-USCG inspection readiness and marine spare parts & ship stores for UAE and global ports. 24/7 port desk.',
+                'meta_title' => 'HMX Marine | Marine & Industrial Engineering, Automation and AI',
+                'meta_description' => 'HMX Marine delivers electrical engineering, automation, instrumentation, and AI solutions for vessels and industrial facilities worldwide.',
             ],
             [
                 'slug' => 'about',
                 'route_path' => '/about',
-                'nav_label' => 'About',
+                'nav_label' => 'About Us',
                 'eyebrow' => 'About HMX Marine',
-                'title' => 'About HMX Marine',
-                'lead' => 'Humaex Shipping Services LLC is a UAE marine services company providing electrical & automation engineering, vessel inspection & survey, and marine supply to ship owners, managers and superintendents.',
+                'title' => 'About Us',
+                'lead' => 'HMX Marine brings 18 years of hands-on marine industry experience to electrical and automation projects. We work with shipowners, ship managers, shipyards, and industrial operators to design, integrate, and maintain the systems their teams rely on to run equipment, monitor operating conditions, and respond to faults.',
+                'body' => '<p>Our work covers electrical and control system design, technical documentation, approval coordination, cable routing, panel and field installation, instrumentation, testing, and commissioning. We take on individual system upgrades as well as projects that bring several electrical and automation systems together. We also develop AI applications in-house for marine and industrial operations, with a focus on energy efficiency, safety monitoring, and equipment diagnostics.</p>',
                 'sections' => [
-                    'objective' => [
-                        'title' => 'Objective',
-                        'text' => 'To keep vessels operational, compliant and on schedule by resolving electrical, automation and machinery faults during the port stay and supplying the parts and stores the vessel needs.',
-                    ],
                     'vision' => [
-                        'title' => 'Vision',
-                        'text' => 'To be the marine engineering partner superintendents call first in UAE and global ports for onboard technical support and inspection readiness.',
+                        'title' => 'Our Vision',
+                        'text' => 'To establish HMX Marine as a leading global partner in marine electrical engineering, automation and instrumentation. We aim to develop AI technologies that use shipboard instrument data to help crews detect abnormal conditions earlier, diagnose faults and operate vessels more reliably.',
                     ],
                     'mission' => [
-                        'title' => 'Mission',
-                        'text' => 'To attend vessels promptly, diagnose accurately, repair to class and port state requirements, test before handover, and report clearly to the owner and Chief Engineer.',
+                        'title' => 'Our Mission',
+                        'text' => 'To deliver the complete electrical, automation and instrumentation scope for vessel newbuilds, retrofits and upgrades worldwide. We support shipowners, shipyards and fleet operators from system design, equipment layouts and engineering documentation through onboard installation, cabling and termination, field instrument installation and calibration, PLC and SCADA integration, loop checks, testing, commissioning and handover.',
+                        'ai_note' => 'We develop AI applications that combine instrument readings, machinery alarms and camera feeds to improve onboard monitoring and help engineers troubleshoot equipment faults.',
                     ],
-                    'leadership' => [
-                        'title' => 'Chief Engineers & Master Mariners',
-                        'text' => 'HMX Marine’s technical work is led by seagoing professionals — Chief Engineers and Master Mariners — who have run engine rooms and bridges themselves and understand what a port state inspector checks.',
-                        'roles' => [
-                            ['role' => 'Chief Engineers', 'focus' => 'Machinery, electrical and automation diagnostics; repair planning and supervision.'],
-                            ['role' => 'Master Mariners', 'focus' => 'Navigation, safety and ISM readiness; Pre-AMSA / Pre-USCG inspections.'],
-                            ['role' => 'Electro-Technical Engineers', 'focus' => 'Switchboards, VAMS, fire detection, ICCP / MGPS and instrumentation calibration.'],
-                        ],
-                    ],
-                    'quality' => [
-                        'title' => 'Quality Assurance',
-                        'items' => [
-                            'Every job follows the Assessment → Planning → Repairing → Testing sequence.',
-                            'Systems are function-tested and results recorded before handover.',
-                            'Written service and inspection reports issued to the owner / superintendent.',
-                            'Work planned against applicable SOLAS, MARPOL, ISM and port state requirements.',
-                        ],
-                    ],
-                    'gallery' => ['title' => 'Onboard & facility'],
                 ],
-                'meta_title' => 'About HMX Marine | Humaex Shipping Services LLC',
-                'meta_description' => 'Humaex Shipping Services LLC (HMX Marine) — UAE marine engineering led by Chief Engineers and Master Mariners. Objective, vision, mission and quality assurance.',
+                'meta_title' => 'About Us | HMX Marine',
+                'meta_description' => 'HMX Marine brings 18 years of hands-on marine industry experience to electrical, automation, instrumentation, and AI projects worldwide.',
             ],
             [
-                'slug' => 'electrical-automation',
-                'route_path' => '/electrical-automation',
-                'nav_label' => 'Electrical & Automation',
-                'eyebrow' => 'Division 01',
-                'title' => 'Marine Electrical & Automation',
-                'lead' => 'Troubleshooting, testing, calibration and retrofit for vessels in service — and electrical & automation design, supply, installation and commissioning for newbuild projects.',
+                'slug' => 'services',
+                'route_path' => '/services',
+                'nav_label' => 'Services',
+                'eyebrow' => 'Engineering, Automation, Support & Logistics',
+                'title' => 'Our Services',
+                'lead' => 'Electrical engineering, automation, instrumentation, troubleshooting, spare parts supply, and UAE road transportation for vessels, shipyards, and industrial facilities worldwide.',
+                'body' => null,
                 'sections' => [
-                    'in_service' => [
-                        'title' => 'Vessels in Service',
-                        'text' => 'Wheel house, engine room and cargo control room systems — from main and emergency switchboards to VAMS, ODME, ICCP and MGPS — attended during the port stay.',
+                    'overview' => [
+                        'title' => 'Service Divisions',
                     ],
-                    'newbuild' => [
-                        'title' => 'Newbuild Projects',
-                        'audience' => 'For shipyards, vessel owners and naval architects',
-                        'text' => 'Design, supply, installation and commissioning of the vessel’s electrical and automation systems, planned with the shipyard and OEMs through sea trials and handover.',
-                        'brief_title' => 'Let’s scope your next newbuild.',
-                        'brief_text' => 'We can develop the electrical and automation scope, identify shipyard and OEM interfaces, and plan the work through sea trials and handover.',
-                        'brief_items' => [
-                            'Vessel particulars',
-                            'General arrangement',
-                            'Owner’s technical specification',
-                            'Class and flag',
-                            'Planned delivery date',
-                        ],
-                        'cta' => 'Scope a Newbuild',
-                        'brochure_label' => 'Download Shipbuilding Brochure (PDF)',
+                    'request' => [
+                        'label' => 'Request Support',
                     ],
-                    'request' => ['label' => 'Request Engineer'],
                 ],
-                'meta_title' => 'Marine Electrical & Automation | Retrofit & Newbuild | HMX Marine',
-                'meta_description' => 'Switchboard testing & retrofit, VAMS, ODME (MEPC 108), ICCP, MGPS for vessels in service, plus newbuild electrical & automation design to commissioning.',
+                'meta_title' => 'Our Services | HMX Marine',
+                'meta_description' => 'Marine & industrial automation, electrical engineering, troubleshooting, spare parts supply, and UAE road transportation.',
             ],
             [
-                'slug' => 'vessel-inspection',
-                'route_path' => '/vessel-inspection',
-                'nav_label' => 'Vessel Inspection',
-                'eyebrow' => 'Division 02',
-                'title' => 'Vessel Inspection & Survey',
-                'lead' => 'Pre-AMSA and Pre-USCG preparation, safety and ISM survey inspection reports, and individual machinery troubleshooting — so deficiencies are closed before the port state inspector boards.',
+                'slug' => 'ai-solutions',
+                'route_path' => '/ai-solutions',
+                'nav_label' => 'AI Solutions',
+                'eyebrow' => 'In-House AI Development',
+                'title' => 'AI Solutions for Marine & Industrial Operations',
+                'lead' => 'We develop AI applications in-house that use CCTV feeds, alarms, and equipment data to support operational decisions. Our focus areas include early fire and smoke alerts, personal protective equipment monitoring, energy-use analysis, and automated fault diagnosis.',
+                'body' => '<p>Each application is scoped around the information available on the vessel or at the facility and the way operators receive and respond to alerts.</p>',
                 'sections' => [
-                    'services' => ['title' => 'Inspection & survey services'],
-                    'checklist' => [
-                        'title' => 'Pre-inspection checklist',
-                        'text' => 'Download the HMX Marine pre-inspection checklist to review common deficiency areas with your crew before arrival.',
+                    'capabilities' => [
+                        'title' => 'AI Applications',
                     ],
-                    'booking' => [
-                        'title' => 'Book an urgent survey',
-                        'text' => 'Give us the vessel name, IMO number, port and ETA. We confirm attendance and inspector availability.',
+                    'cta' => [
+                        'title' => 'Scope an AI Solution',
+                        'text' => 'Discuss CCTV coverage, energy monitoring, or automated fault diagnosis tailored to your vessel or facility.',
                     ],
                 ],
-                'meta_title' => 'Pre-AMSA & Pre-USCG Inspection, ISM Survey | HMX Marine',
-                'meta_description' => 'Pre-AMSA and Pre-USCG preparation assistance, safety & ISM survey inspection reports and machinery troubleshooting reports for vessels in UAE and global ports.',
+                'meta_title' => 'AI Solutions for Marine & Industrial Operations | HMX Marine',
+                'meta_description' => 'In-house AI applications for CCTV-based fire, smoke & PPE monitoring, energy efficiency monitoring, and automated electrical & automation fault diagnosis.',
             ],
             [
-                'slug' => 'spare-parts-stores',
-                'route_path' => '/spare-parts-stores',
-                'nav_label' => 'Spare Parts & Stores',
-                'eyebrow' => 'Division 03',
-                'title' => 'Marine Spare Parts & Ship Stores',
-                'lead' => 'Engine, electrical, navigation and safety spares with provisions, bonded, deck, engine and cabin stores — delivered just in time to the vessel with customs clearance handled.',
+                'slug' => 'blog',
+                'route_path' => '/blog',
+                'nav_label' => 'Blog',
+                'eyebrow' => 'Technical Notes & Updates',
+                'title' => 'Engineering & AI Insights',
+                'lead' => 'Field notes, technical updates, and insights on marine and industrial automation, instrumentation, electrical engineering, and AI monitoring.',
+                'body' => null,
                 'sections' => [
-                    'catalog' => ['title' => 'Supply catalog'],
-                    'delivery' => [
-                        'title' => 'Worldwide just-in-time port delivery',
-                        'text' => 'Supply timed to the vessel’s ETA, with customs clearance arranged for delivery alongside or at anchorage.',
+                    'list' => [
+                        'title' => 'Latest Articles',
                     ],
                 ],
-                'meta_title' => 'Marine Spare Parts & Ship Stores Supply | HMX Marine',
-                'meta_description' => 'Marine engine, electrical, navigation and safety spares, provisions and bonded stores — just-in-time delivery and customs clearance for UAE and worldwide ports.',
+                'meta_title' => 'Blog & Technical Insights | HMX Marine',
+                'meta_description' => 'Technical notes and insights on marine and industrial electrical engineering, automation, instrumentation, and AI solutions.',
             ],
             [
                 'slug' => 'contact',
                 'route_path' => '/contact',
                 'nav_label' => 'Contact',
-                'eyebrow' => '24/7 Port Desk',
-                'title' => 'Contact & 24/7 Port Desk',
-                'lead' => 'Send an RFQ with vessel and port details, attach your requisition, or reach the port desk directly on phone or WhatsApp.',
+                'eyebrow' => 'Global Offices & Technical Desk',
+                'title' => 'Contact & Office Addresses',
+                'lead' => 'Reach our offices in Dubai (UAE), Chennai (India), or Colombo (Sri Lanka), or send an inquiry with your project, vessel, or spare parts requirements.',
+                'body' => null,
                 'sections' => [
-                    'form' => ['title' => 'Maritime RFQ'],
-                    'coverage' => [
-                        'title' => 'Port coverage',
-                        'items' => [
-                            ['label' => 'UAE ports', 'text' => 'Engineer attendance and supply delivery.'],
-                            ['label' => 'Worldwide ports', 'text' => 'Just-in-time spare parts and stores delivery with customs clearance.'],
-                        ],
+                    'form' => [
+                        'title' => 'Send an Inquiry / RFQ',
+                    ],
+                    'offices' => [
+                        'title' => 'Office Addresses',
                     ],
                 ],
-                'meta_title' => 'Contact HMX Marine | 24/7 Port Desk & RFQ',
-                'meta_description' => 'Contact HMX Marine’s 24/7 port desk: +971-56 81 77 357, Info@hmxmarine.com. Send an RFQ with vessel name, IMO number, port of call and ETA.',
+                'meta_title' => 'Contact & Office Addresses | HMX Marine',
+                'meta_description' => 'Contact HMX Marine in Dubai (UAE), Chennai (India), and Colombo (Sri Lanka). Phone: +971 56 817 7357, info@hmxmarine.com.',
             ],
         ];
 

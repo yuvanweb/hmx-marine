@@ -4,6 +4,7 @@ import { Barlow, Inter } from "next/font/google";
 import { JsonLd } from "@/components/blocks";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { getSite } from "@/lib/api";
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
+        <ScrollProgress />
         <SiteHeader site={site} />
         <main id="main" className="flex-1">
           {children}

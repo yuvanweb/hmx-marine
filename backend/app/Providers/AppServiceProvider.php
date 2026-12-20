@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\BlogPost;
 use App\Models\Division;
 use App\Models\Inquiry;
 use App\Models\Media;
@@ -40,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
             'page' => Page::class,
             'division' => Division::class,
             'service' => Service::class,
+            'post' => BlogPost::class,
             'product' => Product::class,
             'product_category' => ProductCategory::class,
             'inquiry' => Inquiry::class,

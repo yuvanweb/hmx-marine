@@ -41,6 +41,13 @@ export interface Settings {
   office_location: string;
   service_area: string;
   port_desk_hours: string;
+  website_url?: string | null;
+  blog_enabled?: boolean;
+  show_top_bar?: boolean;
+  show_port_clock?: boolean;
+  show_quick_rfq?: boolean;
+  header_cta_enabled?: boolean;
+  header_cta_label?: string;
   whatsapp_enabled: boolean;
   whatsapp_phone_number: string;
   whatsapp_default_message: string;
@@ -76,7 +83,7 @@ export interface ScopeItem {
   text: string | null;
 }
 
-export type Track = "in_service" | "newbuild";
+export type Track = "in_service" | "ai" | "logistics" | "newbuild";
 
 export interface Service {
   slug: string;
@@ -172,16 +179,48 @@ export interface Page {
   updated_at: string | null;
 }
 
+export interface Office {
+  id: number;
+  slug: string;
+  name: string;
+  entity_name: string | null;
+  city: string;
+  country: string;
+  address: string;
+  is_head_office: boolean;
+  sort_order: number;
+}
+
 export interface SiteData {
   settings: Settings;
   navigation: NavItem[];
   divisions: Pick<Division, "slug" | "code" | "name" | "page_slug">[];
+  offices?: Office[];
   compliance: Compliance[];
+}
+
+export interface BlogPost {
+  id: number;
+  slug: string;
+  title: string;
+  category: string | null;
+  excerpt: string | null;
+  body: string | null;
+  author_name: string | null;
+  reading_minutes: number;
+  is_featured: boolean;
+  published_at: string | null;
+  hero: ImageMedia | null;
+  gallery?: ImageMedia[];
+  seo: Seo;
+  updated_at: string | null;
 }
 
 export interface PageRelated {
   divisions?: Division[];
   division?: Division;
+  offices?: Office[];
+  posts?: BlogPost[];
   workflow?: WorkflowStep[];
   compliance?: Compliance[];
   featured_services?: Service[];

@@ -41,10 +41,11 @@ export function jsonLd(data: unknown): string {
 
 /** Mirrors backend config('hmx.rfq.categories'); the contact form uses the live list from /rfq/options. */
 export const RFQ_CATEGORIES = [
-  "Marine Electrical & Automation",
-  "Newbuild Electrical & Automation",
-  "Vessel Inspection & Survey",
-  "Marine Spare Parts",
-  "Ship Stores & Provisions",
+  "Marine & Industrial Automation",
+  "Electrical Engineering & Project Execution",
+  "Troubleshooting & Technical Support",
+  "AI Solutions for Marine & Industrial Operations",
+  "Marine Spare Parts Supply",
+  "Road Transportation in the UAE",
   "Other",
 ];

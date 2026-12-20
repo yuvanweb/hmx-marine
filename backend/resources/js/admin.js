@@ -175,6 +175,98 @@ function initColorPickers() {
     });
 }
 
+function initRichEditors() {
+    document.querySelectorAll('textarea[data-rich-editor]').forEach((textarea) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'rte-wrap';
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'rte-toolbar';
+        toolbar.setAttribute('role', 'toolbar');
+        toolbar.setAttribute('aria-label', 'Text formatting');
+
+        const editor = document.createElement('div');
+        editor.className = 'rte-surface';
+        editor.contentEditable = 'true';
+        editor.innerHTML = textarea.value || '<p><br></p>';
+
+        let sourceMode = false;
+
+        const syncToTextarea = () => {
+            if (!sourceMode) {
+                textarea.value = editor.innerHTML;
+            }
+        };
+
+        const exec = (cmd, val = null) => {
+            editor.focus();
+            document.execCommand(cmd, false, val);
+            syncToTextarea();
+        };
+
+        const buttons = [
+            { label: 'H2', title: 'Heading 2', run: () => exec('formatBlock', 'h2') },
+            { label: 'H3', title: 'Heading 3', run: () => exec('formatBlock', 'h3') },
+            { label: 'P', title: 'Paragraph', run: () => exec('formatBlock', 'p') },
+            { label: 'B', title: 'Bold', run: () => exec('bold') },
+            { label: 'I', title: 'Italic', run: () => exec('italic') },
+            { label: '• List', title: 'Bullet list', run: () => exec('insertUnorderedList') },
+            { label: '1. List', title: 'Numbered list', run: () => exec('insertOrderedList') },
+            { label: 'Quote', title: 'Blockquote', run: () => exec('formatBlock', 'blockquote') },
+            {
+                label: 'Link',
+                title: 'Insert link',
+                run: () => {
+                    const url = window.prompt('Enter URL (https://...):', 'https://');
+                    if (url && /^https?:\/\//i.test(url.trim())) {
+                        exec('createLink', url.trim());
+                    }
+                },
+            },
+            { label: 'Clear', title: 'Remove formatting', run: () => exec('removeFormat') },
+        ];
+
+        buttons.forEach((b) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rte-btn';
+            btn.textContent = b.label;
+            btn.title = b.title;
+            btn.addEventListener('click', b.run);
+            toolbar.appendChild(btn);
+        });
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'rte-btn rte-btn-source';
+        toggleBtn.textContent = 'HTML';
+        toggleBtn.title = 'Toggle HTML source';
+        toggleBtn.addEventListener('click', () => {
+            sourceMode = !sourceMode;
+            toggleBtn.classList.toggle('is-active', sourceMode);
+            if (sourceMode) {
+                textarea.value = editor.innerHTML;
+                editor.classList.add('hidden');
+                textarea.classList.remove('hidden');
+            } else {
+                editor.innerHTML = textarea.value || '<p><br></p>';
+                textarea.classList.add('hidden');
+                editor.classList.remove('hidden');
+            }
+        });
+        toolbar.appendChild(toggleBtn);
+
+        editor.addEventListener('input', syncToTextarea);
+        textarea.closest('form')?.addEventListener('submit', syncToTextarea);
+
+        textarea.parentNode.insertBefore(wrap, textarea);
+        wrap.appendChild(toolbar);
+        wrap.appendChild(editor);
+        wrap.appendChild(textarea);
+        textarea.classList.add('hidden', 'rte-source');
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initDropzones();
     initSortable();
@@ -183,4 +275,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initWhatsAppPicker();
     initCharCounters();
     initColorPickers();
+    initRichEditors();
 });

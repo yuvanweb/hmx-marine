@@ -3,9 +3,11 @@
 namespace Tests;
 
 use App\Models\User;
+use Database\Seeders\BlogPostSeeder;
 use Database\Seeders\CatalogSeeder;
 use Database\Seeders\CompanyStructureSeeder;
 use Database\Seeders\GlobalSettingSeeder;
+use Database\Seeders\OfficeSeeder;
 use Database\Seeders\PageSeeder;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\UploadedFile;
@@ -25,7 +27,7 @@ abstract class TestCase extends BaseTestCase
     /** Seed HMX content (without the 11 MB brochure asset). */
     protected function seedHmx(): void
     {
-        $this->seed([GlobalSettingSeeder::class, CompanyStructureSeeder::class, PageSeeder::class, CatalogSeeder::class]);
+        $this->seed([GlobalSettingSeeder::class, OfficeSeeder::class, CompanyStructureSeeder::class, PageSeeder::class, BlogPostSeeder::class, CatalogSeeder::class]);
     }
 
     protected function admin(string $role = 'admin', bool $active = true): User
@@ -47,7 +49,7 @@ abstract class TestCase extends BaseTestCase
             'port_of_call' => 'Jebel Ali',
             'eta' => now()->addDays(3)->toDateString(),
             'urgency' => 'urgent_port_call',
-            'category' => 'Marine Electrical & Automation',
+            'category' => 'Marine & Industrial Automation',
             'message' => 'Main switchboard earth fault alarm, need attendance before sailing.',
             'rendered_at' => now()->subSeconds(30)->getTimestampMs(),
         ], $overrides);

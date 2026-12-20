@@ -14,6 +14,7 @@ use Illuminate\View\View;
 class SettingController extends Controller
 {
     public const GROUPS = [
+        'features' => 'Features & Navigation',
         'whatsapp' => 'Floating WhatsApp Widget',
         'company' => 'Company & Port Desk',
         'notifications' => 'RFQ Notifications',

@@ -118,6 +118,15 @@ export function SearchIcon(p: IconProps) {
   );
 }
 
+export function GlobeIcon(p: IconProps) {
+  return (
+    <svg {...base(p)}>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" />
+    </svg>
+  );
+}
+
 export function FileIcon(p: IconProps) {
   return (
     <svg {...base(p)}>

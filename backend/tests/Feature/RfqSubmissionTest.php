@@ -58,7 +58,7 @@ class RfqSubmissionTest extends TestCase
         $this->postJson('/api/v1/inquiries', $this->rfqPayload())->assertCreated();
         $inquiry = Inquiry::firstOrFail();
 
-        Mail::assertSent(RfqAlertMail::class, fn ($m) => $m->hasTo('Info@hmxmarine.com'));
+        Mail::assertSent(RfqAlertMail::class, fn ($m) => $m->hasTo('info@hmxmarine.com'));
         Mail::assertSent(RfqReceivedMail::class, fn ($m) => $m->hasTo('ce@example.com'));
         $this->assertNotNull($inquiry->fresh()->team_notified_at);
         $this->assertNotNull($inquiry->fresh()->client_notified_at);
@@ -150,8 +150,12 @@ class RfqSubmissionTest extends TestCase
     public function test_catalog_items_are_resolved_server_side(): void
     {
         Queue::fake();
+        $cat = \App\Models\ProductCategory::create(['slug' => 'electrical', 'name' => 'Electrical', 'sort_order' => 1]);
+        \App\Models\Product::create(['product_category_id' => $cat->id, 'slug' => 'marine-batteries', 'name' => 'Marine Batteries', 'summary' => 'Marine battery', 'is_active' => true]);
+        \App\Models\Product::create(['product_category_id' => $cat->id, 'slug' => 'circuit-breakers', 'name' => 'Circuit Breakers', 'summary' => 'Circuit breaker', 'is_active' => true]);
+
         $this->postJson('/api/v1/inquiries', $this->rfqPayload([
-            'category' => 'Marine Spare Parts',
+            'category' => 'Marine Spare Parts Supply',
             'items' => [['product' => 'marine-batteries', 'qty' => 4], ['product' => 'circuit-breakers']],
         ]))->assertCreated();
 

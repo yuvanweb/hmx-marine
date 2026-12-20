@@ -23,14 +23,15 @@ class PublicApiTest extends TestCase
 
         $res->assertJsonPath('data.settings.whatsapp_enabled', true)
             ->assertJsonPath('data.settings.whatsapp_phone_number', '971568177357')
-            ->assertJsonPath('data.settings.whatsapp_button_label', '24/7 Port & Marine Desk')
+            ->assertJsonPath('data.settings.whatsapp_button_label', 'WhatsApp Us')
             ->assertJsonCount(6, 'data.navigation')
+            ->assertJsonCount(3, 'data.offices')
             ->assertJsonMissingPath('data.settings.rfq_alert_email');
     }
 
     public function test_all_six_pages_resolve_with_seo_fields(): void
     {
-        foreach (['home', 'about', 'electrical-automation', 'vessel-inspection', 'spare-parts-stores', 'contact'] as $slug) {
+        foreach (['home', 'about', 'services', 'ai-solutions', 'blog', 'contact'] as $slug) {
             $this->getJson("/api/v1/pages/{$slug}")
                 ->assertOk()
                 ->assertJsonPath('data.slug', $slug)
@@ -38,12 +39,22 @@ class PublicApiTest extends TestCase
         }
     }
 
-    public function test_electrical_page_carries_both_tracks(): void
+    public function test_blog_can_be_disabled_and_enabled(): void
     {
-        $services = collect($this->getJson('/api/v1/pages/electrical-automation')->json('related.division.services'));
+        $this->getJson('/api/v1/blog')->assertOk()->assertJsonCount(2, 'data');
 
-        $this->assertSame(15, $services->where('track', 'in_service')->count());
-        $this->assertSame(8, $services->where('track', 'newbuild')->count());
+        GlobalSetting::where('key', 'blog_enabled')->first()->update(['value' => '0']);
+        $this->getJson('/api/v1/blog')->assertNotFound();
+        $this->assertCount(5, $this->getJson('/api/v1/site')->json('data.navigation'));
+    }
+
+    public function test_services_and_ai_pages_carry_expected_services(): void
+    {
+        $divisions = collect($this->getJson('/api/v1/pages/services')->json('related.divisions'));
+        $this->assertCount(5, $divisions);
+
+        $aiServices = collect($this->getJson('/api/v1/pages/ai-solutions')->json('related.division.services'));
+        $this->assertSame(3, $aiServices->count());
     }
 
     public function test_unknown_page_is_json_404(): void
@@ -59,7 +70,10 @@ class PublicApiTest extends TestCase
 
     public function test_catalog_filters_by_category_and_search(): void
     {
-        $this->getJson('/api/v1/catalog/products?category=electrical')->assertOk()->assertJsonCount(3, 'data');
+        $cat = \App\Models\ProductCategory::create(['slug' => 'electrical', 'name' => 'Electrical', 'sort_order' => 1]);
+        \App\Models\Product::create(['product_category_id' => $cat->id, 'slug' => 'marine-batteries', 'name' => 'Marine Batteries', 'summary' => 'Marine battery', 'is_active' => true]);
+
+        $this->getJson('/api/v1/catalog/products?category=electrical')->assertOk()->assertJsonCount(1, 'data');
         $this->getJson('/api/v1/catalog/products?q=batter')->assertOk()->assertJsonPath('data.0.slug', 'marine-batteries');
         $this->getJson('/api/v1/catalog/products?category=../../etc')->assertUnprocessable();
     }

@@ -20,7 +20,11 @@ class Service extends Model
 {
     use HasMedia, RevalidatesFrontend;
 
-    public const TRACKS = ['in_service' => 'Vessels in Service', 'newbuild' => 'Newbuild Projects'];
+    public const TRACKS = [
+        'in_service' => 'Marine & Industrial Services',
+        'ai' => 'AI Solutions',
+        'logistics' => 'Spare Parts & UAE Logistics',
+    ];
 
     protected function casts(): array
     {

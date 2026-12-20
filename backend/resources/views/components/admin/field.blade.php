@@ -28,8 +28,9 @@
             <label class="label" for="{{ $id }}">{{ $label }}@if ($required)<span class="text-alert"> *</span>@endif</label>
             @if ($max)<span class="text-[11px] text-steel" data-count-for="{{ $id }}"></span>@endif
         </div>
-        @if ($type === 'textarea')
+        @if ($type === 'textarea' || $type === 'richtext')
             <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $rows ?? 4 }}" class="input @if ($hasError) input-error @endif"
+                @if ($type === 'richtext') data-rich-editor @endif
                 @if ($max) data-maxcount="{{ $max }}" @endif @if ($required) required @endif
                 @if ($placeholder) placeholder="{{ $placeholder }}" @endif>{{ $current }}</textarea>
         @elseif ($type === 'select')

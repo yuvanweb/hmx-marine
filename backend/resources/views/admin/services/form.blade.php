@@ -15,15 +15,13 @@
                         <x-admin.field name="division_id" label="Division" type="select" :value="$service->division_id" required
                             :options="$divisions->mapWithKeys(fn ($d) => [$d->id => $d->code.' — '.$d->name])->all()" />
                         <x-admin.field name="track" label="Track" type="select" :value="$service->track" :options="\App\Models\Service::TRACKS"
-                            help="Newbuild services show under “Newbuild Projects” on the Electrical page." />
+                            help="Determines where the service appears (Marine & Industrial Services, AI Solutions, or Spare Parts & UAE Logistics)." />
                         <x-admin.field name="name" label="Name" :value="$service->name" max="150" required />
                         <x-admin.field name="slug" label="URL slug" :value="$service->slug" max="120" help="Generated from the name if left blank." />
-                        <x-admin.field name="headline" label="Headline" :value="$service->headline" max="150" placeholder="e.g. Prove the systems before delivery." />
-                        <x-admin.field name="system_group" label="System group" :value="$service->system_group" max="80" placeholder="e.g. Engine Room, Switchboards & Power" />
+                        <x-admin.field name="headline" label="Headline (optional)" :value="$service->headline" max="150" placeholder="Optional short tagline" />
+                        <x-admin.field name="system_group" label="System group" :value="$service->system_group" max="80" placeholder="e.g. Automation Systems, Instrumentation, AI Solutions" />
                         <x-admin.field class="sm:col-span-2" name="summary" label="Summary" type="textarea" rows="3" :value="$service->summary" max="2000" required />
-                        <x-admin.field class="sm:col-span-2" name="body" label="Detailed description (rich text, optional)" type="textarea" rows="5" :value="$service->body" />
-                        <x-admin.field class="sm:col-span-2" name="standards_text" label="Standards / regulations" :value="implode(', ', old('standards', $service->standards ?? []))"
-                            help="Comma separated, e.g. SOLAS Ch. II-2, MEPC.108(49)" />
+                        <x-admin.field class="sm:col-span-2" name="body" label="Detailed description (rich text, optional)" type="richtext" rows="6" :value="$service->body" />
                     </div>
                 </section>
 

@@ -7,13 +7,17 @@ namespace App\Services;
 use App\Enums\ClientRole;
 use App\Enums\Urgency;
 use App\Http\Requests\Api\StoreInquiryRequest;
+use App\Http\Resources\BlogPostResource;
 use App\Http\Resources\DivisionResource;
+use App\Http\Resources\OfficeResource;
 use App\Http\Resources\ProductCategoryResource;
 use App\Http\Resources\ProductResource;
 use App\Http\Resources\ServiceResource;
+use App\Models\BlogPost;
 use App\Models\ComplianceStandard;
 use App\Models\Division;
 use App\Models\GlobalSetting;
+use App\Models\Office;
 use App\Models\Page;
 use App\Models\Product;
 use App\Models\ProductCategory;
@@ -34,8 +38,9 @@ final class PageContentService
     /** Settings safe to expose publicly (excludes notification routing etc.). */
     private const PUBLIC_SETTINGS = [
         'company_name', 'company_brand', 'company_email', 'company_phone', 'company_phone_display',
-        'office_location', 'service_area', 'port_desk_hours',
+        'office_location', 'service_area', 'port_desk_hours', 'website_url',
         'whatsapp_enabled', 'whatsapp_phone_number', 'whatsapp_default_message', 'whatsapp_button_label',
+        'blog_enabled', 'show_top_bar', 'show_port_clock', 'show_quick_rfq', 'header_cta_enabled', 'header_cta_label',
         'site_url', 'site_name', 'default_meta_description',
         'theme_primary_navy', 'theme_accent_orange', 'theme_hull_green',
     ];
@@ -50,14 +55,19 @@ final class PageContentService
     public function site(): array
     {
         return Cache::remember('api.site.v1', 600, function () {
+            $settings = $this->publicSettings();
+            $blogEnabled = (bool) ($settings['blog_enabled'] ?? true);
+
             return [
-                'settings' => $this->publicSettings(),
+                'settings' => $settings,
                 'navigation' => Page::published()->orderBy('sort_order')->get(['slug', 'route_path', 'nav_label'])
+                    ->reject(fn (Page $p) => $p->slug === 'blog' && ! $blogEnabled)
                     ->map(fn (Page $p) => ['slug' => $p->slug, 'path' => $p->route_path, 'label' => $p->nav_label])
                     ->values()->toArray(),
                 'divisions' => Division::orderBy('sort_order')->get()
                     ->map(fn (Division $d) => ['slug' => $d->slug, 'code' => $d->code, 'name' => $d->name, 'page_slug' => $d->page_slug])
                     ->values()->toArray(),
+                'offices' => OfficeResource::collection(Office::active()->get())->resolve(),
                 'compliance' => $this->compliance(),
             ];
         });
@@ -70,37 +80,29 @@ final class PageContentService
             'home' => [
                 'divisions' => DivisionResource::collection(Division::with('hero')->orderBy('sort_order')->get()),
                 'workflow' => $this->workflow(),
-                'compliance' => $this->compliance(),
                 'featured_services' => ServiceResource::collection(
-                    Service::active()->where('is_featured', true)->where('track', 'in_service')
-                        ->with(['division', 'hero'])->limit(6)->get()
-                ),
-                'featured_products' => ProductResource::collection(
-                    Product::active()->where('is_featured', true)->with(['category', 'hero'])->limit(6)->get()
+                    Service::active()->where('is_featured', true)
+                        ->with(['division', 'hero'])->limit(8)->get()
                 ),
             ],
             'about' => [
                 'workflow' => $this->workflow(),
-                'compliance' => $this->compliance(),
                 'divisions' => DivisionResource::collection(Division::orderBy('sort_order')->get()),
             ],
-            'electrical-automation' => $this->divisionPayload('electrical-automation') + [
-                'tracks' => Service::TRACKS,
-            ],
-            'vessel-inspection' => $this->divisionPayload('vessel-inspection') + [
-                'compliance' => $this->compliance(),
+            'services' => [
+                'divisions' => DivisionResource::collection(
+                    Division::with(['hero', 'services' => fn ($q) => $q->where('is_active', true)->with(['hero', 'gallery'])])
+                        ->orderBy('sort_order')->get()
+                ),
                 'workflow' => $this->workflow(),
             ],
-            'spare-parts-stores' => $this->divisionPayload('spare-parts-stores') + [
-                'categories' => ProductCategoryResource::collection(
-                    ProductCategory::withCount(['products' => fn ($q) => $q->where('is_active', true)])->orderBy('sort_order')->get()
-                ),
-                'products' => ProductResource::collection(
-                    Product::active()->with(['category', 'hero', 'documents'])->get()
-                ),
+            'ai-solutions' => $this->divisionPayload('ai-solutions'),
+            'blog' => [
+                'posts' => BlogPostResource::collection(BlogPost::published()->with(['hero'])->get()),
             ],
             'contact' => [
                 'rfq' => $this->rfqOptions(),
+                'offices' => OfficeResource::collection(Office::active()->get()),
             ],
             default => [],
         };

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\BlogController;
 use App\Http\Controllers\Api\V1\CatalogController;
 use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\InquiryController;
@@ -14,6 +15,8 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::get('pages/{slug}', [ContentController::class, 'page'])->where('slug', '[a-z0-9\-]+')->name('pages.show');
     Route::get('services', [ContentController::class, 'services'])->name('services.index');
     Route::get('services/{slug}', [ContentController::class, 'service'])->where('slug', '[a-z0-9\-]+')->name('services.show');
+    Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+    Route::get('blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9\-]+')->name('blog.show');
     Route::get('sitemap', [ContentController::class, 'sitemap'])->name('sitemap');
 
     Route::get('catalog/categories', [CatalogController::class, 'categories'])->name('catalog.categories');

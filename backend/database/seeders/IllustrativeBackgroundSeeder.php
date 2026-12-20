@@ -10,20 +10,16 @@ use Illuminate\Database\Seeder;
 use Illuminate\Http\UploadedFile;
 
 /**
- * Seeds each page's decorative background slots with the illustrative imagery
- * from the shipbuilding brochure (docs/brand-assets/illustrative). They are
- * captioned "Illustrative imagery" and are never presented as HMX project photos;
- * editors replace them from Admin → Pages → Photos & Files.
+ * Seeds each page's decorative background slots with illustrative imagery.
  */
 class IllustrativeBackgroundSeeder extends Seeder
 {
-    /** page slug => [header band, call-to-action band, feature band] */
     private const BACKGROUNDS = [
         'home' => ['ship-at-sea', 'engine-control-room'],
         'about' => ['design-drawings', 'engineer-inspection'],
-        'electrical-automation' => ['switchboard-room', 'engine-control-room', 'newbuild-dry-dock'],
-        'vessel-inspection' => ['engineer-inspection', 'bridge-console'],
-        'spare-parts-stores' => ['pipework-valves', 'ship-at-sea'],
+        'services' => ['switchboard-room', 'engine-control-room'],
+        'ai-solutions' => ['bridge-console', 'engineer-inspection'],
+        'blog' => ['engine-control-room'],
         'contact' => ['bridge-console'],
     ];
 
@@ -45,7 +41,6 @@ class IllustrativeBackgroundSeeder extends Seeder
                     continue;
                 }
 
-                // The pipeline stores its own re-encoded copy; work from a temp file.
                 $tmp = tempnam(sys_get_temp_dir(), 'hmx');
                 copy($source, $tmp);
                 $media->storeImage(

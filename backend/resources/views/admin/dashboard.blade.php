@@ -1,14 +1,14 @@
-<x-admin.layout title="Port Desk Overview" eyebrow="Dashboard">
+<x-admin.layout title="HMX Marine Overview" eyebrow="Dashboard">
     <x-slot:actions>
         <a href="{{ route('admin.inquiries.index', ['status' => 'new_rfq']) }}" class="btn btn-signal">Open new RFQs</a>
     </x-slot:actions>
 
     <div class="mb-6 grid grid-cols-2 gap-px border border-hairline bg-hairline lg:grid-cols-4">
         @foreach ([
-            ['Urgent port calls open', $urgentOpen, $urgentOpen > 0],
+            ['Urgent inquiries open', $urgentOpen, $urgentOpen > 0],
             ['RFQs received today', $newToday, false],
             ['Active services', $serviceCount, false],
-            ['Active catalog items', $productCount, false],
+            ['Active offices', $officeCount, false],
         ] as [$label, $value, $flag])
             <div class="bg-white px-5 py-4 {{ $flag ? 'border-l-4 border-signal' : '' }}">
                 <p class="text-[11px] font-semibold uppercase tracking-wide text-steel">{{ $label }}</p>
@@ -37,7 +37,7 @@
             <a href="{{ route('admin.inquiries.index') }}" class="text-[13px] font-semibold text-ink hover:underline">All RFQs</a>
         </div>
         @if ($recent->isEmpty())
-            <p class="card-body text-steel">No RFQs yet. Submissions from the website contact form and catalog appear here.</p>
+            <p class="card-body text-steel">No RFQs yet. Submissions from the website inquiry / RFQ form appear here.</p>
         @else
             <div class="overflow-x-auto">
                 <table class="table">

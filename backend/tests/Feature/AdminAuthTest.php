@@ -41,7 +41,7 @@ class AdminAuthTest extends TestCase
         $this->post('/admin/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/admin');
         $this->assertAuthenticatedAs($user);
         $this->assertNotNull($user->fresh()->last_login_at);
-        $this->get('/admin')->assertOk()->assertSee('Port Desk Overview')->assertHeader('Cache-Control', 'no-store, private');
+        $this->get('/admin')->assertOk()->assertSee('HMX Marine Overview')->assertHeader('Cache-Control', 'no-store, private');
     }
 
     public function test_wrong_password_and_disabled_account_get_same_generic_error(): void

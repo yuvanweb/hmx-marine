@@ -6,26 +6,38 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 
 export function SiteFooter({ site }: { site: SiteData }) {
   const s = site.settings;
+  const offices = site.offices ?? [];
 
   return (
     <footer className="bg-navy text-steel-light">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+      <div className="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.15fr_1.45fr_0.85fr_1.15fr]">
         <div>
           <Image src="/brand/hmx-marine-logo-reversed.png" alt={s.company_brand} width={772} height={353} className="h-14 w-auto" unoptimized />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            {s.company_name} — marine electrical &amp; automation, vessel inspection &amp; survey, and spare parts &amp; ship stores for {s.service_area}.
+            {s.company_name} — electrical engineering, automation, instrumentation, and AI solutions for vessels and industrial facilities worldwide.
           </p>
+          {s.website_url && (
+            <p className="mt-3 text-xs">
+              <a href={s.website_url} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">
+                {s.website_url.replace(/^https?:\/\//, "")}
+              </a>
+            </p>
+          )}
         </div>
 
         <div>
-          <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">Divisions</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {site.divisions.map((d) => (
-              <li key={d.slug}>
-                <Link href={`/${d.page_slug}`} className="flex gap-3 hover:text-white">
-                  <span className="font-display font-semibold text-signal tabular-nums">{d.code}</span>
-                  {d.name}
-                </Link>
+          <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">Office Addresses</h2>
+          <ul className="mt-4 space-y-4 text-xs leading-relaxed">
+            {offices.map((office) => (
+              <li key={office.slug} className="flex gap-2.5">
+                <PinIcon size={16} className="mt-0.5 shrink-0 text-signal" />
+                <div>
+                  <p className="font-semibold text-white">{office.name}</p>
+                  {office.entity_name && !office.is_head_office && (
+                    <p className="text-steel-light">{office.entity_name}</p>
+                  )}
+                  <p className="whitespace-pre-line text-steel-light/90">{office.address}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -36,7 +48,7 @@ export function SiteFooter({ site }: { site: SiteData }) {
           <ul className="mt-4 space-y-2.5 text-sm">
             {site.navigation.map((n) => (
               <li key={n.slug}>
-                <Link href={n.path} className="hover:text-white">
+                <Link href={n.path} className="transition-colors hover:text-white">
                   {n.label}
                 </Link>
               </li>
@@ -45,14 +57,14 @@ export function SiteFooter({ site }: { site: SiteData }) {
         </div>
 
         <div>
-          <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">Port desk</h2>
+          <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-3">
               <ClockIcon size={18} className="mt-0.5 shrink-0 text-signal" />
               {s.port_desk_hours}
             </li>
             <li>
-              <a href={telHref(s.company_phone)} className="flex gap-3 hover:text-white">
+              <a href={telHref(s.company_phone)} className="flex gap-3 transition-colors hover:text-white">
                 <PhoneIcon size={18} className="mt-0.5 shrink-0 text-signal" />
                 {s.company_phone_display}
               </a>
@@ -63,7 +75,7 @@ export function SiteFooter({ site }: { site: SiteData }) {
                   href={whatsappUrl(s.whatsapp_phone_number, s.whatsapp_default_message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex gap-3 hover:text-white"
+                  className="flex gap-3 transition-colors hover:text-white"
                 >
                   <WhatsAppIcon size={18} className="mt-0.5 shrink-0 text-signal" />
                   WhatsApp
@@ -71,14 +83,10 @@ export function SiteFooter({ site }: { site: SiteData }) {
               </li>
             )}
             <li>
-              <a href={`mailto:${s.company_email}`} className="flex gap-3 break-all hover:text-white">
+              <a href={`mailto:${s.company_email}`} className="flex gap-3 break-all transition-colors hover:text-white">
                 <MailIcon size={18} className="mt-0.5 shrink-0 text-signal" />
                 {s.company_email}
               </a>
-            </li>
-            <li className="flex gap-3">
-              <PinIcon size={18} className="mt-0.5 shrink-0 text-signal" />
-              {s.office_location}
             </li>
           </ul>
         </div>
@@ -90,7 +98,7 @@ export function SiteFooter({ site }: { site: SiteData }) {
             © {s.company_name}. All rights reserved.
           </p>
           <p className="flex flex-wrap gap-x-3">
-            {site.compliance.map((c) => c.code.replace("-", " ")).join(" · ")}
+            Dubai · Chennai · Colombo
           </p>
         </div>
       </div>

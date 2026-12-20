@@ -5,9 +5,10 @@
         ['Dashboard', 'admin.dashboard', 'admin.dashboard'],
         ['RFQ Inbox', 'admin.inquiries.index', 'admin.inquiries.*'],
         ['Pages', 'admin.pages.index', 'admin.pages.*'],
+        ['Blog Posts', 'admin.posts.index', 'admin.posts.*'],
+        ['Divisions', 'admin.divisions.index', 'admin.divisions.*'],
         ['Services', 'admin.services.index', 'admin.services.*'],
-        ['Catalog Items', 'admin.products.index', 'admin.products.*'],
-        ['Catalog Categories', 'admin.categories.index', 'admin.categories.*'],
+        ['Offices', 'admin.offices.index', 'admin.offices.*'],
     ];
     if ($user?->isAdmin()) {
         $nav[] = ['Global Settings', 'admin.settings.edit', 'admin.settings.*'];
@@ -32,7 +33,7 @@
     <aside class="hidden w-60 shrink-0 flex-col bg-navy lg:flex" aria-label="Admin navigation">
         <a href="{{ route('admin.dashboard') }}" class="block border-b border-navy-line px-5 py-5">
             <img src="{{ asset('brand/hmx-marine-logo-reversed.png') }}" alt="HMX Marine" width="132" height="60" class="h-auto w-[132px]">
-            <span class="mt-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-steel-light">CMS &amp; Vessel RFQ CRM</span>
+            <span class="mt-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-steel-light">Marine &amp; Industrial CMS</span>
         </a>
         <nav class="flex-1 py-3">
             @foreach ($nav as [$label, $route, $pattern])

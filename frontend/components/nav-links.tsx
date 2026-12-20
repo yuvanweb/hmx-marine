@@ -15,7 +15,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
   const isActive = useIsActive();
 
   return (
-    <ul className="hidden items-stretch lg:flex">
+    <ul className="hidden items-center gap-1 rounded-full border border-line bg-mist/80 p-1 lg:flex">
       {items.map((item) => {
         const active = isActive(item.path);
         return (
@@ -23,15 +23,14 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
             <Link
               href={item.path}
               aria-current={active ? "page" : undefined}
-              className={`relative flex items-center px-3 font-display text-[15px] font-semibold tracking-wide transition-colors xl:px-4 ${
-                active ? "text-navy" : "text-steel hover:text-navy"
+              className={`relative flex items-center rounded-full px-4 py-1.5 font-display text-[14px] font-semibold tracking-wide transition-all duration-200 xl:px-5 ${
+                active
+                  ? "bg-navy text-white shadow-sm"
+                  : "text-navy/75 hover:bg-white hover:text-navy hover:shadow-xs"
               }`}
             >
               {item.label}
-              <span
-                aria-hidden
-                className={`absolute inset-x-3 bottom-0 h-[3px] xl:inset-x-4 ${active ? "bg-signal" : "bg-transparent"}`}
-              />
+              {active && <span aria-hidden className="ml-2 size-1.5 rounded-full bg-signal" />}
             </Link>
           </li>
         );

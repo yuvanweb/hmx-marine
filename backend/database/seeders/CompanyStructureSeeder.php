@@ -12,178 +12,201 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /**
- * Divisions, services, compliance standards and the 4-step methodology.
+ * Replaces all divisions, services, compliance standards and workflow steps
+ * strictly with the content from hmx-content.pdf.
  */
 class CompanyStructureSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->workflow();
-        $this->compliance();
+        // Remove all legacy content not in hmx-content.pdf.
+        Service::query()->delete();
+        Division::query()->delete();
+        ComplianceStandard::query()->delete();
+        WorkflowStep::query()->delete();
 
-        $electrical = Division::updateOrCreate(['slug' => 'marine-electrical-automation'], [
+        $this->workflow();
+
+        $automation = Division::create([
+            'slug' => 'marine-industrial-automation',
             'code' => '01',
-            'name' => 'Marine Electricals & Automation',
-            'tagline' => 'Vessels in service and newbuild projects — from troubleshooting and retrofit to design and commissioning.',
-            'summary' => 'Shipboard electrical and automation work across the wheel house, engine room and cargo control room — switchboards, VAMS, fire detection, tank gauging, ODME, ICCP and MGPS — plus newbuild electrical & automation design, supply, installation and commissioning for shipyards and owners.',
-            'page_slug' => 'electrical-automation',
+            'name' => 'Marine & Industrial Automation',
+            'tagline' => 'PLC, HMI, and SCADA programming and integration, alarm monitoring, power management, and instrumentation.',
+            'summary' => 'PLC, HMI, and SCADA programming and integration, alarm monitoring, power management, and instrumentation for new installations and retrofits worldwide.',
+            'page_slug' => 'services#marine-industrial-automation',
             'sort_order' => 1,
         ]);
 
-        $inspection = Division::updateOrCreate(['slug' => 'vessel-inspection-survey'], [
+        $electrical = Division::create([
+            'slug' => 'electrical-engineering-project-execution',
             'code' => '02',
-            'name' => 'Vessel Inspection & Survey',
-            'tagline' => 'Pre-AMSA, Pre-USCG and ISM readiness before the port state inspector boards.',
-            'summary' => 'Pre-inspection preparation for AMSA and USCG port state control, safety and ISM survey inspection reports, and individual machinery troubleshooting with written findings.',
-            'page_slug' => 'vessel-inspection',
+            'name' => 'Electrical Engineering & Project Execution',
+            'tagline' => 'Design, drawings, approval coordination, installation, testing, and commissioning.',
+            'summary' => 'Electrical and control system design, technical drawings and documentation, approval coordination, cable routing and layout, installation, testing, and commissioning.',
+            'page_slug' => 'services#electrical-engineering-project-execution',
             'sort_order' => 2,
         ]);
 
-        $supply = Division::updateOrCreate(['slug' => 'marine-spare-parts-ship-stores'], [
+        $troubleshooting = Division::create([
+            'slug' => 'troubleshooting-technical-support',
             'code' => '03',
-            'name' => 'Marine Spare Parts & Ship Stores',
-            'tagline' => 'Engine, electrical, navigation and safety spares with just-in-time port delivery.',
-            'summary' => 'Supply of engine, electrical, navigation and safety spares together with provisions, bonded, deck, engine and cabin stores — delivered to the vessel with customs clearance handled.',
-            'page_slug' => 'spare-parts-stores',
+            'name' => 'Troubleshooting & Technical Support',
+            'tagline' => 'Onboard, on-site, and remote fault diagnosis and engineering support.',
+            'summary' => 'Onboard, on-site, and remote support for electrical, instrumentation, and automation faults.',
+            'page_slug' => 'services#troubleshooting-technical-support',
             'sort_order' => 3,
         ]);
 
-        $this->services($electrical, [
-            ['Wheel House Systems', 'Wheel House', 'Fault-finding and repair of bridge electrical and automation systems, consoles, alarm panels and associated wiring.', ['Bridge console power supplies and distribution', 'Alarm and indication panels', 'Bridge equipment interfacing and wiring faults'], [], true],
-            ['Navigation Equipment', 'Wheel House', 'Troubleshooting and repair support for bridge navigation equipment ahead of sailing and inspection.', ['Radar, GPS and AIS fault diagnosis', 'Gyro and sensor interfacing', 'Power supply and signal checks'], ['SOLAS Ch. V'], false],
-            ['Engine Room Electrical & Automation', 'Engine Room', 'Electrical and control faults in the engine room — motors, starters, control circuits and automation loops.', ['Motor and starter troubleshooting', 'Control circuit and interlock faults', 'Automation loop checks'], [], true],
-            ['Vessel Alarm Monitoring System (VAMS)', 'Engine Room', 'Testing, fault-finding and channel verification on vessel alarm monitoring systems.', ['Channel-by-channel alarm verification', 'Sensor and I/O module faults', 'Extension alarm panel checks'], [], true],
-            ['Fuel Management Systems', 'Engine Room', 'Service and troubleshooting of fuel management system instrumentation and controls.', ['Flow and level instrumentation checks', 'Control and display faults'], [], false],
-            ['Pressure & Temperature Transmitter Calibration', 'Instrumentation', 'Calibration of pressure and temperature transmitters with recorded as-found / as-left results.', ['Pressure transmitter calibration', 'Temperature sensor and transmitter calibration', 'Calibration records for class and PSC review'], [], false],
-            ['Cargo Control Room Systems', 'Cargo Control Room', 'Electrical and automation work on cargo control room consoles, mimic panels and associated control systems.', ['Console and mimic panel faults', 'Cargo pump and valve control interfaces'], [], false],
-            ['Remote Valve Control', 'Cargo Control Room', 'Troubleshooting of remote valve control systems, position indication and control panels.', ['Valve position indication faults', 'Control panel and solenoid checks'], [], false],
-            ['WBT & Cargo Tank Level Gauging', 'Cargo Control Room', 'Water ballast tank and cargo tank level gauging — sensor checks, calibration and display faults.', ['Level sensor checks and calibration', 'Gauging display and alarm faults'], [], false],
-            ['ODME (MEPC 108)', 'Cargo Control Room', 'Oil Discharge Monitoring Equipment testing and troubleshooting to MEPC.108(49) requirements.', ['ODME functional testing', 'Sensor, flow meter and recorder faults', 'Pre-inspection readiness checks'], ['MEPC.108(49)', 'MARPOL Annex I'], true],
-            ['Conventional & Addressable Fire Detection', 'Safety Systems', 'Testing and fault-finding on conventional and addressable fire detection systems.', ['Detector and loop testing', 'Panel fault diagnosis', 'Zone and address verification'], ['SOLAS Ch. II-2', 'FSS Code'], true],
-            ['FFE / LFA Equipment', 'Safety Systems', 'Fire-fighting equipment and life-saving appliance electrical checks and support ahead of surveys.', ['Electrical checks on FFE / LFA equipment', 'Pre-survey readiness support'], ['SOLAS Ch. II-2', 'SOLAS Ch. III'], false],
-            ['Main & Emergency Switchboard Testing, Modification & Retrofit', 'Switchboards & Power', 'Testing, modification and retrofit of main and emergency switchboards, breakers and protection devices.', ['Breaker and protection relay testing', 'Insulation resistance checks', 'Switchboard modification and retrofit works'], [], true],
-            ['ICCP Hull Protection', 'Hull & Antifouling', 'Impressed Current Cathodic Protection system testing, troubleshooting and reference electrode checks.', ['Controller and power unit faults', 'Anode and reference electrode checks', 'Output and protection level verification'], [], true],
-            ['MGPS Antifouling', 'Hull & Antifouling', 'Marine Growth Prevention System checks, controller faults and anode current verification.', ['Controller fault diagnosis', 'Anode current verification'], [], false],
+        $ai = Division::create([
+            'slug' => 'ai-solutions-marine-industrial',
+            'code' => '04',
+            'name' => 'AI Solutions for Marine & Industrial Operations',
+            'tagline' => 'In-house AI applications using CCTV feeds, alarms, and equipment data.',
+            'summary' => 'In-house AI development for energy efficiency monitoring, CCTV-based fire and smoke detection with PPE compliance monitoring, and Electrical automated fault diagnosis.',
+            'page_slug' => 'ai-solutions',
+            'sort_order' => 4,
         ]);
 
-        $this->newbuild($electrical);
-
-        $this->services($inspection, [
-            ['Pre-AMSA Preparation Assistance', 'Port State Readiness', 'Onboard pre-inspection to prepare vessels for Australian Maritime Safety Authority port state control before arrival in Australian ports.', ['Walk-through against common AMSA deficiency areas', 'Written findings with rectification list', 'Close-out support before arrival'], ['AMSA', 'PSC'], true],
-            ['Pre-USCG Preparation Assistance', 'Port State Readiness', 'Onboard pre-inspection to prepare vessels for United States Coast Guard port state control examinations.', ['Walk-through against USCG examination focus areas', 'Written findings with rectification list', 'Close-out support before arrival'], ['USCG', 'PSC'], true],
-            ['Safety & ISM Survey Inspection Reports', 'Safety Management', 'Safety and ISM survey inspections with formal reports for owners, managers and superintendents.', ['Safety equipment and documentation review', 'ISM / SMS implementation checks', 'Formal inspection report'], ['ISM Code', 'SOLAS Ch. IX'], true],
-            ['Individual Machinery Troubleshooting & Reporting', 'Machinery Diagnostics', 'Diagnosis of individual machinery faults with a written troubleshooting report and recommended repairs.', ['On-site fault diagnosis', 'Root cause findings', 'Repair recommendations and report'], [], false],
+        $logistics = Division::create([
+            'slug' => 'logistics-transportation-uae',
+            'code' => '05',
+            'name' => 'Logistics & Transportation in the UAE',
+            'tagline' => 'Worldwide marine spare parts supply and UAE road transportation.',
+            'summary' => 'Road transportation and delivery coordination for container industrial equipment, and project materials across the UAE.',
+            'page_slug' => 'services#logistics-transportation-uae',
+            'sort_order' => 5,
         ]);
 
-        $this->services($supply, [
-            ['Engine Spare Parts Supply', 'Spare Parts', 'Spares for main engines, auxiliary engines and generators against maker part numbers.', ['Main engine spares', 'Auxiliary engine spares', 'Generator spares'], [], false],
-            ['Electrical Spare Parts Supply', 'Spare Parts', 'Marine batteries, circuit breakers and marine cables supplied against requisition.', ['Batteries', 'Breakers', 'Marine cables'], [], false],
-            ['Navigation & Safety Equipment Supply', 'Spare Parts', 'Radar, GPS, AIS, life rafts and PPE supplied to the vessel.', ['Radar, GPS, AIS', 'Life rafts', 'PPE'], [], false],
-            ['Ship Stores & Provisions', 'Ship Stores', 'Provisions, bonded stores, deck and engine stores, and cabin stores.', ['Provisions', 'Bonded stores', 'Deck & engine stores', 'Cabin stores'], [], false],
-            ['Just-in-Time Port Delivery & Customs Clearance', 'Logistics', 'Worldwide just-in-time delivery to the vessel at port, with customs clearance handled.', ['Delivery timed to vessel ETA', 'Customs clearance'], [], true],
+        // 01: Marine & Industrial Automation (6 services)
+        $this->seedServices($automation, 'in_service', [
+            [
+                'Marine & Industrial Automation Projects',
+                'Automation Systems',
+                'We design, program, and integrate automation systems for new installations and retrofits. Our scope includes PLC programming, HMI and SCADA development, instrumentation integration, alarm monitoring, and control system upgrades. We assess the existing equipment and interfaces, develop the required control logic and operator displays, and verify system operation during testing and commissioning.',
+                ['PLC programming', 'HMI and SCADA development', 'Instrumentation integration', 'Alarm monitoring and control system upgrades', 'Control logic, operator displays, testing and commissioning'],
+                true,
+            ],
+            [
+                'Alarm Monitoring Systems (AMS)',
+                'Automation Systems',
+                'We integrate machinery alarms, equipment status signals, and event records into a central monitoring system. Operators can see which equipment or area generated an alarm and review the event history when investigating a fault. Our scope can cover field-signal integration, PLC configuration, HMI graphics, alarm annunciation, and functional testing.',
+                ['Field-signal integration', 'PLC configuration', 'HMI graphics', 'Alarm annunciation', 'Functional testing and event history'],
+                true,
+            ],
+            [
+                'Main Engine Performance Monitoring',
+                'Automation Systems',
+                'We bring available main engine operating measurements into a monitoring interface so engineering teams can review current conditions and historical trends. Depending on the available instruments and engine interfaces, readings may include engine speed, load, temperatures, and pressures. Comparing readings under similar operating conditions helps crews investigate changes in performance and plan follow-up checks.',
+                ['Engine speed and load monitoring', 'Temperatures and pressures tracking', 'Current conditions and historical trends'],
+                false,
+            ],
+            [
+                'Tank Gauging Systems',
+                'Instrumentation',
+                'We provide remote level monitoring for onboard tanks, including fuel, freshwater, ballast, and service tanks. We integrate level transmitters with PLCs, operator displays, and alarm systems so crews can view tank levels from designated stations. The project scope can include instrumentation selection, cable and signal integration, calibration, and high-level alarm testing where required.',
+                ['Fuel, freshwater, ballast, and service tanks', 'Instrumentation selection', 'Cable and signal integration', 'Calibration and high-level alarm testing'],
+                false,
+            ],
+            [
+                'Bilge Alarm Systems',
+                'Instrumentation',
+                'We integrate bilge level switches and sensors with local indicators and central alarm systems. Alarm displays can identify the compartment or bilge well that requires attention. During commissioning, we verify the signals from each monitored location and check that visual and audible indications reach the required operator stations.',
+                ['Bilge level switches and sensors', 'Local indicators and central alarm systems', 'Visual and audible indication verification'],
+                false,
+            ],
+            [
+                'Other Automation & Instrumentation Projects',
+                'Automation & Instrumentation',
+                'We support power management systems, remote valve control, machinery monitoring, PLC and SCADA retrofits, and instrumentation upgrades. For retrofit projects, we assess the existing panel, field devices, cabling, and communication interfaces to determine which components can be retained and where upgrades are required. We also integrate level, pressure, temperature, and other process instrumentation into new or existing control systems.',
+                ['Power management systems', 'Remote valve control and machinery monitoring', 'PLC and SCADA retrofits', 'Level, pressure, temperature, and process instrumentation'],
+                false,
+            ],
+        ]);
+
+        // 02: Electrical Engineering & Project Execution
+        $this->seedServices($electrical, 'in_service', [
+            [
+                'Electrical Engineering & Project Execution',
+                'Electrical Engineering',
+                'We deliver electrical and control engineering services for vessels, shipyards, and industrial facilities. Our scope covers design, drawings, technical documentation, approval coordination, cable routing and layout, panel and field installation, testing, and commissioning. We coordinate the work from the initial survey through installation and functional verification so the completed system can be handed over with the relevant documentation.',
+                ['Design, drawings, and technical documentation', 'Approval coordination', 'Cable routing and layout', 'Panel and field installation', 'Testing, commissioning, and handover documentation'],
+                true,
+            ],
+        ]);
+
+        // 03: Troubleshooting & Technical Support
+        $this->seedServices($troubleshooting, 'in_service', [
+            [
+                'Troubleshooting & Technical Support',
+                'Technical Support',
+                'We provide onboard, on-site, and remote support for electrical, automation, and instrumentation faults. Our engineers trace the problem from field instruments, wiring, and power supplies through PLC inputs and outputs, communication links, and operator interfaces. Where remote access is available, we can review alarms, trends, and system status to help the crew narrow down the fault and plan the next checks.',
+                ['Onboard, on-site, and remote fault support', 'Field instruments, wiring, and power supplies tracing', 'PLC inputs/outputs, communication links, and operator interfaces', 'Remote alarm, trend, and system status review'],
+                true,
+            ],
+        ]);
+
+        // 04: AI Solutions for Marine & Industrial Operations (3 services)
+        $this->seedServices($ai, 'ai', [
+            [
+                'CCTV-Based Fire, Smoke & PPE Monitoring',
+                'AI Solutions',
+                'Our computer vision applications analyze camera feeds for visible signs of fire or smoke and can alert operators when a monitored condition is detected. The same approach can flag visible gaps in required personal protective equipment, such as missing helmets or eye protection in designated work areas. Camera coverage, lighting, monitored areas, and alert routing are assessed for each installation.',
+                ['Fire and smoke visual detection alerts', 'PPE compliance monitoring (helmets, eye protection)', 'Camera coverage, lighting, and alert routing assessment'],
+                true,
+            ],
+            [
+                'Energy Efficiency Monitoring',
+                'AI Solutions',
+                'We use available energy and equipment operating data to show how consumption changes over time and under different operating conditions. Operators can review higher-than-expected usage, compare performance across operating periods, and identify equipment or processes that warrant closer investigation.',
+                ['Energy and equipment operating data analysis', 'Performance comparison across operating periods', 'Identification of higher-than-expected usage'],
+                true,
+            ],
+            [
+                'Automated Electrical & Automation Fault Diagnosis',
+                'AI Solutions',
+                'We use alarm histories, equipment readings, and operating trends to identify abnormal patterns and help technical teams narrow down likely fault areas. The findings can support onboard inspections and remote troubleshooting by giving engineers a clearer view of what happened before, during, and after a fault.',
+                ['Alarm histories, equipment readings, and operating trends', 'Abnormal pattern identification', 'Pre-fault, during-fault, and post-fault visibility'],
+                false,
+            ],
+        ]);
+
+        // 05: Marine Spare Parts Supply & Road Transportation in the UAE (2 services)
+        $this->seedServices($logistics, 'logistics', [
+            [
+                'Marine Spare Parts Supply',
+                'Spare Parts & Logistics',
+                'We source and supply marine electrical, automation, and instrumentation spares worldwide. Typical requirements include PLC modules, relays, sensors, transmitters, and related control components. We review available part numbers, equipment details, and specifications to help identify suitable replacements for routine maintenance, system repairs, and retrofit work.',
+                ['PLC modules, relays, sensors, and transmitters', 'Worldwide sourcing and supply', 'Part number and specification review for maintenance, repairs, and retrofits'],
+                true,
+            ],
+            [
+                'Road Transportation in the UAE',
+                'Spare Parts & Logistics',
+                'We coordinate road transportation across the UAE for containers, marine spare parts, industrial equipment, and project materials. The service covers pickup and delivery coordination with suppliers, warehouses, and receiving teams. Each movement is planned around the cargo dimensions, collection point, destination, site access, and delivery schedule.',
+                ['Containers, marine spare parts, industrial equipment, and project materials', 'Pickup and delivery coordination with suppliers, warehouses, and receiving teams', 'Planned around cargo dimensions, site access, and delivery schedule'],
+                false,
+            ],
         ]);
     }
 
     /**
-     * Newbuild electrical & automation — content from HMX_Marine_Shipbuilding_Brochure_Updated.pdf.
+     * @param  list<array{0: string, 1: string, 2: string, 3: list<string>, 4: bool}>  $rows
      */
-    private function newbuild(Division $electrical): void
+    private function seedServices(Division $division, string $track, array $rows): void
     {
-        $rows = [
-            ['Newbuild Engineering & Design', 'Design the vessel as one system.', 'Engineering & Design',
-                'Set the electrical and automation design basis early so the shipyard and equipment makers can engineer to the same interfaces.', [
-                    ['Power studies', 'Electrical load balance for normal and emergency operation, short-circuit calculations, voltage drop, and protection coordination.'],
-                    ['Automation engineering', 'Control narratives, network architecture, instrument index, I/O and alarm lists, and cause-and-effect matrices.'],
-                    ['Drawings and schedules', 'Single-line diagrams, cable routes and schedules, equipment layouts, termination drawings, and material take-offs.'],
-                    ['Class and yard coordination', 'Submission register, vendor drawing review, responsibility matrix, and tracking of comments through approval.'],
-                ], true],
-            ['Electrical Power & Distribution', 'Power for every operating mode.', 'Power & Distribution',
-                'Engineer and integrate the power systems that serve propulsion, machinery, accommodation, and emergency loads.', [
-                    ['Generation and distribution', 'Main and emergency generator interfaces, main and emergency switchboards, transformers, distribution boards, and shore connection.'],
-                    ['Protection and control power', 'Protection settings, metering, earth-fault and insulation monitoring, UPS, battery chargers, and DC supplies.'],
-                    ['Motor feeders and drives', 'Motor control centres, starters, VFDs, and local controls for pumps, fans, compressors, winches, and other auxiliaries.'],
-                    ['Lighting and small power', 'Normal, emergency, deck, and navigation lighting, sockets, and their distribution and monitoring.'],
-                ], false],
-            ['Integrated Automation (IAS, AMS & PMS)', 'Control, alarms and power management.', 'Integrated Automation',
-                'Bring machinery signals, alarms, and power management into the ship’s operating stations, with interfaces defined for each OEM package.', [
-                    ['IAS, AMS and SCADA', 'PLC and remote I/O, engine control room and bridge HMIs, alarm history, event logging, trends, and engineer call where specified.'],
-                    ['Power Management System', 'Generator sequencing, synchronization, load sharing, load shedding, and blackout recovery, coordinated with OEM controls.'],
-                    ['Propulsion and steering', 'Interfaces for main engine control, CPP, thrusters, steering gear, rudder angle, and local and remote stations.'],
-                    ['Machinery auxiliaries', 'Control and monitoring for pumps, boilers, compressors, HVAC, refrigeration, freshwater, and waste treatment packages.'],
-                ], true],
-            ['Instrumentation & Fluid Systems', 'Measure the tank. Confirm the valve.', 'Instrumentation',
-                'Give operators a clear view of levels, flow paths, pump status, and valve position from the relevant local and remote stations.', [
-                    ['Tank gauging', 'Level, pressure, and temperature instrumentation, tank volume indication, and high-level or overfill alarm interfaces as specified.'],
-                    ['Valve remote control', 'Actuator and solenoid interfaces, open and closed feedback, local and remote selection, and pump and valve interlocks.'],
-                    ['Bilge, ballast and cargo', 'Pump and valve sequencing, bilge alarm points, ballast water treatment interfaces, and vessel-specific cargo monitoring.'],
-                    ['Calibration and loop records', 'Instrument range and scaling, loop checks, and documented verification from the field device to the operator display.'],
-                ], false],
-            ['Bridge, Safety & Vessel Networks', 'Connect the bridge and engine room.', 'Bridge & Networks',
-                'Coordinate equipment power, cabling, and data interfaces with the shipyard and specialist system makers.', [
-                    ['Navigation and communications', 'Radar, ECDIS, AIS, GMDSS, VDR, navigation sensors, autopilot, PA and general alarm, talkback, and CCTV interfaces.'],
-                    ['Safety system interfaces', 'Fire and gas detection, fixed firefighting status, emergency stops, ventilation shutdowns, and cargo ESD where applicable. Preserve required safety independence.'],
-                    ['Vessel-specific engineering', 'Hazardous-area equipment for tankers, redundant power and control for DP vessels, or battery and propulsion interfaces for hybrid vessels.'],
-                    ['Operational technology networks', 'Network segregation, controlled access, backup and recovery planning, and class cyber requirements where applicable.'],
-                ], false],
-            ['Procurement & Onboard Installation', 'From equipment selection to fit-out.', 'Procurement & Installation',
-                'Coordinate fabrication, material deliveries, and onboard access with the vessel’s build sequence.', [
-                    ['Equipment and panel supply', 'Vendor specifications, certificate review where required, panel fabrication, labelling, and factory acceptance testing.'],
-                    ['Cable infrastructure', 'Cable trays and ladders, supports, glands, junction boxes, and transits. Coordinate penetrations and segregation with the yard.'],
-                    ['Installation and termination', 'Equipment mounting, cable pulling and dressing, power and instrument terminations, fibre, earthing, and bonding.'],
-                    ['Inspection records', 'Track cable and equipment IDs, inspections, drawing revisions, and outstanding work before energization.'],
-                ], false],
-            ['Commissioning & Handover', 'Prove the systems before delivery.', 'Commissioning',
-                'Verify individual equipment first, then test the integrated vessel functions against agreed procedures with the yard and OEMs.', [
-                    ['Pre-commissioning', 'Continuity, insulation resistance, point-to-point and loop checks, instrument calibration, and protection setting verification.'],
-                    ['Dock and sea trials', 'Synchronizing and load sharing, emergency power transfer, blackout recovery, alarm and shutdown tests, and applicable redundancy checks.'],
-                    ['Class and owner witnessing', 'Coordinate witness points and record results against approved procedures. Track punch-list items and retests.'],
-                    ['Handover and support', 'As-built drawings, test records, software backups and licences, operating manuals, spares lists, and crew familiarization.'],
-                ], true],
-            ['AI-Powered CCTV Fire Monitoring', 'Optional newbuild package.', 'Optional Package',
-                'Monitor selected onboard camera views for visible signs of smoke or flame and prompt the crew to investigate. Supplementary monitoring alongside the vessel’s required fire detection and alarm system.', [
-                    ['Video analysis', 'The onboard AI server analyses supported live camera streams from the network video recorder (NVR) or directly from compatible cameras.'],
-                    ['Crew alerts', 'A visual alert identifies the camera and monitored area so the crew can review the live view. An audible alert can be provided at agreed locations.'],
-                    ['Coverage planning', 'Candidate areas include machinery spaces, pump rooms and workshops. Camera selection and placement depend on lighting, field of view and area classification.'],
-                    ['Testing and integration', 'Verify supported streams, detection performance and alert routing onboard. Assess steam, glare and obstructions that can affect video detection.'],
-                ], false],
-        ];
-
-        foreach ($rows as $i => [$name, $headline, $group, $summary, $scope, $featured]) {
-            Service::updateOrCreate(['slug' => Str::slug($name)], [
-                'division_id' => $electrical->id,
-                'track' => 'newbuild',
-                'name' => $name,
-                'headline' => $headline,
-                'system_group' => $group,
-                'summary' => $summary,
-                'scope' => array_map(fn (array $s) => ['title' => $s[0], 'text' => $s[1]], $scope),
-                'standards' => [],
-                'is_featured' => $featured,
-                'is_active' => true,
-                'sort_order' => 100 + $i + 1,
-                'meta_title' => Str::limit($name.' — Newbuild | HMX Marine', 70, ''),
-                'meta_description' => Str::limit($summary, 165),
-            ]);
-        }
-    }
-
-    /**
-     * @param  list<array{0: string, 1: string, 2: string, 3: list<string>, 4: list<string>, 5: bool}>  $rows
-     */
-    private function services(Division $division, array $rows): void
-    {
-        foreach ($rows as $i => [$name, $group, $summary, $scope, $standards, $featured]) {
-            Service::updateOrCreate(['slug' => Str::slug($name)], [
+        foreach ($rows as $i => [$name, $group, $summary, $scope, $featured]) {
+            Service::create([
                 'division_id' => $division->id,
-                'track' => 'in_service',
+                'track' => $track,
+                'slug' => Str::slug($name),
                 'name' => $name,
                 'system_group' => $group,
                 'summary' => $summary,
                 'scope' => array_map(fn (string $s) => ['title' => $s, 'text' => null], $scope),
-                'standards' => $standards,
+                'standards' => [],
                 'is_featured' => $featured,
                 'is_active' => true,
-                'sort_order' => $i + 1,
+                'sort_order' => ($division->sort_order * 10) + $i + 1,
                 'meta_title' => Str::limit($name.' | HMX Marine', 70, ''),
                 'meta_description' => Str::limit($summary, 165),
             ]);
@@ -193,33 +216,18 @@ class CompanyStructureSeeder extends Seeder
     private function workflow(): void
     {
         $steps = [
-            ['01', 'Assessment', 'Engineer attends onboard or reviews the requisition to establish the fault, scope and class / PSC requirements.'],
-            ['02', 'Planning', 'Scope, spares, manpower and attendance are planned around the vessel’s port stay and ETA.'],
-            ['03', 'Repairing', 'Repairs, modifications or supply are executed onboard by qualified marine engineers.'],
-            ['04', 'Testing', 'Systems are function-tested and results recorded before handover to the Chief Engineer.'],
+            ['01', 'Assessment & Design', 'Initial survey, assessment of existing equipment and interfaces, electrical and control system design, drawings, and technical documentation.'],
+            ['02', 'Approval & Planning', 'Approval coordination, cable routing and layout, instrumentation selection, and execution planning around vessel or facility schedules.'],
+            ['03', 'Installation & Integration', 'Panel and field installation, cabling and termination, field instrument installation and calibration, PLC and SCADA integration.'],
+            ['04', 'Testing & Handover', 'Loop checks, functional verification, testing, commissioning, and handover with complete technical documentation.'],
         ];
 
         foreach ($steps as $i => [$number, $title, $description]) {
-            WorkflowStep::updateOrCreate(['number' => $number], [
-                'title' => $title, 'description' => $description, 'sort_order' => $i + 1,
-            ]);
-        }
-    }
-
-    private function compliance(): void
-    {
-        $standards = [
-            ['AMSA', 'Australian Maritime Safety Authority', 'Port state control inspections for foreign-flagged vessels calling at Australian ports.'],
-            ['USCG', 'United States Coast Guard', 'Port state control examinations for foreign vessels operating in US waters.'],
-            ['PARIS-MOU', 'Paris MoU on Port State Control', 'Harmonised port state control regime covering European and North Atlantic ports.'],
-            ['PSC', 'Port State Control', 'Inspection of foreign ships in national ports to verify compliance with SOLAS, MARPOL, STCW and MLC.'],
-            ['ISM', 'International Safety Management Code', 'SOLAS Chapter IX standard for the safe management and operation of ships.'],
-            ['MEPC-108', 'MEPC.108(49) — ODME', 'IMO guidelines and specifications for oil discharge monitoring and control systems on oil tankers.'],
-        ];
-
-        foreach ($standards as $i => [$code, $name, $description]) {
-            ComplianceStandard::updateOrCreate(['code' => $code], [
-                'name' => $name, 'description' => $description, 'sort_order' => $i + 1,
+            WorkflowStep::create([
+                'number' => $number,
+                'title' => $title,
+                'description' => $description,
+                'sort_order' => $i + 1,
             ]);
         }
     }

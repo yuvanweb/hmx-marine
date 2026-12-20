@@ -78,30 +78,30 @@ class AdminContentTest extends TestCase
             'owner_type' => 'App\\Models\\User', 'owner_id' => 1, 'collection' => 'gallery', 'files' => [$this->jpegWithExif()],
         ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('owner_type');
 
-        $product = Product::firstOrFail();
+        $service = Service::firstOrFail();
         $this->actingAs($this->admin())->post('/admin/media', [
-            'owner_type' => 'product', 'owner_id' => $product->id, 'collection' => 'downloads', 'files' => [$this->jpegWithExif()],
+            'owner_type' => 'service', 'owner_id' => $service->id, 'collection' => 'downloads', 'files' => [$this->jpegWithExif()],
         ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('collection');
     }
 
     public function test_page_background_slots_are_ordered_and_exposed_by_the_api(): void
     {
-        $page = Page::where('slug', 'vessel-inspection')->firstOrFail();
+        $page = Page::where('slug', 'services')->firstOrFail();
 
         $this->actingAs($this->admin())->post('/admin/media', [
             'owner_type' => 'page', 'owner_id' => $page->id, 'collection' => 'background',
             'files' => [$this->jpegWithExif(1200, 600), $this->jpegWithExif(900, 600)],
         ], ['Accept' => 'application/json'])->assertCreated();
 
-        $backgrounds = $this->getJson('/api/v1/pages/vessel-inspection')->assertOk()->json('data.backgrounds');
+        $backgrounds = $this->getJson('/api/v1/pages/services')->assertOk()->json('data.backgrounds');
         $this->assertCount(2, $backgrounds);
         $this->assertSame(['background', 'background'], array_column($backgrounds, 'collection'));
         $this->assertSame([1200, 900], array_column($backgrounds, 'width'));
-        Queue::assertPushed(RevalidateFrontendJob::class, fn ($job) => in_array('page:vessel-inspection', $job->tags, true));
+        Queue::assertPushed(RevalidateFrontendJob::class, fn ($job) => in_array('page:services', $job->tags, true));
 
         // Backgrounds are a page-only slot.
         $this->actingAs($this->admin())->post('/admin/media', [
-            'owner_type' => 'product', 'owner_id' => Product::firstOrFail()->id, 'collection' => 'background', 'files' => [$this->jpegWithExif()],
+            'owner_type' => 'service', 'owner_id' => Service::firstOrFail()->id, 'collection' => 'background', 'files' => [$this->jpegWithExif()],
         ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('collection');
     }
 
@@ -127,7 +127,8 @@ class AdminContentTest extends TestCase
 
     public function test_datasheet_pdf_upload_and_reorder_and_delete(): void
     {
-        $product = Product::firstOrFail();
+        $category = \App\Models\ProductCategory::create(['slug' => 'automation', 'name' => 'Automation', 'sort_order' => 1]);
+        $product = Product::create(['product_category_id' => $category->id, 'slug' => 'plc-module', 'name' => 'PLC Module', 'summary' => 'Test module', 'is_active' => true]);
         $admin = $this->admin();
 
         $this->actingAs($admin)->post('/admin/media', [
@@ -154,7 +155,6 @@ class AdminContentTest extends TestCase
         $page = Page::where('slug', 'about')->firstOrFail();
         $sections = $page->sections;
         $sections['vision']['text'] = 'Updated <b>vision</b>';
-        $sections['quality']['items'] = ['__lines' => "Line one\n\nLine two"];
         $sections['injected'] = ['evil' => 'x'];
 
         $this->actingAs($this->admin('editor'))->put("/admin/pages/{$page->slug}", [
@@ -173,7 +173,6 @@ class AdminContentTest extends TestCase
         $this->assertStringNotContainsString('javascript:', $page->body);
         $this->assertStringNotContainsString('<iframe', $page->body);
         $this->assertSame('Updated vision', $page->sections['vision']['text']);
-        $this->assertSame(['Line one', 'Line two'], $page->sections['quality']['items']);
         $this->assertArrayNotHasKey('injected', $page->sections);
         Queue::assertPushed(RevalidateFrontendJob::class, fn ($job) => in_array('page:about', $job->tags, true));
     }
@@ -210,13 +209,18 @@ class AdminContentTest extends TestCase
     public function test_admin_screens_render(): void
     {
         $admin = $this->admin();
-        $product = Product::firstOrFail();
+        $division = Division::firstOrFail();
         $service = Service::firstOrFail();
+        $office = \App\Models\Office::firstOrFail();
+        $post = \App\Models\BlogPost::firstOrFail();
 
         foreach ([
-            '/admin', '/admin/pages', '/admin/pages/home/edit', '/admin/pages/electrical-automation/edit',
+            '/admin', '/admin/pages', '/admin/pages/home/edit', '/admin/pages/services/edit',
+            '/admin/posts', '/admin/posts/create', "/admin/posts/{$post->id}/edit",
+            '/admin/divisions', "/admin/divisions/{$division->id}/edit",
             '/admin/services', '/admin/services/create', "/admin/services/{$service->id}/edit",
-            '/admin/products', '/admin/products/create', "/admin/products/{$product->id}/edit",
+            '/admin/offices', '/admin/offices/create', "/admin/offices/{$office->id}/edit",
+            '/admin/products', '/admin/products/create',
             '/admin/categories', '/admin/settings', '/admin/users', '/admin/users/create',
         ] as $url) {
             $this->actingAs($admin)->get($url)->assertOk();

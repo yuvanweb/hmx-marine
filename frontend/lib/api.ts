@@ -1,7 +1,7 @@
 import "server-only";
 
 import { notFound } from "next/navigation";
-import type { PagePayload, SiteData, SitemapData } from "./types";
+import type { BlogPost, PagePayload, SiteData, SitemapData } from "./types";
 
 const API = (process.env.HMX_API_URL ?? "http://127.0.0.1:8001/api/v1").replace(/\/$/, "");
 
@@ -48,4 +48,26 @@ export async function getPage(slug: string): Promise<PagePayload> {
 
 export async function getSitemap(): Promise<SitemapData> {
   return (await getJson<{ data: SitemapData }>("/sitemap")).data;
+}
+
+export async function getBlogPosts(): Promise<{ data: BlogPost[]; categories: string[] } | null> {
+  try {
+    return await getJson<{ data: BlogPost[]; categories: string[] }>("/blog");
+  } catch (e) {
+    if (e instanceof ApiNotFound) {
+      return null;
+    }
+    throw e;
+  }
+}
+
+export async function getBlogPost(slug: string): Promise<{ data: BlogPost; related: BlogPost[] } | null> {
+  try {
+    return await getJson<{ data: BlogPost; related: BlogPost[] }>(`/blog/${encodeURIComponent(slug)}`);
+  } catch (e) {
+    if (e instanceof ApiNotFound) {
+      return null;
+    }
+    throw e;
+  }
 }
