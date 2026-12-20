@@ -49,3 +49,8 @@ export const RFQ_CATEGORIES = [
   "Road Transportation in the UAE",
   "Other",
 ];
+
+export const EXCLUDED_SERVICE_SLUGS = new Set([
+  "bilge-alarm-systems",
+  "marine-industrial-automation-projects",
+]);

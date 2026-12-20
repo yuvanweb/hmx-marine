@@ -117,37 +117,63 @@ export default async function ContactPage() {
                 </div>
               )}
             </div>
-
-            {offices.length > 0 && (
-              <div className="hmx-card border border-line-strong bg-white p-6">
-                <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-navy uppercase">
-                  {text(section(sec, "offices"), "title", "Office Addresses")}
-                </h2>
-                <ul className="mt-4 divide-y divide-line">
-                  {offices.map((office) => (
-                    <li key={office.slug} className="py-4 first:pt-0 last:pb-0">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-start gap-2">
-                          <PinIcon size={16} className="mt-0.5 shrink-0 text-signal" />
-                          <h3 className="text-sm font-semibold text-navy">{office.name}</h3>
-                        </div>
-                        {office.is_head_office && (
-                          <span className="shrink-0 bg-signal px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-navy uppercase">
-                            Head Office
-                          </span>
-                        )}
-                      </div>
-                      {office.entity_name && !office.is_head_office && (
-                        <p className="mt-1.5 pl-6 text-xs font-semibold text-navy">{office.entity_name}</p>
-                      )}
-                      <p className="mt-1 pl-6 whitespace-pre-line text-xs leading-relaxed text-steel">{office.address}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </aside>
         </div>
+
+        {offices.length > 0 && (
+          <div className="wrap relative pb-14 lg:pb-16">
+            <div className="border-t border-line-strong pt-10">
+              <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-navy uppercase">
+                {text(section(sec, "offices"), "title", "Office Addresses")}
+              </h2>
+              <ul className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {offices.map((office) => {
+                  const mapQuery = [office.entity_name, office.address.replace(/\s*\n+\s*/g, ", ")].filter(Boolean).join(", ");
+                  const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+                  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+                  return (
+                    <li key={office.slug} className="hmx-card flex flex-col border border-line-strong bg-white md:last:col-span-2 lg:last:col-span-1">
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-start gap-2">
+                            <PinIcon size={16} className="mt-1 shrink-0 text-signal" />
+                            <h3 className="text-base font-semibold text-navy">{office.name}</h3>
+                          </div>
+                          {office.is_head_office && (
+                            <span className="shrink-0 bg-signal px-2 py-0.5 text-[10px] font-bold tracking-wider text-navy uppercase">
+                              Head Office
+                            </span>
+                          )}
+                        </div>
+                        {office.entity_name && !office.is_head_office && (
+                          <p className="mt-1.5 pl-6 text-xs font-semibold text-navy">{office.entity_name}</p>
+                        )}
+                        <p className="mt-1.5 pl-6 whitespace-pre-line text-sm leading-relaxed text-steel">{office.address}</p>
+                        <a
+                          href={mapsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link mt-auto inline-block pl-6 pt-3 text-xs"
+                        >
+                          Open in Google Maps →
+                        </a>
+                      </div>
+                      <div className="relative aspect-[16/10] border-t border-line bg-mist">
+                        <iframe
+                          title={`Map of ${office.name}`}
+                          src={embedSrc}
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          className="size-full border-0"
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        )}
       </section>
     </>
   );

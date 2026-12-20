@@ -54,7 +54,7 @@ class PageSeeder extends Seeder
                 'route_path' => '/about',
                 'nav_label' => 'About Us',
                 'eyebrow' => 'About HMX Marine',
-                'title' => 'About Us',
+                'title' => 'Our Story',
                 'lead' => 'HMX Marine brings 18 years of hands-on marine industry experience to electrical and automation projects. We work with shipowners, ship managers, shipyards, and industrial operators to design, integrate, and maintain the systems their teams rely on to run equipment, monitor operating conditions, and respond to faults.',
                 'body' => '<p>Our work covers electrical and control system design, technical documentation, approval coordination, cable routing, panel and field installation, instrumentation, testing, and commissioning. We take on individual system upgrades as well as projects that bring several electrical and automation systems together. We also develop AI applications in-house for marine and industrial operations, with a focus on energy efficiency, safety monitoring, and equipment diagnostics.</p>',
                 'sections' => [
@@ -68,7 +68,7 @@ class PageSeeder extends Seeder
                         'ai_note' => 'We develop AI applications that combine instrument readings, machinery alarms and camera feeds to improve onboard monitoring and help engineers troubleshoot equipment faults.',
                     ],
                 ],
-                'meta_title' => 'About Us | HMX Marine',
+                'meta_title' => 'Our Story | HMX Marine',
                 'meta_description' => 'HMX Marine brings 18 years of hands-on marine industry experience to electrical, automation, instrumentation, and AI projects worldwide.',
             ],
             [
@@ -94,6 +94,7 @@ class PageSeeder extends Seeder
                 'slug' => 'ai-solutions',
                 'route_path' => '/ai-solutions',
                 'nav_label' => 'AI Solutions',
+                'is_published' => false,
                 'eyebrow' => 'In-House AI Development',
                 'title' => 'AI Solutions for Marine & Industrial Operations',
                 'lead' => 'We develop AI applications in-house that use CCTV feeds, alarms, and equipment data to support operational decisions. Our focus areas include early fire and smoke alerts, personal protective equipment monitoring, energy-use analysis, and automated fault diagnosis.',

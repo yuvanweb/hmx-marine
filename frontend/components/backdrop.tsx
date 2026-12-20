@@ -5,8 +5,8 @@ type Tone = "hero" | "band" | "solid";
 
 const OVERLAY: Record<Tone, string> = {
   // Text sits on the left: keep it readable there, let the photo shine brightly to the right.
-  hero: "bg-navy/72 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(11_31_58/0.82)_0%,rgb(11_31_58/0.56)_44%,rgb(11_31_58/0.22)_100%)]",
-  band: "bg-[linear-gradient(90deg,rgb(7_22_42/0.95)_0%,rgb(7_22_42/0.86)_55%,rgb(7_22_42/0.7)_100%)]",
+  hero: "bg-navy/72 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(10_66_34/0.82)_0%,rgb(10_66_34/0.56)_44%,rgb(10_66_34/0.22)_100%)]",
+  band: "bg-[linear-gradient(90deg,rgb(6_43_22/0.95)_0%,rgb(6_43_22/0.86)_55%,rgb(6_43_22/0.7)_100%)]",
   solid: "bg-navy-deep/90",
 };
 

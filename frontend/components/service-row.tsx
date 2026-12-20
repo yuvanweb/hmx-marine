@@ -13,18 +13,30 @@ export function ServiceRow({
   settings,
   category,
   requestLabel = "Request Engineer",
+  showSummary = true,
+  showActions = true,
 }: {
   service: Service;
   settings: Settings;
   category: string;
   requestLabel?: string;
+  showSummary?: boolean;
+  showActions?: boolean;
 }) {
   const scope = service.scope.filter((s) => s.title || s.text);
   const cmsPhotos = [...(service.hero ? [service.hero] : []), ...(service.gallery ?? []).filter((g) => g.id !== service.hero?.id)];
   const primaryPhoto = cmsPhotos[0] ?? serviceImage(service);
 
   return (
-    <article data-reveal id={service.slug} className="group grid scroll-mt-28 gap-6 border-b border-line py-8 transition-colors hover:bg-mist/50 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-start lg:gap-8">
+    <article
+      data-reveal
+      id={service.slug}
+      className={`group grid scroll-mt-28 gap-6 border-b border-line py-8 transition-colors hover:bg-mist/50 lg:gap-8 ${
+        showActions
+          ? "lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-start"
+          : "lg:grid-cols-[15rem_minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center"
+      }`}
+    >
       <figure className="relative aspect-[16/10] w-full max-w-sm overflow-hidden border border-line bg-navy-deep lg:max-w-none">
         <CmsImage
           image={primaryPhoto}
@@ -38,7 +50,7 @@ export function ServiceRow({
       <div>
         <h3 className="text-xl leading-snug">{service.name}</h3>
         {service.headline && <p className="mt-1 font-medium text-navy">{service.headline}</p>}
-        {service.summary && <p className="mt-2 text-sm text-steel">{service.summary}</p>}
+        {showSummary && service.summary && <p className="mt-2 text-sm text-steel">{service.summary}</p>}
         {service.standards.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Applicable frameworks">
             {service.standards.map((code) => (
@@ -48,7 +60,7 @@ export function ServiceRow({
             ))}
           </ul>
         )}
-        {service.body && <div className="prose-cms mt-3 text-sm" dangerouslySetInnerHTML={{ __html: service.body }} />}
+        {showSummary && service.body && <div className="prose-cms mt-3 text-sm" dangerouslySetInnerHTML={{ __html: service.body }} />}
       </div>
 
       {scope.length > 0 ? (
@@ -68,25 +80,27 @@ export function ServiceRow({
         <div className="hidden lg:block" />
       )}
 
-      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-row sm:flex-wrap lg:w-48 lg:flex-col">
-        <Link href={rfqHref({ service: service.slug, category })} className="btn btn-navy px-4 text-sm">
-          {requestLabel} <ArrowRightIcon size={16} />
-        </Link>
-        {settings.whatsapp_enabled && (
-          <a
-            href={whatsappUrl(settings.whatsapp_phone_number, `Hello HMX Marine, I need ${service.name}. Vessel: ___ / Port: ___ / ETA: ___`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-outline px-4 text-sm"
-            aria-label={`WhatsApp the port desk about ${service.name}`}
-          >
-            <WhatsAppIcon size={16} className="text-wa" /> WhatsApp
-          </a>
-        )}
-      </div>
+      {showActions && (
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-row sm:flex-wrap lg:w-48 lg:flex-col">
+          <Link href={rfqHref({ service: service.slug, category })} className="btn btn-navy px-4 text-sm">
+            {requestLabel} <ArrowRightIcon size={16} />
+          </Link>
+          {settings.whatsapp_enabled && (
+            <a
+              href={whatsappUrl(settings.whatsapp_phone_number, `Hello HMX Marine, I need ${service.name}. Vessel: ___ / Port: ___ / ETA: ___`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline px-4 text-sm"
+              aria-label={`WhatsApp the port desk about ${service.name}`}
+            >
+              <WhatsAppIcon size={16} className="text-wa" /> WhatsApp
+            </a>
+          )}
+        </div>
+      )}
 
       {cmsPhotos.length > 1 && (
-        <div className="lg:col-span-4">
+        <div className={showActions ? "lg:col-span-4" : "lg:col-span-3"}>
           <Gallery images={cmsPhotos} label={`${service.name} photos`} columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
         </div>
       )}

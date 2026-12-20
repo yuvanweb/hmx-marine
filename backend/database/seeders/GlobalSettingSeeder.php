@@ -47,7 +47,7 @@ class GlobalSettingSeeder extends Seeder
             ['features', 'header_cta_label', 'Send Inquiry', 'string', 'Header CTA button label'],
 
             // Theme colours
-            ['theme', 'theme_primary_navy', '#0b1f3a', 'color', 'Primary navy (backgrounds, headers, footers)'],
+            ['theme', 'theme_primary_navy', '#0a4222', 'color', 'Primary theme color (backgrounds, headers, footers)'],
             ['theme', 'theme_accent_orange', '#ed9936', 'color', 'Signal orange (CTAs, accents, urgent calls)'],
             ['theme', 'theme_hull_green', '#0a4222', 'color', 'Hull green (logo — light surfaces only)'],
         ];

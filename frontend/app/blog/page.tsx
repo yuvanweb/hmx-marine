@@ -71,7 +71,7 @@ export default async function BlogIndexPage() {
                         </span>
                       </div>
                       <h3 className="mt-3 text-xl font-semibold text-navy group-hover:text-ink">{post.title}</h3>
-                      {post.excerpt && <p className="mt-2.5 line-clamp-3 text-sm text-steel">{post.excerpt}</p>}
+                      {post.excerpt && <p className="mt-2.5 line-clamp-3 text-base font-medium leading-relaxed text-navy/85">{post.excerpt}</p>}
                       <div className="mt-auto flex items-center justify-between pt-5 text-xs text-steel">
                         <span>{post.author_name ?? "HMX Engineering Team"}</span>
                         <span className="link inline-flex items-center gap-1 text-sm">

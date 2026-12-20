@@ -76,7 +76,7 @@ export function MarineBackdrop({ variant, tone = "light", className = "" }: Prop
             accentAlpha: 0.24,
           }
         : {
-            base: "11, 31, 58",
+            base: "10, 66, 34",
             accent: "154, 82, 8",
             waveAlpha1: 0.045,
             waveAlpha2: 0.075,

@@ -88,7 +88,7 @@ export function SupplyRoute({ className = "" }: { className?: string }) {
       <path d={path} stroke="#ED9936" strokeWidth="2" className="hmx-route" pathLength={100} />
       {nodes.map((n) => (
         <g key={n.label}>
-          <circle cx={n.x} cy={n.y} r={7} fill="#0B1F3A" stroke="#ED9936" strokeWidth="2" />
+          <circle cx={n.x} cy={n.y} r={7} fill="#0A4222" stroke="#ED9936" strokeWidth="2" />
           <text x={n.x} y={n.y + n.dy} textAnchor={n.anchor} className="text-white/80" {...LABEL} fontWeight="600">
             {n.label}
           </text>
@@ -99,7 +99,7 @@ export function SupplyRoute({ className = "" }: { className?: string }) {
       {/* consignment travelling the route */}
       <g className="hmx-cargo" style={{ offsetPath: `path("${path}")` }}>
         <rect x={-7} y={-7} width={14} height={14} fill="#ED9936" />
-        <path d="M-7 -1 h14 M0 -7 v14" stroke="#0B1F3A" strokeWidth="1.5" />
+        <path d="M-7 -1 h14 M0 -7 v14" stroke="#0A4222" strokeWidth="1.5" />
       </g>
     </svg>
   );
@@ -130,7 +130,7 @@ export function CompassRose({ className = "" }: { className?: string }) {
         <path d="M170 80 L180 170 L160 170 Z" fill="#ED9936" />
         <path d="M170 260 L180 170 L160 170 Z" fill="currentColor" className="text-white/60" />
       </g>
-      <circle cx={170} cy={170} r={7} fill="#0B1F3A" stroke="#ED9936" strokeWidth="2" />
+      <circle cx={170} cy={170} r={7} fill="#0A4222" stroke="#ED9936" strokeWidth="2" />
     </svg>
   );
 }
