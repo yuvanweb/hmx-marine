@@ -7,6 +7,7 @@ import { Gallery } from "@/components/gallery";
 import { ArrowRightIcon, ClockIcon } from "@/components/icons";
 import { getBlogPost, getSite } from "@/lib/api";
 import { breadcrumbLd, crumbsFor } from "@/lib/seo";
+import { blogImage } from "@/lib/topic-images";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -34,6 +35,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const { data: post, related } = res;
+  const postHero = post.hero ?? blogImage(post);
   const crumbs = [
     ...crumbsFor("Blog", "/blog"),
     { label: post.title, path: `/blog/${post.slug}` },
@@ -75,11 +77,9 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         <div className="wrap py-12 lg:py-16">
-          {post.hero && (
-            <div data-reveal="zoom" className="relative mb-10 aspect-[16/9] max-w-4xl overflow-hidden border border-line">
-              <CmsImage image={post.hero} fill sizes="(min-width: 1024px) 60vw, 95vw" className="object-cover" />
-            </div>
-          )}
+          <div data-reveal="zoom" className="relative mb-10 aspect-[16/9] max-w-4xl overflow-hidden border border-line bg-navy-deep">
+            <CmsImage image={postHero} fill preload sizes="(min-width: 1024px) 60vw, 95vw" className="object-cover" />
+          </div>
 
           {post.body && (
             <div data-reveal className="prose-cms max-w-3xl text-base leading-relaxed text-slate" dangerouslySetInnerHTML={{ __html: post.body }} />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/blocks";
+import { CmsImage } from "@/components/cms-image";
 import { ClockIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
@@ -9,6 +10,7 @@ import { Suspense } from "react";
 import { getPage, getSite } from "@/lib/api";
 import { section, telHref, text, whatsappUrl } from "@/lib/content";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
+import { pageBackground, SECTION_IMAGES } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("contact");
@@ -25,7 +27,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero page={page} crumbs={crumbs} marineVariant="harbor" compact />
+      <PageHero page={page} crumbs={crumbs} marineVariant="harbor" backgroundFallback={pageBackground("contact", 0)} compact />
       <JsonLd data={breadcrumbLd(s, crumbs)} />
 
       <section className="relative overflow-hidden bg-mist">
@@ -44,6 +46,18 @@ export default async function ContactPage() {
 
           <aside data-reveal="right" aria-labelledby="desk-title" className="space-y-6 lg:pt-14">
             <div className="border border-line-strong bg-navy text-white">
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-white/10 bg-navy-deep">
+                <CmsImage
+                  image={SECTION_IMAGES.portDesk}
+                  fill
+                  sizes="(min-width: 1024px) 24rem, 92vw"
+                  className="object-cover"
+                />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgb(11_31_58/0.82)_100%)]" />
+                <span className="absolute bottom-3 left-4 bg-signal px-2 py-0.5 text-[10px] font-bold tracking-[0.14em] text-navy uppercase">
+                  UAE &amp; Global Ports
+                </span>
+              </div>
               <div className="border-b border-white/10 p-6">
                 <p className="eyebrow-dark">{s.port_desk_hours}</p>
                 <h2 id="desk-title" className="mt-1 text-2xl text-white">

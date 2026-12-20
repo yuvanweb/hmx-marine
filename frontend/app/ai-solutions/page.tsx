@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/blocks";
+import { CmsImage } from "@/components/cms-image";
 import { RadarSweep } from "@/components/graphics";
 import { ArrowRightIcon } from "@/components/icons";
 import { MarineBackdrop } from "@/components/marine-backdrop";
@@ -10,6 +11,7 @@ import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { serviceListLd } from "@/lib/schema";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
+import { pageBackground, pageHeroImage, SECTION_IMAGES } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("ai-solutions");
@@ -31,6 +33,8 @@ export default async function AiSolutionsPage() {
         page={page}
         crumbs={crumbs}
         marineVariant="sonar"
+        heroFallback={pageHeroImage("ai-solutions")}
+        backgroundFallback={pageBackground("ai-solutions", 0)}
         graphic={<RadarSweep className="h-full max-h-80 w-full" />}
         actions={
           <Link href="/contact?category=AI+Solutions+for+Marine+%26+Industrial+Operations" className="btn btn-signal">
@@ -59,7 +63,19 @@ export default async function AiSolutionsPage() {
               Real-time Telemetry &amp; Vision
             </span>
           </div>
-          {page.body && <div data-reveal className="prose-cms mt-4 max-w-3xl text-steel" dangerouslySetInnerHTML={{ __html: page.body }} />}
+          {page.body && (
+            <div data-reveal className="mt-8 grid items-center gap-8 border border-line bg-mist p-6 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+              <div className="prose-cms max-w-3xl text-steel" dangerouslySetInnerHTML={{ __html: page.body }} />
+              <figure className="relative aspect-[16/9] overflow-hidden border border-line-strong bg-navy-deep">
+                <CmsImage
+                  image={SECTION_IMAGES.aiShowcase}
+                  fill
+                  sizes="(min-width: 1024px) 34vw, 92vw"
+                  className="object-cover"
+                />
+              </figure>
+            </div>
+          )}
 
           {services.length > 0 && (
             <div data-reveal-stagger className="mt-8 border-t-2 border-navy">
@@ -79,7 +95,7 @@ export default async function AiSolutionsPage() {
 
       <CtaBand
         settings={s}
-        background={page.backgrounds?.[1]}
+        background={page.backgrounds?.[1] ?? pageBackground("ai-solutions", 1)}
         title={text(cta, "title", "Scope an AI Solution")}
         text={text(cta, "text")}
         rfqHref="/contact?category=AI+Solutions+for+Marine+%26+Industrial+Operations"

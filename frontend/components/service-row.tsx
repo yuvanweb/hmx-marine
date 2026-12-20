@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Service, Settings } from "@/lib/types";
 import { whatsappUrl } from "@/lib/content";
+import { serviceImage } from "@/lib/topic-images";
 import { rfqHref } from "./blocks";
 import { CmsImage } from "./cms-image";
 import { Gallery } from "./gallery";
@@ -19,10 +20,21 @@ export function ServiceRow({
   requestLabel?: string;
 }) {
   const scope = service.scope.filter((s) => s.title || s.text);
-  const photos = [...(service.hero ? [service.hero] : []), ...(service.gallery ?? []).filter((g) => g.id !== service.hero?.id)];
+  const cmsPhotos = [...(service.hero ? [service.hero] : []), ...(service.gallery ?? []).filter((g) => g.id !== service.hero?.id)];
+  const primaryPhoto = cmsPhotos[0] ?? serviceImage(service);
 
   return (
-    <article data-reveal id={service.slug} className="grid scroll-mt-28 gap-6 border-b border-line py-8 transition-colors hover:bg-mist/50 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-10">
+    <article data-reveal id={service.slug} className="group grid scroll-mt-28 gap-6 border-b border-line py-8 transition-colors hover:bg-mist/50 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-start lg:gap-8">
+      <figure className="relative aspect-[16/10] w-full max-w-sm overflow-hidden border border-line bg-navy-deep lg:max-w-none">
+        <CmsImage
+          image={primaryPhoto}
+          fill
+          sizes="(min-width: 1024px) 14rem, (min-width: 640px) 24rem, 92vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+        {primaryPhoto.caption && <figcaption className="sr-only">{primaryPhoto.caption}</figcaption>}
+      </figure>
+
       <div>
         <h3 className="text-xl leading-snug">{service.name}</h3>
         {service.headline && <p className="mt-1 font-medium text-navy">{service.headline}</p>}
@@ -73,16 +85,9 @@ export function ServiceRow({
         )}
       </div>
 
-      {photos.length > 0 && (
-        <div className="lg:col-span-3">
-          {photos.length === 1 ? (
-            <figure className="relative aspect-[21/9] max-w-3xl border border-line">
-              <CmsImage image={photos[0]} fill sizes="(min-width: 1024px) 48rem, 92vw" className="object-cover" />
-              {photos[0].caption && <figcaption className="sr-only">{photos[0].caption}</figcaption>}
-            </figure>
-          ) : (
-            <Gallery images={photos} label={`${service.name} photos`} columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
-          )}
+      {cmsPhotos.length > 1 && (
+        <div className="lg:col-span-4">
+          <Gallery images={cmsPhotos} label={`${service.name} photos`} columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
         </div>
       )}
     </article>

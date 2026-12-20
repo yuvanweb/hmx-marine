@@ -10,6 +10,7 @@ import { MarineBackdrop } from "@/components/marine-backdrop";
 import { getPage, getSite } from "@/lib/api";
 import { RFQ_CATEGORIES, section, telHref, text, whatsappUrl } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { divisionImage, pageBackground, serviceImage } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("home");
@@ -82,17 +83,22 @@ export default async function HomePage() {
               title={text(section(sec, "services"), "title", "Our Services")}
             />
             <ul data-reveal-stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {divisions.map((d) => (
+              {divisions.map((d) => {
+                const divImg = d.hero ?? divisionImage(d.slug);
+                return (
                 <li key={d.slug}>
                   <Link
                     href={`/${d.page_slug}`}
                     className="hmx-card group flex h-full flex-col border border-line bg-white"
                   >
-                    {d.hero && (
-                      <div className="relative aspect-[16/9] overflow-hidden border-b border-line">
-                        <CmsImage image={d.hero} fill sizes="(min-width: 1024px) 30vw, 92vw" className="object-cover" />
-                      </div>
-                    )}
+                    <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-navy-deep">
+                      <CmsImage
+                        image={divImg}
+                        fill
+                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-baseline justify-between border-b border-line pb-4">
                         <span className="flex items-center gap-4">
@@ -106,7 +112,8 @@ export default async function HomePage() {
                     </div>
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -132,31 +139,42 @@ export default async function HomePage() {
             <ul data-reveal-stagger className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {services.map((svc) => {
                 const baseHref = svc.track === "ai" ? "/ai-solutions" : "/services";
+                const svcImg = svc.hero ?? serviceImage(svc);
                 return (
-                  <li key={svc.slug} className="hmx-card flex flex-col bg-white p-6">
-                    <p className="eyebrow">{svc.system_group ?? svc.division?.name}</p>
-                    <h3 className="mt-2 text-xl">
-                      <Link href={`${baseHref}#${svc.slug}`} className="hover:text-ink">
-                        {svc.name}
-                      </Link>
-                    </h3>
-                    {svc.summary && <p className="mt-2 line-clamp-4 text-sm text-steel">{svc.summary}</p>}
-                    {svc.scope.length > 0 && (
-                      <ul className="mt-4 space-y-1.5 text-sm text-slate">
-                        {svc.scope.slice(0, 3).map((sc, i) => (
-                          <li key={i} className="flex gap-2.5">
-                            <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-signal" />
-                            {sc.title ?? sc.text}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <Link
-                      href={rfqHref({ service: svc.slug })}
-                      className="link mt-auto inline-flex items-center gap-1.5 pt-5 text-sm"
-                    >
-                      Request support <ArrowRightIcon size={16} />
+                  <li key={svc.slug} className="hmx-card group flex flex-col bg-white">
+                    <Link href={`${baseHref}#${svc.slug}`} className="relative aspect-[16/9] overflow-hidden border-b border-line bg-navy-deep">
+                      <CmsImage
+                        image={svcImg}
+                        fill
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
                     </Link>
+                    <div className="flex flex-1 flex-col p-6">
+                      <p className="eyebrow">{svc.system_group ?? svc.division?.name}</p>
+                      <h3 className="mt-2 text-xl">
+                        <Link href={`${baseHref}#${svc.slug}`} className="hover:text-ink">
+                          {svc.name}
+                        </Link>
+                      </h3>
+                      {svc.summary && <p className="mt-2 line-clamp-4 text-sm text-steel">{svc.summary}</p>}
+                      {svc.scope.length > 0 && (
+                        <ul className="mt-4 space-y-1.5 text-sm text-slate">
+                          {svc.scope.slice(0, 3).map((sc, i) => (
+                            <li key={i} className="flex gap-2.5">
+                              <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-signal" />
+                              {sc.title ?? sc.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <Link
+                        href={rfqHref({ service: svc.slug })}
+                        className="link mt-auto inline-flex items-center gap-1.5 pt-5 text-sm"
+                      >
+                        Request support <ArrowRightIcon size={16} />
+                      </Link>
+                    </div>
                   </li>
                 );
               })}
@@ -167,7 +185,7 @@ export default async function HomePage() {
 
       {s.show_quick_rfq !== false && (
         <section aria-labelledby="quick-rfq-title" className="relative isolate overflow-hidden border-t-4 border-signal bg-navy-deep text-white">
-          <Backdrop image={page.backgrounds?.[1]} tone="band" />
+          <Backdrop image={page.backgrounds?.[1] ?? pageBackground("home", 1)} tone="band" />
           <MarineBackdrop variant="shipping" tone="navy" />
           <div data-reveal="zoom" className="wrap relative grid gap-8 py-14 lg:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:items-end">
             <div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/blocks";
+import { CmsImage } from "@/components/cms-image";
 import { ArrowRightIcon } from "@/components/icons";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
@@ -9,6 +10,7 @@ import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { serviceListLd } from "@/lib/schema";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
+import { divisionImage, pageBackground, pageHeroImage } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("services");
@@ -30,6 +32,8 @@ export default async function ServicesPage() {
         page={page}
         crumbs={crumbs}
         marineVariant="telemetry"
+        heroFallback={pageHeroImage("services")}
+        backgroundFallback={pageBackground("services", 0)}
         actions={
           <>
             <a href="#service-divisions" className="btn btn-signal">
@@ -71,10 +75,20 @@ export default async function ServicesPage() {
 
             return (
               <div key={div.slug} id={div.slug} data-reveal className="mt-14 scroll-mt-24">
-                <div className="border-b-2 border-navy pb-4">
-                  <p className="eyebrow">Division {div.code}</p>
-                  <h2 className="mt-1 text-2xl sm:text-3xl">{div.name}</h2>
-                  {div.summary && <p className="mt-2 max-w-3xl text-steel">{div.summary}</p>}
+                <div className="grid items-end gap-6 border-b-2 border-navy pb-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
+                  <div>
+                    <p className="eyebrow">Division {div.code}</p>
+                    <h2 className="mt-1 text-2xl sm:text-3xl">{div.name}</h2>
+                    {div.summary && <p className="mt-2 max-w-3xl text-steel">{div.summary}</p>}
+                  </div>
+                  <figure className="relative aspect-[16/9] overflow-hidden border border-line-strong bg-navy-deep">
+                    <CmsImage
+                      image={div.hero ?? divisionImage(div.slug)}
+                      fill
+                      sizes="(min-width: 768px) 32vw, 92vw"
+                      className="object-cover"
+                    />
+                  </figure>
                 </div>
                 <div>
                   {services.map((svc) => (
@@ -95,7 +109,7 @@ export default async function ServicesPage() {
 
       <CtaBand
         settings={s}
-        background={page.backgrounds?.[1]}
+        background={page.backgrounds?.[1] ?? pageBackground("services", 1)}
         title="Need engineering, automation, spares, or UAE logistics?"
         text="Send your project scope, vessel details, or spare parts inquiry to our technical desk."
         rfqHref="/contact"

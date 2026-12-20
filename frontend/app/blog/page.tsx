@@ -9,6 +9,7 @@ import { PageHero } from "@/components/page-hero";
 import { getBlogPosts, getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
+import { blogImage, pageBackground, pageHeroImage } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("blog");
@@ -26,7 +27,13 @@ export default async function BlogIndexPage() {
 
   return (
     <>
-      <PageHero page={page} crumbs={crumbs} marineVariant="chart" />
+      <PageHero
+        page={page}
+        crumbs={crumbs}
+        marineVariant="chart"
+        heroFallback={pageHeroImage("blog")}
+        backgroundFallback={pageBackground("blog", 0)}
+      />
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />
 
       <section aria-labelledby="blog-list-title" className="relative overflow-hidden bg-white">
@@ -42,17 +49,22 @@ export default async function BlogIndexPage() {
             <p className="mt-8 border border-line bg-mist p-8 text-steel">No articles published yet.</p>
           ) : (
             <ul data-reveal-stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
+              {posts.map((post) => {
+                const postHero = post.hero ?? blogImage(post);
+                return (
                 <li key={post.slug}>
                   <Link
                     href={`/blog/${post.slug}`}
                     className="hmx-card group flex h-full flex-col border border-line-strong bg-white"
                   >
-                    {post.hero && (
-                      <div className="relative aspect-[16/9] overflow-hidden border-b border-line">
-                        <CmsImage image={post.hero} fill sizes="(min-width: 1024px) 30vw, 92vw" className="object-cover" />
-                      </div>
-                    )}
+                    <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-navy-deep">
+                      <CmsImage
+                        image={postHero}
+                        fill
+                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-center justify-between gap-2 text-xs text-steel">
                         <span className="font-semibold tracking-wider text-ink uppercase">{post.category ?? "Article"}</span>
@@ -71,7 +83,8 @@ export default async function BlogIndexPage() {
                     </div>
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>
@@ -79,7 +92,7 @@ export default async function BlogIndexPage() {
 
       <CtaBand
         settings={site.settings}
-        background={page.backgrounds?.[0]}
+        background={page.backgrounds?.[0] ?? pageBackground("blog", 1)}
         title="Have an engineering or AI question?"
         text="Reach our technical team for vessel retrofits, automation, instrumentation, AI monitoring, or spare parts."
         rfqHref="/contact"

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Page } from "@/lib/types";
+import type { ImageMedia, Page } from "@/lib/types";
 import { Backdrop } from "./backdrop";
 import { CmsImage } from "./cms-image";
 import { LineDiagram } from "./line-diagram";
@@ -14,14 +14,19 @@ type Props = {
   actions?: ReactNode;
   /** Extra content rendered under the hero inside the navy band (e.g. urgent strip). */
   footer?: ReactNode;
-  /** Page-specific animated graphic, shown when the CMS has no foreground hero photo. */
+  /** Fallback hero image when CMS page.hero is empty. */
+  heroFallback?: ImageMedia | null;
+  /** Fallback hero background when CMS page.backgrounds[0] is empty. */
+  backgroundFallback?: ImageMedia | null;
+  /** Page-specific animated graphic, shown when neither CMS nor fallback hero photo exists. */
   graphic?: ReactNode;
   marineVariant?: MarineVariant;
   compact?: boolean;
 };
 
-export function PageHero({ page, crumbs, actions, footer, graphic, compact = false }: Props) {
-  const background = page.backgrounds?.[0] ?? null;
+export function PageHero({ page, crumbs, actions, footer, heroFallback, backgroundFallback, graphic, compact = false }: Props) {
+  const background = page.backgrounds?.[0] ?? backgroundFallback ?? null;
+  const heroImage = page.hero ?? heroFallback ?? null;
 
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="page-title">
@@ -66,11 +71,11 @@ export function PageHero({ page, crumbs, actions, footer, graphic, compact = fal
 
         {!compact && (
           <div className="hmx-hero-enter-delay relative aspect-[16/9] max-h-56 w-full sm:aspect-[4/3] sm:max-h-none lg:aspect-auto lg:h-full lg:min-h-[22rem]">
-            {page.hero ? (
-              <figure className="absolute inset-0 border border-white/15 bg-navy-deep">
-                <CmsImage image={page.hero} fill preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
-                {page.hero.caption && (
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-navy-deep/85 px-4 py-2 text-xs text-steel-light">{page.hero.caption}</figcaption>
+            {heroImage ? (
+              <figure className="absolute inset-0 overflow-hidden border border-white/15 bg-navy-deep">
+                <CmsImage image={heroImage} fill preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+                {heroImage.caption && (
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-navy-deep/85 px-4 py-2 text-xs text-steel-light">{heroImage.caption}</figcaption>
                 )}
               </figure>
             ) : (
