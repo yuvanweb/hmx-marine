@@ -4,7 +4,7 @@ import type { ImageMedia, Page } from "@/lib/types";
 import { Backdrop } from "./backdrop";
 import { CmsImage } from "./cms-image";
 import { LineDiagram } from "./line-diagram";
-import type { MarineVariant } from "./marine-backdrop";
+import { MarineBackdrop, type MarineVariant } from "./marine-backdrop";
 
 export type Crumb = { label: string; path: string };
 
@@ -24,13 +24,13 @@ type Props = {
   compact?: boolean;
 };
 
-export function PageHero({ page, crumbs, actions, footer, heroFallback, backgroundFallback, graphic, compact = false }: Props) {
+export function PageHero({ page, crumbs, actions, footer, heroFallback, backgroundFallback, graphic, marineVariant = "chart", compact = false }: Props) {
   const background = page.backgrounds?.[0] ?? backgroundFallback ?? null;
-  const heroImage = page.hero ?? heroFallback ?? null;
 
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="page-title">
       <Backdrop image={background} tone="hero" preload />
+      <MarineBackdrop variant={marineVariant} tone="navy" className="opacity-70" />
       <div aria-hidden className="grid-lines absolute inset-0" />
       <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />
 
@@ -71,16 +71,24 @@ export function PageHero({ page, crumbs, actions, footer, heroFallback, backgrou
 
         {!compact && (
           <div className="hmx-hero-enter-delay relative aspect-[16/9] max-h-56 w-full sm:aspect-[4/3] sm:max-h-none lg:aspect-auto lg:h-full lg:min-h-[22rem]">
-            {heroImage ? (
+            {page.hero ? (
               <figure className="absolute inset-0 overflow-hidden border border-white/15 bg-navy-deep">
-                <CmsImage image={heroImage} fill preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
-                {heroImage.caption && (
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-navy-deep/85 px-4 py-2 text-xs text-steel-light">{heroImage.caption}</figcaption>
+                <CmsImage image={page.hero} fill preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+                {page.hero.caption && (
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-navy-deep/85 px-4 py-2 text-xs text-steel-light">{page.hero.caption}</figcaption>
                 )}
               </figure>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center border border-white/10 bg-navy-deep/70 p-6">
-                {graphic ?? <LineDiagram className="h-full max-h-80 w-full" />}
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden border border-white/10 bg-navy-deep/75 p-6">
+                {heroFallback && (
+                  <>
+                    <CmsImage image={heroFallback} fill decorative preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover opacity-25" />
+                    <div aria-hidden className="absolute inset-0 bg-navy-deep/65" />
+                  </>
+                )}
+                <div className="relative z-10 flex size-full items-center justify-center">
+                  {graphic ?? <LineDiagram className="h-full max-h-80 w-full" />}
+                </div>
               </div>
             )}
           </div>

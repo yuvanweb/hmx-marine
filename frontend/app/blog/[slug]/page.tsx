@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Backdrop } from "@/components/backdrop";
 import { CtaBand, JsonLd } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { Gallery } from "@/components/gallery";
 import { ArrowRightIcon, ClockIcon } from "@/components/icons";
+import { MarineBackdrop } from "@/components/marine-backdrop";
 import { getBlogPost, getSite } from "@/lib/api";
 import { breadcrumbLd, crumbsFor } from "@/lib/seo";
 import { blogImage } from "@/lib/topic-images";
@@ -46,8 +48,12 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />
 
       <article className="bg-white">
-        <header className="border-b border-line bg-navy text-white">
-          <div className="wrap py-12 lg:py-16">
+        <header className="relative isolate overflow-hidden border-b border-line bg-navy text-white">
+          <Backdrop image={postHero} tone="hero" preload />
+          <MarineBackdrop variant="chart" tone="navy" className="opacity-65" />
+          <div aria-hidden className="grid-lines absolute inset-0" />
+          <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />
+          <div className="wrap hmx-hero-enter relative py-12 lg:py-16">
             <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-steel-light">
               <Link href="/" className="hover:text-white">Home</Link>
               <span>/</span>
