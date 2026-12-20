@@ -55,7 +55,13 @@ function findNearestLoaded(frames: (HTMLImageElement | null)[], target: number):
   return null;
 }
 
-function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cw: number, ch: number): void {
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  cw: number,
+  ch: number,
+  focalX = 0.5,
+): void {
   const iw = img.naturalWidth;
   const ih = img.naturalHeight;
   if (!iw || !ih || !cw || !ch) return;
@@ -63,7 +69,7 @@ function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, cw: num
   const scale = Math.max(cw / iw, ch / ih);
   const dw = iw * scale;
   const dh = ih * scale;
-  const dx = (cw - dw) / 2;
+  const dx = (cw - dw) * focalX;
   const dy = (ch - dh) / 2;
 
   ctx.drawImage(img, dx, dy, dw, dh);
@@ -153,7 +159,9 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
     const renderFrame = (idx: number) => {
       const img = findNearestLoaded(frames, idx);
       if (!img) return;
-      drawCover(ctx, img, canvas.width, canvas.height);
+      const vw = window.innerWidth;
+      const focalX = vw >= 1024 ? 0.5 : vw >= 640 ? 0.55 : 0.58;
+      drawCover(ctx, img, canvas.width, canvas.height, focalX);
       lastDrawnIdx = idx;
       needsRedraw = false;
     };
@@ -252,14 +260,14 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
     <section className="relative bg-navy text-white" aria-labelledby="page-title">
       <div
         ref={trackRef}
-        className={reducedMotion ? "relative" : "relative min-h-[380vh] sm:min-h-[440vh] lg:min-h-[500vh]"}
+        className={reducedMotion ? "relative" : "relative min-h-[260vh] sm:min-h-[360vh] lg:min-h-[500vh]"}
       >
         <div
           ref={stageRef}
           className={
             reducedMotion
-              ? "relative isolate overflow-hidden py-14 lg:min-h-[34rem] lg:py-20"
-              : "sticky top-[var(--header-h)] isolate flex h-[calc(100svh-var(--header-h))] min-h-[34rem] items-center overflow-hidden"
+              ? "relative isolate overflow-hidden py-10 sm:py-14 lg:min-h-[34rem] lg:py-20"
+              : "sticky top-[var(--header-h)] isolate flex h-[calc(100svh-var(--header-h))] min-h-[28rem] max-h-[42rem] items-center overflow-hidden sm:max-h-[48rem] lg:min-h-[34rem] lg:max-h-none"
           }
         >
           {/* Instant first-frame paint for LCP before canvas finishes decoding frame 1 */}
@@ -269,7 +277,7 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
             aria-hidden="true"
             fetchPriority="high"
             decoding="sync"
-            className={`pointer-events-none absolute inset-0 size-full object-cover brightness-[1.06] contrast-[1.03] transition-opacity duration-200 ${
+            className={`pointer-events-none absolute inset-0 size-full object-cover object-[58%_center] brightness-[1.06] contrast-[1.03] transition-opacity duration-200 sm:object-[55%_center] lg:object-center ${
               canvasReady && !reducedMotion ? "opacity-0" : "opacity-100"
             }`}
           />
@@ -282,29 +290,29 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
             />
           )}
 
-          {/* Light directional navy scrim so frames stay bright while left headline remains >= AA */}
+          {/* Responsive navy scrim: vertical on mobile for narrow viewports, directional on tablet & desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(11_31_58/0.74)_0%,rgb(11_31_58/0.46)_52%,rgb(11_31_58/0.12)_100%)] lg:bg-[linear-gradient(90deg,rgb(11_31_58/0.76)_0%,rgb(11_31_58/0.42)_38%,rgb(11_31_58/0.06)_74%,transparent_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(11_31_58/0.78)_0%,rgb(11_31_58/0.68)_65%,rgb(11_31_58/0.82)_100%)] sm:bg-[linear-gradient(90deg,rgb(11_31_58/0.82)_0%,rgb(11_31_58/0.60)_58%,rgb(11_31_58/0.22)_100%)] lg:bg-[linear-gradient(90deg,rgb(11_31_58/0.76)_0%,rgb(11_31_58/0.42)_38%,rgb(11_31_58/0.06)_74%,transparent_100%)]"
           />
           <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-0 opacity-25" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-signal" />
 
-          <div className="wrap relative z-10 py-10 sm:py-12 lg:py-16">
+          <div className="wrap relative z-10 py-8 pb-14 sm:py-12 lg:py-16">
             <div className="hmx-hero-enter max-w-2xl">
               {page.eyebrow && <p className="eyebrow-dark">{page.eyebrow}</p>}
               <h1
                 id="page-title"
-                className="mt-3 text-[2.1rem] leading-[1.1] text-white drop-shadow-[0_2px_10px_rgb(7_22_42/0.55)] sm:text-5xl lg:text-[3.4rem]"
+                className="mt-3 text-[1.85rem] leading-[1.12] text-white drop-shadow-[0_2px_10px_rgb(7_22_42/0.55)] sm:text-5xl lg:text-[3.4rem]"
               >
                 {page.title}
               </h1>
               {page.lead && (
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-light drop-shadow-[0_1px_6px_rgb(7_22_42/0.55)] sm:text-lg">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-steel-light drop-shadow-[0_1px_6px_rgb(7_22_42/0.55)] sm:mt-5 sm:text-lg">
                   {page.lead}
                 </p>
               )}
-              {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+              {actions && <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">{actions}</div>}
             </div>
           </div>
 
