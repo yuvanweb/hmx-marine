@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
+import { SupplyRoute } from "@/components/graphics";
 import { ClockIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
@@ -10,7 +11,7 @@ import { Suspense } from "react";
 import { getPage, getSite } from "@/lib/api";
 import { section, telHref, text, whatsappUrl } from "@/lib/content";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
-import { pageBackground, SECTION_IMAGES } from "@/lib/topic-images";
+import { SECTION_IMAGES } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("contact");
@@ -27,7 +28,12 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHero page={page} crumbs={crumbs} marineVariant="harbor" backgroundFallback={pageBackground("contact", 0)} compact />
+      <PageHero
+        page={page}
+        crumbs={crumbs}
+        marineVariant="harbor"
+        graphic={<SupplyRoute className="h-full max-h-80 w-full" />}
+      />
       <JsonLd data={breadcrumbLd(s, crumbs)} />
 
       <section className="relative overflow-hidden bg-mist">

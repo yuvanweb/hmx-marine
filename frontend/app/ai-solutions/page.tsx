@@ -11,7 +11,7 @@ import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { serviceListLd } from "@/lib/schema";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
-import { pageBackground, pageHeroImage, SECTION_IMAGES } from "@/lib/topic-images";
+import { pageBackground, SECTION_IMAGES } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("ai-solutions");
@@ -33,8 +33,6 @@ export default async function AiSolutionsPage() {
         page={page}
         crumbs={crumbs}
         marineVariant="sonar"
-        heroFallback={pageHeroImage("ai-solutions")}
-        backgroundFallback={pageBackground("ai-solutions", 0)}
         graphic={<RadarSweep className="h-full max-h-80 w-full" />}
         actions={
           <Link href="/contact?category=AI+Solutions+for+Marine+%26+Industrial+Operations" className="btn btn-signal">

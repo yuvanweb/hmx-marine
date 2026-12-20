@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { ImageMedia, Page } from "@/lib/types";
+import type { Page } from "@/lib/types";
 import { Backdrop } from "./backdrop";
 import { CmsImage } from "./cms-image";
 import { LineDiagram } from "./line-diagram";
@@ -14,18 +14,14 @@ type Props = {
   actions?: ReactNode;
   /** Extra content rendered under the hero inside the navy band (e.g. urgent strip). */
   footer?: ReactNode;
-  /** Fallback hero image when CMS page.hero is empty. */
-  heroFallback?: ImageMedia | null;
-  /** Fallback hero background when CMS page.backgrounds[0] is empty. */
-  backgroundFallback?: ImageMedia | null;
-  /** Page-specific animated graphic, shown when neither CMS nor fallback hero photo exists. */
+  /** Page-specific animated graphic, shown when the CMS has no foreground hero photo. */
   graphic?: ReactNode;
   marineVariant?: MarineVariant;
   compact?: boolean;
 };
 
-export function PageHero({ page, crumbs, actions, footer, heroFallback, backgroundFallback, graphic, marineVariant = "chart", compact = false }: Props) {
-  const background = page.backgrounds?.[0] ?? backgroundFallback ?? null;
+export function PageHero({ page, crumbs, actions, footer, graphic, marineVariant = "chart", compact = false }: Props) {
+  const background = page.backgrounds?.[0] ?? null;
 
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="page-title">
@@ -79,16 +75,8 @@ export function PageHero({ page, crumbs, actions, footer, heroFallback, backgrou
                 )}
               </figure>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center overflow-hidden border border-white/10 bg-navy-deep/75 p-6">
-                {heroFallback && (
-                  <>
-                    <CmsImage image={heroFallback} fill decorative preload sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover opacity-25" />
-                    <div aria-hidden className="absolute inset-0 bg-navy-deep/65" />
-                  </>
-                )}
-                <div className="relative z-10 flex size-full items-center justify-center">
-                  {graphic ?? <LineDiagram className="h-full max-h-80 w-full" />}
-                </div>
+              <div className="absolute inset-0 flex items-center justify-center border border-white/10 bg-navy-deep/70 p-6">
+                {graphic ?? <LineDiagram className="h-full max-h-80 w-full" />}
               </div>
             )}
           </div>

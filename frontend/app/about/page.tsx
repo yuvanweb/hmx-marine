@@ -10,7 +10,7 @@ import { PageHero } from "@/components/page-hero";
 import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
-import { divisionImage, pageBackground, pageHeroImage, SECTION_IMAGES } from "@/lib/topic-images";
+import { divisionImage, pageBackground, SECTION_IMAGES } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("about");
@@ -31,8 +31,6 @@ export default async function AboutPage() {
         page={page}
         crumbs={crumbs}
         marineVariant="compass"
-        heroFallback={pageHeroImage("about")}
-        backgroundFallback={pageBackground("about", 0)}
         graphic={<CompassRose className="h-full max-h-80 w-full" />}
       />
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />

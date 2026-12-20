@@ -10,7 +10,7 @@ import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { serviceListLd } from "@/lib/schema";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
-import { divisionImage, pageBackground, pageHeroImage } from "@/lib/topic-images";
+import { divisionImage, pageBackground } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("services");
@@ -32,8 +32,6 @@ export default async function ServicesPage() {
         page={page}
         crumbs={crumbs}
         marineVariant="telemetry"
-        heroFallback={pageHeroImage("services")}
-        backgroundFallback={pageBackground("services", 0)}
         actions={
           <>
             <a href="#service-divisions" className="btn btn-signal">

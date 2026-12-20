@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Backdrop } from "@/components/backdrop";
 import { CtaBand, JsonLd } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { Gallery } from "@/components/gallery";
@@ -49,7 +48,6 @@ export default async function BlogPostPage({ params }: Props) {
 
       <article className="bg-white">
         <header className="relative isolate overflow-hidden border-b border-line bg-navy text-white">
-          <Backdrop image={postHero} tone="hero" preload />
           <MarineBackdrop variant="chart" tone="navy" className="opacity-65" />
           <div aria-hidden className="grid-lines absolute inset-0" />
           <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-signal" />

@@ -9,7 +9,7 @@ import { PageHero } from "@/components/page-hero";
 import { getBlogPosts, getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
-import { blogImage, pageBackground, pageHeroImage } from "@/lib/topic-images";
+import { blogImage, pageBackground } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("blog");
@@ -31,8 +31,6 @@ export default async function BlogIndexPage() {
         page={page}
         crumbs={crumbs}
         marineVariant="chart"
-        heroFallback={pageHeroImage("blog")}
-        backgroundFallback={pageBackground("blog", 0)}
       />
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />
 
