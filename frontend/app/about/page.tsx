@@ -6,6 +6,7 @@ import { Gallery } from "@/components/gallery";
 import { CompassRose } from "@/components/graphics";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
+import { VisionMissionCards } from "@/components/vision-mission-cards";
 import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
 import { breadcrumbLd, crumbsFor, pageMetadata } from "@/lib/seo";
@@ -103,18 +104,13 @@ export default async function AboutPage() {
       <section aria-label="Our Vision and Our Mission" className="relative overflow-hidden border-t border-line bg-mist">
         <MarineBackdrop variant="compass" tone="light" />
         <div className="wrap relative py-16 lg:py-20">
-          <div className="grid gap-6 md:grid-cols-2">
-            <article data-reveal="left" className="hmx-card border border-line-strong bg-white p-8 lg:p-10">
-              <h2 className="text-2xl sm:text-3xl">{text(vision, "title", "Our Vision")}</h2>
-              <p className="mt-4 text-lg font-medium leading-relaxed text-navy">{text(vision, "text")}</p>
-            </article>
-
-            <article data-reveal="right" className="hmx-card border border-line-strong bg-white p-8 lg:p-10">
-              <h2 className="text-2xl sm:text-3xl">{text(mission, "title", "Our Mission")}</h2>
-              <p className="mt-4 text-lg font-medium leading-relaxed text-navy">{text(mission, "text")}</p>
-              {aiNote && <p className="mt-4 border-t border-line pt-4 text-base font-medium leading-relaxed text-navy/85">{aiNote}</p>}
-            </article>
-          </div>
+          <VisionMissionCards
+            visionTitle={text(vision, "title", "Our Vision")}
+            visionText={text(vision, "text")}
+            missionTitle={text(mission, "title", "Our Mission")}
+            missionText={text(mission, "text")}
+            missionNote={aiNote || undefined}
+          />
         </div>
       </section>
 
