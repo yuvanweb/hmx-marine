@@ -3,6 +3,7 @@ import Link from "next/link";
 import { telHref, whatsappUrl } from "@/lib/content";
 import type { SiteData } from "@/lib/types";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
+import { MarineBackdrop } from "./marine-backdrop";
 
 const EXTRA_FOOTER_LINKS = [
   { slug: "career", path: "/career", label: "Career" },
@@ -13,14 +14,19 @@ const EXTRA_FOOTER_LINKS = [
 export function SiteFooter({ site }: { site: SiteData }) {
   const s = site.settings;
   const offices = site.offices ?? [];
+  const filteredNav = site.navigation.filter((n) => n.path !== "/ai-solutions");
+  const navWithProducts = filteredNav.some((n) => n.path === "/products")
+    ? filteredNav
+    : filteredNav.flatMap((n) => (n.path === "/services" ? [n, { slug: "products", path: "/products", label: "Products" }] : [n]));
   const siteLinks = [
-    ...site.navigation.filter((n) => n.path !== "/ai-solutions"),
-    ...EXTRA_FOOTER_LINKS.filter((extra) => !site.navigation.some((n) => n.path === extra.path)),
+    ...navWithProducts,
+    ...EXTRA_FOOTER_LINKS.filter((extra) => !navWithProducts.some((n) => n.path === extra.path)),
   ];
 
   return (
-    <footer className="bg-[#0a4222] text-white/85">
-      <div className="wrap py-7 lg:py-8">
+    <footer className="relative isolate overflow-hidden bg-[#0a4222] text-white/85">
+      <MarineBackdrop variant="shipping" tone="navy" className="opacity-70" />
+      <div className="wrap relative z-10 py-7 lg:py-8">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-[1.25fr_1.45fr_1fr] lg:items-start">
           <div>
             <div className="flex flex-wrap items-center gap-4">
@@ -106,7 +112,7 @@ export function SiteFooter({ site }: { site: SiteData }) {
         )}
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative z-10 border-t border-white/10">
         <div className="wrap flex flex-col gap-1.5 py-3 pb-20 text-xs sm:flex-row sm:items-center sm:justify-between sm:pb-3">
           <p>
             © {s.company_name}. All rights reserved.

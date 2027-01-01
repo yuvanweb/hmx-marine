@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CtaBand, JsonLd, SectionHeading, WorkflowSteps } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { Gallery } from "@/components/gallery";
 import { CompassRose } from "@/components/graphics";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
+import { TeamShowcase } from "@/components/team-showcase";
 import { VisionMissionCards } from "@/components/vision-mission-cards";
 import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
@@ -124,30 +124,10 @@ export default async function AboutPage() {
             id="our-team-title"
             eyebrow="Leadership & Engineers"
             title="Our Team"
-            text="Marine engineers, automation specialists, and AI technologists supporting vessels and industrial operations worldwide."
+            text="Marine engineers, automation specialists, and field commissioning leads supporting vessels and industrial operations worldwide."
           />
 
-          <ul data-reveal-stagger className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {TEAM_MEMBERS.map((member) => (
-              <li key={member.name} className="hmx-card group flex flex-col border border-line-strong bg-white">
-                <div className="relative aspect-square overflow-hidden border-b border-line bg-navy-deep">
-                  <Image
-                    src={member.photo}
-                    alt={`${member.name} — ${member.designation}`}
-                    fill
-                    unoptimized
-                    sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, (min-width: 640px) 46vw, 92vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-lg font-semibold text-navy">{member.name}</h3>
-                  <p className="mt-1 text-sm font-medium text-ink">{member.designation}</p>
-                  <p className="mt-auto border-t border-line pt-3 text-xs text-steel">{member.degree}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <TeamShowcase members={TEAM_MEMBERS} />
         </div>
       </section>
 

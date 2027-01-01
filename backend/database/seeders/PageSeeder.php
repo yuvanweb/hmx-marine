@@ -112,6 +112,22 @@ class PageSeeder extends Seeder
                 'meta_description' => 'In-house AI applications for CCTV-based fire, smoke & PPE monitoring, energy efficiency monitoring, and automated electrical & automation fault diagnosis.',
             ],
             [
+                'slug' => 'products',
+                'route_path' => '/products',
+                'nav_label' => 'Products',
+                'eyebrow' => 'Marine & Industrial Equipment',
+                'title' => 'Marine Products & Spares',
+                'lead' => 'Marine-certified PLCs, HMIs, switchgear, calibrated transmitters, UPS systems, and AI vision cameras ready for vessel delivery.',
+                'body' => null,
+                'sections' => [
+                    'catalog' => [
+                        'title' => 'Product Catalog',
+                    ],
+                ],
+                'meta_title' => 'Marine Products & Spare Parts | HMX Marine',
+                'meta_description' => 'Browse marine PLC modules, HMIs, switchgear, sensors, UPS units, and safety monitoring cameras from HMX Marine.',
+            ],
+            [
                 'slug' => 'blog',
                 'route_path' => '/blog',
                 'nav_label' => 'Blog',

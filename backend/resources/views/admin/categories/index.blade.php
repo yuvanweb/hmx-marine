@@ -6,25 +6,28 @@
             <thead><tr><th class="w-20">Order</th><th>Name</th><th>Slug</th><th>Description</th><th>Items</th><th></th></tr></thead>
             <tbody>
             @foreach ($categories as $c)
+                @php
+                    $confirmMsg = $c->products_count > 0
+                        ? "Delete category “{$c->name}” and its {$c->products_count} product(s)?"
+                        : "Delete category “{$c->name}”?";
+                @endphp
                 <tr>
                     <td colspan="6" class="p-0">
-                        <form method="POST" action="{{ route('admin.categories.update', $c) }}" class="grid items-start gap-2 px-3 py-2.5 md:grid-cols-[80px_1fr_1fr_2fr_60px_auto]">
+                        <form id="update-cat-{{ $c->id }}" method="POST" action="{{ route('admin.categories.update', $c) }}" class="grid items-center gap-2 px-3 py-2.5 md:grid-cols-[80px_1fr_1fr_2fr_60px_auto]">
                             @csrf @method('PUT')
                             <input name="sort_order" type="number" value="{{ $c->sort_order }}" class="input py-1.5" aria-label="Sort order for {{ $c->name }}">
                             <input name="name" value="{{ $c->name }}" required maxlength="120" class="input py-1.5" aria-label="Name">
                             <input name="slug" value="{{ $c->slug }}" maxlength="80" class="input py-1.5" aria-label="Slug">
                             <input name="description" value="{{ $c->description }}" maxlength="1000" class="input py-1.5" aria-label="Description">
                             <span class="py-1.5 tabular-nums text-steel">{{ $c->products_count }}</span>
-                            <span class="flex gap-2">
+                            <span class="flex items-center gap-2">
                                 <button class="btn btn-ghost btn-sm">Save</button>
+                                <button type="submit" form="delete-cat-{{ $c->id }}" class="btn btn-danger btn-sm">Delete</button>
                             </span>
                         </form>
-                        @if ($c->products_count === 0)
-                            <form method="POST" action="{{ route('admin.categories.destroy', $c) }}" class="px-3 pb-2 text-right" data-confirm="Delete category “{{ $c->name }}”?">
-                                @csrf @method('DELETE')
-                                <button class="text-[12px] font-semibold text-alert hover:underline">Delete</button>
-                            </form>
-                        @endif
+                        <form id="delete-cat-{{ $c->id }}" method="POST" action="{{ route('admin.categories.destroy', $c) }}" class="hidden" data-confirm="{{ $confirmMsg }}">
+                            @csrf @method('DELETE')
+                        </form>
                     </td>
                 </tr>
             @endforeach

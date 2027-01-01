@@ -28,9 +28,6 @@ export function Backdrop({ image, tone = "band", preload = false, position = "ob
         className={`hmx-drift object-cover ${position} ${tone === "hero" ? "brightness-[1.05]" : "saturate-[0.85]"}`}
       />
       <div className={`absolute inset-0 ${OVERLAY[tone]}`} />
-      {image.caption && (
-        <span className="absolute right-3 bottom-2 z-[1] bg-navy-deep/80 px-1.5 py-0.5 text-[10px] tracking-wider text-white/85 uppercase">{image.caption}</span>
-      )}
     </div>
   );
 }

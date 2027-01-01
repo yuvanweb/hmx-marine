@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { ArrowRightIcon, ClockIcon } from "@/components/icons";
-import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { getBlogPosts, getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
@@ -28,15 +27,14 @@ export default async function BlogIndexPage() {
   return (
     <>
       <PageHero
-        page={page}
+        page={{ ...page, title: "Blog", lead: null }}
         crumbs={crumbs}
         marineVariant="chart"
       />
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />
 
-      <section aria-labelledby="blog-list-title" className="relative overflow-hidden bg-white">
-        <MarineBackdrop variant="chart" tone="light" />
-        <div className="wrap relative py-16 lg:py-20">
+      <section aria-labelledby="blog-list-title" className="relative bg-white">
+        <div className="wrap relative py-14 lg:py-18">
           <SectionHeading
             id="blog-list-title"
             eyebrow="Technical Journal"

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeading } from "@/components/blocks";
-import { Backdrop } from "@/components/backdrop";
 import { CmsImage } from "@/components/cms-image";
 import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import { HomeScrollHero } from "@/components/home-scroll-hero";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { getPage, getSite } from "@/lib/api";
-import { EXCLUDED_SERVICE_SLUGS, RFQ_CATEGORIES, section, telHref, text, whatsappUrl } from "@/lib/content";
+import { EXCLUDED_SERVICE_SLUGS, section, telHref, text, whatsappUrl } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { divisionImage, pageBackground, serviceImage } from "@/lib/topic-images";
+import { divisionImage, serviceImage } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("home");
@@ -20,12 +19,10 @@ export default async function HomePage() {
   const s = site.settings;
   const sec = page.sections;
   const humaex = section(sec, "humaex");
-  const quick = section(sec, "quick_rfq");
   const wa = s.whatsapp_enabled ? s.whatsapp_phone_number : null;
 
   const divisions = related.divisions ?? [];
   const services = (related.featured_services ?? []).filter((svc) => !EXCLUDED_SERVICE_SLUGS.has(svc.slug));
-  const categories = related.rfq?.categories ?? RFQ_CATEGORIES;
 
   return (
     <>
@@ -140,48 +137,6 @@ export default async function HomePage() {
                 );
               })}
             </ul>
-          </div>
-        </section>
-      )}
-
-      {s.show_quick_rfq !== false && (
-        <section aria-labelledby="quick-rfq-title" className="relative isolate overflow-hidden border-t-4 border-signal bg-navy-deep text-white">
-          <Backdrop image={page.backgrounds?.[1] ?? page.backgrounds?.[0] ?? pageBackground("home", 1)} tone="band" />
-          <MarineBackdrop variant="shipping" tone="navy" />
-          <div data-reveal="zoom" className="wrap relative grid gap-8 py-14 lg:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:items-end">
-            <div>
-              <h2 id="quick-rfq-title" className="text-3xl text-white">
-                {text(quick, "title", "Request Engineering or Supply Support")}
-              </h2>
-              <p className="mt-2 text-steel-light">{text(quick, "text")}</p>
-            </div>
-            <form action="/contact" method="get" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.2fr_auto]">
-              <div>
-                <label htmlFor="q-vessel" className="mb-1.5 block text-[13px] font-semibold text-white">
-                  Vessel / Facility
-                </label>
-                <input id="q-vessel" name="vessel" required maxLength={120} autoComplete="off" className="field" placeholder="e.g. MV Ocean Star" />
-              </div>
-              <div>
-                <label htmlFor="q-port" className="mb-1.5 block text-[13px] font-semibold text-white">
-                  Port / Location
-                </label>
-                <input id="q-port" name="port" required maxLength={120} autoComplete="off" className="field" placeholder="e.g. Dubai, UAE" />
-              </div>
-              <div>
-                <label htmlFor="q-category" className="mb-1.5 block text-[13px] font-semibold text-white">
-                  Requirement
-                </label>
-                <select id="q-category" name="category" className="field">
-                  {categories.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
-              <button type="submit" className="btn btn-signal self-end">
-                Continue <ArrowRightIcon size={18} />
-              </button>
-            </form>
           </div>
         </section>
       )}

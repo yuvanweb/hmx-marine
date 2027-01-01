@@ -9,7 +9,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader({ site }: { site: SiteData }) {
   const s = site.settings;
-  const navigation = site.navigation.filter((n) => n.path !== "/ai-solutions");
+  const filtered = site.navigation.filter((n) => n.path !== "/ai-solutions");
+  const navigation = filtered.some((n) => n.path === "/products")
+    ? filtered
+    : filtered.flatMap((n) => (n.path === "/services" ? [n, { slug: "products", path: "/products", label: "Products" }] : [n]));
   const phone = telHref(s.company_phone);
   const wa = s.whatsapp_enabled ? whatsappUrl(s.whatsapp_phone_number, s.whatsapp_default_message) : null;
 
