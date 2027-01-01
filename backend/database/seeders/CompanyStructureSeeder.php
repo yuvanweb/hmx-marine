@@ -63,14 +63,14 @@ class CompanyStructureSeeder extends Seeder
             'name' => 'AI Solutions for Marine & Industrial Operations',
             'tagline' => 'In-house AI applications using CCTV feeds, alarms, and equipment data.',
             'summary' => 'In-house AI development for energy efficiency monitoring, CCTV-based fire and smoke detection with PPE compliance monitoring, and Electrical automated fault diagnosis.',
-            'page_slug' => 'ai-solutions',
+            'page_slug' => 'services#ai-solutions-marine-industrial',
             'sort_order' => 4,
         ]);
 
         $logistics = Division::create([
             'slug' => 'logistics-transportation-uae',
             'code' => '05',
-            'name' => 'Logistics & Transportation in the UAE',
+            'name' => 'Road Transportation',
             'tagline' => 'Worldwide marine spare parts supply and UAE road transportation.',
             'summary' => 'Road transportation and delivery coordination for container industrial equipment, and project materials across the UAE.',
             'page_slug' => 'services#logistics-transportation-uae',
@@ -84,7 +84,8 @@ class CompanyStructureSeeder extends Seeder
                 'Automation Systems',
                 'We design, program, and integrate automation systems for new installations and retrofits. Our scope includes PLC programming, HMI and SCADA development, instrumentation integration, alarm monitoring, and control system upgrades. We assess the existing equipment and interfaces, develop the required control logic and operator displays, and verify system operation during testing and commissioning.',
                 ['PLC programming', 'HMI and SCADA development', 'Instrumentation integration', 'Alarm monitoring and control system upgrades', 'Control logic, operator displays, testing and commissioning'],
-                true,
+                false,
+                false,
             ],
             [
                 'Alarm Monitoring Systems (AMS)',
@@ -112,6 +113,7 @@ class CompanyStructureSeeder extends Seeder
                 'Instrumentation',
                 'We integrate bilge level switches and sensors with local indicators and central alarm systems. Alarm displays can identify the compartment or bilge well that requires attention. During commissioning, we verify the signals from each monitored location and check that visual and audible indications reach the required operator stations.',
                 ['Bilge level switches and sensors', 'Local indicators and central alarm systems', 'Visual and audible indication verification'],
+                false,
                 false,
             ],
             [
@@ -190,11 +192,14 @@ class CompanyStructureSeeder extends Seeder
     }
 
     /**
-     * @param  list<array{0: string, 1: string, 2: string, 3: list<string>, 4: bool}>  $rows
+     * @param  list<array{0: string, 1: string, 2: string, 3: list<string>, 4: bool, 5?: bool}>  $rows
      */
     private function seedServices(Division $division, string $track, array $rows): void
     {
-        foreach ($rows as $i => [$name, $group, $summary, $scope, $featured]) {
+        foreach ($rows as $i => $row) {
+            [$name, $group, $summary, $scope, $featured] = $row;
+            $active = $row[5] ?? true;
+
             Service::create([
                 'division_id' => $division->id,
                 'track' => $track,
@@ -205,7 +210,7 @@ class CompanyStructureSeeder extends Seeder
                 'scope' => array_map(fn (string $s) => ['title' => $s, 'text' => null], $scope),
                 'standards' => [],
                 'is_featured' => $featured,
-                'is_active' => true,
+                'is_active' => $active,
                 'sort_order' => ($division->sort_order * 10) + $i + 1,
                 'meta_title' => Str::limit($name.' | HMX Marine', 70, ''),
                 'meta_description' => Str::limit($summary, 165),

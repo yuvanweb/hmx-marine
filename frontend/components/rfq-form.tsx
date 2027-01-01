@@ -2,17 +2,14 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { clearCart, removeFromCart, setCartQty, useRfqCart } from "@/lib/rfq-cart";
+import { EXCLUDED_SERVICE_SLUGS } from "@/lib/content";
 import type { RfqOptions } from "@/lib/types";
-import { CheckIcon, CloseIcon, FileIcon, WhatsAppIcon } from "./icons";
+import { CheckIcon, WhatsAppIcon } from "./icons";
 
 const API = (process.env.NEXT_PUBLIC_HMX_API_URL ?? "http://localhost:8001/api/v1").replace(/\/$/, "");
 
 type Errors = Record<string, string>;
 type Success = { ticket_id: string; kind?: string; status: string; urgency: string; vessel_name: string | null; port_of_call: string | null; whatsapp_url: string };
-
-/** Role "other" sends a general enquiry: no vessel / port call, urgency, catalog items or requisition file. */
-const GENERAL_ROLE = "other";
 
 const DIVISION_CATEGORY: Record<string, string> = {
   "Marine Electricals & Automation": "Marine Electrical & Automation",
@@ -23,19 +20,20 @@ const DIVISION_CATEGORY: Record<string, string> = {
 function groupServices(services: RfqOptions["services"]): [string, RfqOptions["services"]][] {
   const groups = new Map<string, RfqOptions["services"]>();
   for (const s of services) {
-    const key = s.track === "newbuild" ? "Newbuild projects" : s.division;
+    if (EXCLUDED_SERVICE_SLUGS.has(s.slug)) continue;
+    const key =
+      s.track === "newbuild"
+        ? "Newbuild projects"
+        : s.division === "Logistics & Transportation in the UAE"
+          ? "Road Transportation"
+          : s.division;
     groups.set(key, [...(groups.get(key) ?? []), s]);
   }
   return [...groups.entries()];
 }
 
-function clip(v: string | null, max = 120): string {
-  return (v ?? "").slice(0, max);
-}
-
 export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fallbackWhatsapp: string | null }) {
   const params = useSearchParams();
-  const cart = useRfqCart();
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
   const renderedAt = useRef(0);
@@ -43,12 +41,9 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<Success | null>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
-  const [role, setRole] = useState("");
-  const general = role === GENERAL_ROLE;
-  const kind = general ? "enquiry" : "RFQ";
+  const kind = "enquiry";
 
-  // Prefill from links such as /contact?service=…&category=…&vessel=…&port=…
+  // Prefill from links such as /contact?service=…&category=…
   const serviceParam = params.get("service") ?? "";
   const service = options.services.find((s) => s.slug === serviceParam);
   const categoryParam = params.get("category") ?? "";
@@ -58,11 +53,7 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
       ? service.track === "newbuild"
         ? "Newbuild Electrical & Automation"
         : (DIVISION_CATEGORY[service.division] ?? "")
-      : cart.length > 0
-        ? "Marine Spare Parts"
-        : "";
-  const urgencyParam = params.get("urgency");
-  const urgency = options.urgencies.some((u) => u.value === urgencyParam) ? urgencyParam! : options.urgencies[0]?.value;
+      : "";
   const prefilled = params.size > 0;
 
   useEffect(() => {
@@ -88,17 +79,8 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
     const data = new FormData(form);
     data.set("rendered_at", String(renderedAt.current));
     data.set("source_page", "/contact");
-    for (const key of ["imo_number", "eta", "company", "service"]) {
-      if (data.get(key) === "") data.delete(key);
-    }
-    const file = data.get("attachment");
-    if (file instanceof File && file.size === 0) data.delete("attachment");
-    if (!general) {
-      cart.forEach((item, i) => {
-        data.set(`items[${i}][product]`, item.slug);
-        data.set(`items[${i}][qty]`, String(item.qty));
-      });
-    }
+    data.set("role", "other");
+    if (data.get("service") === "") data.delete("service");
 
     setSubmitting(true);
     try {
@@ -107,10 +89,7 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
 
       if (res.status === 201 && json?.data?.ticket_id) {
         setSuccess(json.data as Success);
-        if (!general) clearCart();
         form.reset();
-        setRole("");
-        setFileName(null);
         return;
       }
       if (res.status === 422 && json?.errors) {
@@ -185,73 +164,18 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
         <Field name="contact_name" label="Full name" required errors={errors}>
           {(p) => <input {...p} autoComplete="name" maxLength={120} minLength={2} />}
         </Field>
-        <Field name="role" label="Role" required errors={errors} hint="Not about a vessel? Choose Other to send a general enquiry.">
-          {(p) => (
-            <select {...p} value={role} onChange={(e) => setRole(e.target.value)}>
-              <option value="" disabled>
-                Select role
-              </option>
-              {options.roles.map((r) => (
-                <option key={r.value} value={r.value}>
-                  {r.label}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
-        <Field name="company" label="Company" errors={errors}>
+        <Field name="company" label="Company" required errors={errors}>
           {(p) => <input {...p} autoComplete="organization" maxLength={150} />}
         </Field>
         <Field name="email" label="Email" required errors={errors}>
           {(p) => <input {...p} type="email" autoComplete="email" maxLength={190} />}
         </Field>
-        <Field name="phone" label="Phone / WhatsApp" required errors={errors} hint="With country code, e.g. +971 56 …" wide>
+        <Field name="phone" label="Phone / WhatsApp" required errors={errors} hint="With country code, e.g. +971 56 …">
           {(p) => <input {...p} type="tel" autoComplete="tel" maxLength={30} />}
         </Field>
       </Fieldset>
 
-      {!general && (
-        <Fieldset legend="Vessel & port call" n="02">
-          <Field name="vessel_name" label="Vessel name" required errors={errors}>
-            {(p) => <input {...p} defaultValue={clip(params.get("vessel"))} maxLength={120} minLength={2} autoComplete="off" />}
-          </Field>
-          <Field name="imo_number" label="IMO number" errors={errors} hint="7 digits">
-            {(p) => <input {...p} defaultValue={clip(params.get("imo"), 10)} inputMode="numeric" maxLength={10} autoComplete="off" placeholder="IMO 9xxxxxx" />}
-          </Field>
-          <Field name="port_of_call" label="Port of call" required errors={errors}>
-            {(p) => <input {...p} defaultValue={clip(params.get("port"))} maxLength={120} minLength={2} autoComplete="off" />}
-          </Field>
-          <Field name="eta" label="ETA" errors={errors}>
-            {(p) => <input {...p} type="date" />}
-          </Field>
-          <div className="sm:col-span-2">
-            <fieldset aria-describedby={errors.urgency ? "urgency-error" : undefined}>
-              <legend className="label">
-                Urgency <span className="text-ink">*</span>
-              </legend>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {options.urgencies.map((u) => (
-                  <label
-                    key={u.value}
-                    className="flex cursor-pointer items-center gap-3 border border-line-strong p-3.5 has-[:checked]:border-navy has-[:checked]:bg-mist has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-signal"
-                  >
-                    <input type="radio" name="urgency" value={u.value} defaultChecked={u.value === urgency} required className="size-4 accent-navy" />
-                    <span className="font-semibold text-navy">{u.label}</span>
-                    {u.value === "urgent_port_call" && <span className="ml-auto size-2 bg-signal" aria-hidden />}
-                  </label>
-                ))}
-              </div>
-              {errors.urgency && (
-                <p id="urgency-error" className="mt-1.5 text-[13px] text-red-700">
-                  {errors.urgency}
-                </p>
-              )}
-            </fieldset>
-          </div>
-        </Fieldset>
-      )}
-
-      <Fieldset legend={general ? "Enquiry" : "Requirement"} n={general ? "02" : "03"}>
+      <Fieldset legend="Enquiry" n="02">
         <Field name="category" label="Category" required errors={errors}>
           {(p) => (
             <select {...p} defaultValue={category}>
@@ -281,101 +205,16 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
           )}
         </Field>
 
-        {general && cart.length > 0 && (
-          <p className="border-l-4 border-signal bg-mist px-3 py-2.5 text-sm text-slate sm:col-span-2">
-            Your {cart.length} catalog item{cart.length === 1 ? " is" : "s are"} kept for later — items are only sent with a vessel RFQ.
-          </p>
-        )}
-
-        {!general && cart.length > 0 && (
-          <div className="sm:col-span-2">
-            <p className="label">Catalog items in this RFQ</p>
-            <ul className="divide-y divide-line border border-line">
-              {cart.map((item) => (
-                <li key={item.slug} className="flex items-center gap-3 px-3 py-2.5">
-                  <span className="min-w-0 flex-1 text-sm font-medium text-navy">{item.name}</span>
-                  <label className="sr-only" htmlFor={`qty-${item.slug}`}>
-                    Quantity for {item.name}
-                  </label>
-                  <input
-                    id={`qty-${item.slug}`}
-                    type="number"
-                    min={1}
-                    max={100000}
-                    value={item.qty}
-                    onChange={(e) => setCartQty(item.slug, Number(e.target.value))}
-                    className="field w-20 px-2 py-1.5 text-right tabular-nums"
-                  />
-                  <span className="w-8 text-xs text-steel">{item.unit}</span>
-                  <button type="button" onClick={() => removeFromCart(item.slug)} className="p-1.5 text-steel hover:text-navy" aria-label={`Remove ${item.name}`}>
-                    <CloseIcon size={16} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-            {errors.items && <p className="mt-1.5 text-[13px] text-red-700">{errors.items}</p>}
-          </div>
-        )}
-
         <Field
           name="message"
-          label={general ? "Message" : "Scope / message"}
+          label="Message"
           required
           errors={errors}
           wide
-          hint={general ? "How can we help? Include any reference numbers or documents you mention." : "Fault symptoms, system make & model, part numbers, quantities, attendance window."}
+          hint="How can we help? Include any reference numbers or project details."
         >
           {(p) => <textarea {...p} rows={6} minLength={10} maxLength={5000} />}
         </Field>
-
-        {!general && (
-          <div className="sm:col-span-2">
-            <label htmlFor="rfq-attachment" className="label">
-              Requisition / BOM file (optional)
-            </label>
-            <label
-              htmlFor="rfq-attachment"
-              className={`flex cursor-pointer items-center gap-4 border border-dashed p-4 hover:border-navy has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-signal ${
-                errors.attachment ? "border-red-600" : "border-line-strong"
-              }`}
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center bg-mist text-navy">
-                <FileIcon size={20} />
-              </span>
-              <span className="min-w-0 flex-1 text-sm">
-                <span className="block truncate font-semibold text-navy">{fileName ?? "Choose file"}</span>
-                <span className="text-steel">
-                  {options.attachment.extensions.map((x) => x.toUpperCase()).join(", ")} · max {Math.round(options.attachment.max_kb / 1024)} MB
-                </span>
-              </span>
-              <input
-                id="rfq-attachment"
-                name="attachment"
-                type="file"
-                accept={options.attachment.extensions.map((x) => `.${x}`).join(",")}
-                className="sr-only"
-                aria-invalid={errors.attachment ? true : undefined}
-                aria-describedby={errors.attachment ? "attachment-error" : undefined}
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f && f.size > options.attachment.max_kb * 1024) {
-                    setErrors((er) => ({ ...er, attachment: `File is larger than ${Math.round(options.attachment.max_kb / 1024)} MB.` }));
-                    e.target.value = "";
-                    setFileName(null);
-                    return;
-                  }
-                  setErrors((er) => Object.fromEntries(Object.entries(er).filter(([k]) => k !== "attachment")));
-                  setFileName(f?.name ?? null);
-                }}
-              />
-            </label>
-            {errors.attachment && (
-              <p id="attachment-error" className="mt-1.5 text-[13px] text-red-700">
-                {errors.attachment}
-              </p>
-            )}
-          </div>
-        )}
       </Fieldset>
 
       <div className="flex flex-col gap-4 border-t border-line bg-mist p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
@@ -393,7 +232,7 @@ export function RfqForm({ options, fallbackWhatsapp }: { options: RfqOptions; fa
           )}
         </div>
         <button type="submit" disabled={submitting} className="btn btn-signal shrink-0">
-          {submitting ? "Sending…" : general ? "Send enquiry" : "Send RFQ"}
+          {submitting ? "Sending…" : "Send enquiry"}
         </button>
       </div>
     </form>

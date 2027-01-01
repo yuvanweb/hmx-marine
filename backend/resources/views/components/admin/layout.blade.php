@@ -8,6 +8,8 @@
         ['Blog Posts', 'admin.posts.index', 'admin.posts.*'],
         ['Divisions', 'admin.divisions.index', 'admin.divisions.*'],
         ['Services', 'admin.services.index', 'admin.services.*'],
+        ['Products', 'admin.products.index', 'admin.products.*'],
+        ['Categories', 'admin.categories.index', 'admin.categories.*'],
         ['Offices', 'admin.offices.index', 'admin.offices.*'],
     ];
     if ($user?->isAdmin()) {

@@ -14,6 +14,14 @@ class ProductResource extends JsonResource
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
+        $rawSpecs = is_array($this->specs) ? $this->specs : [];
+        $specs = array_is_list($rawSpecs)
+            ? array_values(array_filter($rawSpecs, fn ($item) => is_array($item) && isset($item['label'])))
+            : collect($rawSpecs)->map(fn ($value, $label) => [
+                'label' => (string) $label,
+                'value' => is_scalar($value) ? (string) $value : json_encode($value),
+            ])->values()->all();
+
         return [
             'slug' => $this->slug,
             'name' => $this->name,
@@ -21,7 +29,7 @@ class ProductResource extends JsonResource
             'manufacturer' => $this->manufacturer,
             'summary' => $this->summary,
             'description' => $this->description,
-            'specs' => $this->specs ?? [],
+            'specs' => $specs,
             'unit' => $this->unit,
             'is_featured' => $this->is_featured,
             'category' => $this->whenLoaded('category', fn () => [

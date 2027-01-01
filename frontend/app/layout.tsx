@@ -1,5 +1,6 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Barlow, Inter } from "next/font/google";
 import { JsonLd } from "@/components/blocks";
 import { SiteFooter } from "@/components/site-footer";
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1F3A",
+  themeColor: "#0A4222",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -48,14 +49,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`} style={themeVars} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("hmx-theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.style.colorScheme="light";}}catch(e){}})();`,
-          }}
-        />
-      </head>
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
+        <Script id="hmx-theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem("hmx-theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.style.colorScheme="light";}}catch(e){}})();`}
+        </Script>
         <ScrollProgress />
         <SiteHeader site={site} />
         <main id="main" className="flex-1">

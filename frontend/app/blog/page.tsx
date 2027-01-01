@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { CtaBand, JsonLd, SectionHeading } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { ArrowRightIcon, ClockIcon } from "@/components/icons";
-import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
 import { getBlogPosts, getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
@@ -28,15 +27,14 @@ export default async function BlogIndexPage() {
   return (
     <>
       <PageHero
-        page={page}
+        page={{ ...page, title: "Blog", lead: null }}
         crumbs={crumbs}
         marineVariant="chart"
       />
       <JsonLd data={breadcrumbLd(site.settings, crumbs)} />
 
-      <section aria-labelledby="blog-list-title" className="relative overflow-hidden bg-white">
-        <MarineBackdrop variant="chart" tone="light" />
-        <div className="wrap relative py-16 lg:py-20">
+      <section aria-labelledby="blog-list-title" className="relative bg-white">
+        <div className="wrap relative py-14 lg:py-18">
           <SectionHeading
             id="blog-list-title"
             eyebrow="Technical Journal"
@@ -71,7 +69,7 @@ export default async function BlogIndexPage() {
                         </span>
                       </div>
                       <h3 className="mt-3 text-xl font-semibold text-navy group-hover:text-ink">{post.title}</h3>
-                      {post.excerpt && <p className="mt-2.5 line-clamp-3 text-sm text-steel">{post.excerpt}</p>}
+                      {post.excerpt && <p className="mt-2.5 line-clamp-3 text-base font-medium leading-relaxed text-navy/85">{post.excerpt}</p>}
                       <div className="mt-auto flex items-center justify-between pt-5 text-xs text-steel">
                         <span>{post.author_name ?? "HMX Engineering Team"}</span>
                         <span className="link inline-flex items-center gap-1 text-sm">

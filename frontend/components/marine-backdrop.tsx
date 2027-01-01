@@ -38,6 +38,7 @@ export function MarineBackdrop({ variant, tone = "light", className = "" }: Prop
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (tone === "light") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -76,7 +77,7 @@ export function MarineBackdrop({ variant, tone = "light", className = "" }: Prop
             accentAlpha: 0.24,
           }
         : {
-            base: "11, 31, 58",
+            base: "10, 66, 34",
             accent: "154, 82, 8",
             waveAlpha1: 0.045,
             waveAlpha2: 0.075,
@@ -522,6 +523,8 @@ export function MarineBackdrop({ variant, tone = "light", className = "" }: Prop
       window.removeEventListener("pointermove", onPointerMove);
     };
   }, [variant, tone]);
+
+  if (tone === "light") return null;
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 size-full ${className}`} />;
 }

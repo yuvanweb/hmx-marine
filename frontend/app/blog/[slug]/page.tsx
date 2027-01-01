@@ -86,7 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {post.body && (
-            <div data-reveal className="prose-cms max-w-3xl text-base leading-relaxed text-slate" dangerouslySetInnerHTML={{ __html: post.body }} />
+            <div data-reveal className="prose-cms max-w-3xl text-lg font-medium leading-relaxed text-navy" dangerouslySetInnerHTML={{ __html: post.body }} />
           )}
 
           {post.gallery && post.gallery.length > 0 && (
