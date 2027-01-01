@@ -8,7 +8,8 @@ const DEFAULT_API =
     ? "https://apihmx1.blackraventechnologies.in/api/v1"
     : "http://127.0.0.1:8001/api/v1";
 
-const API = (process.env.HMX_API_URL ?? process.env.NEXT_PUBLIC_HMX_API_URL ?? DEFAULT_API).replace(/\/$/, "");
+const rawApi = (process.env.HMX_API_URL?.trim() || process.env.NEXT_PUBLIC_HMX_API_URL?.trim() || DEFAULT_API).replace(/\/$/, "");
+const API = rawApi.endsWith("/api/v1") ? rawApi : `${rawApi}/api/v1`;
 
 class ApiNotFound extends Error {}
 
