@@ -3,7 +3,12 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { BlogPost, PagePayload, Product, ProductCategory, SiteData, SitemapData } from "./types";
 
-const API = (process.env.HMX_API_URL ?? "http://127.0.0.1:8001/api/v1").replace(/\/$/, "");
+const DEFAULT_API =
+  process.env.NODE_ENV === "production"
+    ? "https://apihmx1.blackraventechnologies.in/api/v1"
+    : "http://127.0.0.1:8001/api/v1";
+
+const API = (process.env.HMX_API_URL ?? process.env.NEXT_PUBLIC_HMX_API_URL ?? DEFAULT_API).replace(/\/$/, "");
 
 class ApiNotFound extends Error {}
 
