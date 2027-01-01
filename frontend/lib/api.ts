@@ -1,7 +1,7 @@
 import "server-only";
 
 import { notFound } from "next/navigation";
-import type { BlogPost, PagePayload, SiteData, SitemapData } from "./types";
+import type { BlogPost, PagePayload, Product, ProductCategory, SiteData, SitemapData } from "./types";
 
 const API = (process.env.HMX_API_URL ?? "http://127.0.0.1:8001/api/v1").replace(/\/$/, "");
 
@@ -73,5 +73,21 @@ export async function getBlogPost(slug: string): Promise<{ data: BlogPost; relat
       return null;
     }
     throw e;
+  }
+}
+
+export async function getCatalogCategories(): Promise<ProductCategory[] | null> {
+  try {
+    return (await getJson<{ data: ProductCategory[] }>("/catalog/categories", ["catalog", "settings"])).data;
+  } catch {
+    return null;
+  }
+}
+
+export async function getCatalogProducts(): Promise<Product[] | null> {
+  try {
+    return (await getJson<{ data: Product[] }>("/catalog/products", ["catalog", "settings"])).data;
+  } catch {
+    return null;
   }
 }

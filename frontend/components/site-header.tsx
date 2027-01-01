@@ -9,6 +9,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader({ site }: { site: SiteData }) {
   const s = site.settings;
+  const filtered = site.navigation.filter((n) => n.path !== "/ai-solutions");
+  const navigation = filtered.some((n) => n.path === "/products")
+    ? filtered
+    : filtered.flatMap((n) => (n.path === "/services" ? [n, { slug: "products", path: "/products", label: "Products" }] : [n]));
   const phone = telHref(s.company_phone);
   const wa = s.whatsapp_enabled ? whatsappUrl(s.whatsapp_phone_number, s.whatsapp_default_message) : null;
 
@@ -52,7 +56,7 @@ export function SiteHeader({ site }: { site: SiteData }) {
             <Image src="/brand/hmx-marine-logo-reversed.png" alt={s.company_brand} width={772} height={353} className="hmx-logo-dark hidden h-11 w-auto" preload unoptimized />
           </Link>
 
-          <DesktopNav items={site.navigation} />
+          <DesktopNav items={navigation} />
 
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
@@ -61,7 +65,7 @@ export function SiteHeader({ site }: { site: SiteData }) {
                 {s.header_cta_label || "Send Inquiry"} <ArrowRightIcon size={16} />
               </Link>
             )}
-            <MobileNav items={site.navigation} phoneHref={phone} phoneDisplay={s.company_phone_display} whatsappHref={wa} />
+            <MobileNav items={navigation} phoneHref={phone} phoneDisplay={s.company_phone_display} whatsappHref={wa} />
           </div>
         </nav>
       </header>

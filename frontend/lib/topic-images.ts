@@ -1,4 +1,4 @@
-import type { BlogPost, ImageMedia, Service } from "./types";
+import type { BlogPost, ImageMedia, Product, Service } from "./types";
 
 function localImage(id: number, filename: string, alt: string, width = 1600, height = 900): ImageMedia {
   const url = `/images/${filename}`;
@@ -131,6 +131,55 @@ export function blogImage(post: Pick<BlogPost, "slug" | "category" | "title">): 
   }
 
   return IMAGES.bridge;
+}
+
+const PRODUCT_IMAGE_SLUGS = new Set([
+  "tsuruga-tme-45a-valve-indicator",
+  "volvo-yanmar-engine-control-units",
+  "wartsila-iom-20-ccm-30-modules",
+  "damcos-danfoss-remote-valve-control",
+  "marine-fire-flame-detectors",
+  "detector-test-calibration-kit",
+  "intrinsically-safe-marine-cameras",
+  "cgf-165-projection-compass",
+  "cpt-130b-table-compass-repeater",
+  "karl-marine-fuel-flow-meter",
+  "marine-purifiers-separators",
+  "gydy-oil-supply-hydrophores",
+  "plate-heat-exchanger-fwg-spares",
+  "marine-compressors-spares",
+  "marine-boiler-burner-spares",
+  "marine-centrifugal-screw-pumps",
+  "marine-ship-valves-strainers",
+  "daihatsu-yanmar-engine-spares",
+  "man-bw-wartsila-engine-spares",
+  "marine-engine-crankshaft-valves",
+  "iccp-cathodic-protection",
+  "mgps-marine-growth-prevention",
+  "marine-deck-machinery",
+]);
+
+export function productImage(product: Pick<Product, "slug" | "name" | "category">): ImageMedia {
+  if (PRODUCT_IMAGE_SLUGS.has(product.slug)) {
+    return localImage(9100, `products/${product.slug}.webp`, product.name, 800, 500);
+  }
+
+  const key = `${product.slug} ${product.name} ${product.category?.slug ?? ""}`.toLowerCase();
+
+  if (key.includes("cctv") || key.includes("camera") || key.includes("fire") || key.includes("smoke")) {
+    return IMAGES.cctv;
+  }
+  if (key.includes("plc") || key.includes("hmi") || key.includes("automation")) {
+    return IMAGES.controlRoom;
+  }
+  if (key.includes("breaker") || key.includes("acb") || key.includes("avr") || key.includes("switchgear") || key.includes("ups")) {
+    return IMAGES.switchboard;
+  }
+  if (key.includes("level") || key.includes("transmitter") || key.includes("sensor") || key.includes("thermocouple") || key.includes("temperature")) {
+    return IMAGES.pipework;
+  }
+
+  return IMAGES.uaeLogistics;
 }
 
 export const SECTION_IMAGES = {

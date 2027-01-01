@@ -63,7 +63,7 @@ class StoreInquiryRequest extends FormRequest
 
             'contact_name' => ['required', 'string', 'min:2', 'max:120'],
             'role' => ['required', Rule::enum(ClientRole::class)],
-            'company' => ['nullable', 'string', 'max:150'],
+            'company' => ['required', 'string', 'max:150'],
             'email' => ['required', 'string', 'email:rfc', 'max:190'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-]{7,25}$/'],
 

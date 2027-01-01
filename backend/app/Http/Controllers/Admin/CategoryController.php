@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CategoryRequest;
 use App\Models\ProductCategory;
+use App\Services\MediaService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -33,11 +34,12 @@ class CategoryController extends Controller
         return back()->with('status', "“{$category->name}” saved.");
     }
 
-    public function destroy(ProductCategory $category): RedirectResponse
+    public function destroy(ProductCategory $category, MediaService $media): RedirectResponse
     {
-        if ($category->products()->exists()) {
-            return back()->withErrors(['category' => "“{$category->name}” still has catalog items — move or delete them first."]);
-        }
+        $category->products()->with('media')->get()->each(function ($product) use ($media): void {
+            $product->media->each(fn ($m) => $media->delete($m));
+            $product->delete();
+        });
         $category->delete();
 
         return back()->with('status', 'Category deleted.');

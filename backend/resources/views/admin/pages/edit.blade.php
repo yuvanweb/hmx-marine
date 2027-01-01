@@ -6,10 +6,6 @@
     ];
     if ($page->slug === 'about') {
         $collections['section_overview'] = 'Company Overview photo (beside overview text)';
-        $collections['section_vision'] = 'Our Vision (01) card photo';
-        $collections['section_mission'] = 'Our Mission (02) card photo';
-    } elseif ($page->slug === 'ai-solutions') {
-        $collections['section_ai_showcase'] = 'AI Telemetry & Vision showcase photo';
     } elseif ($page->slug === 'contact') {
         $collections['section_port_desk'] = '24/7 Port Desk sidebar photo';
     }

@@ -271,6 +271,7 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
           }
         >
           {/* Instant first-frame paint for LCP before canvas finishes decoding frame 1 */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- 240-frame canvas pre-paint requires raw img sync decode */}
           <img
             src="/frames/frame_0001.webp"
             alt=""
@@ -293,7 +294,7 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
           {/* Responsive navy scrim: vertical on mobile for narrow viewports, directional on tablet & desktop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(11_31_58/0.78)_0%,rgb(11_31_58/0.68)_65%,rgb(11_31_58/0.82)_100%)] sm:bg-[linear-gradient(90deg,rgb(11_31_58/0.82)_0%,rgb(11_31_58/0.60)_58%,rgb(11_31_58/0.22)_100%)] lg:bg-[linear-gradient(90deg,rgb(11_31_58/0.76)_0%,rgb(11_31_58/0.42)_38%,rgb(11_31_58/0.06)_74%,transparent_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(10_66_34/0.78)_0%,rgb(10_66_34/0.68)_65%,rgb(10_66_34/0.82)_100%)] sm:bg-[linear-gradient(90deg,rgb(10_66_34/0.82)_0%,rgb(10_66_34/0.60)_58%,rgb(10_66_34/0.22)_100%)] lg:bg-[linear-gradient(90deg,rgb(10_66_34/0.76)_0%,rgb(10_66_34/0.42)_38%,rgb(10_66_34/0.06)_74%,transparent_100%)]"
           />
           <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-0 opacity-25" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-signal" />
@@ -303,12 +304,12 @@ export function HomeScrollHero({ page, actions, footer }: Props) {
               {page.eyebrow && <p className="eyebrow-dark">{page.eyebrow}</p>}
               <h1
                 id="page-title"
-                className="mt-3 text-[1.85rem] leading-[1.12] text-white drop-shadow-[0_2px_10px_rgb(7_22_42/0.55)] sm:text-5xl lg:text-[3.4rem]"
+                className="mt-3 text-[1.85rem] leading-[1.12] text-white drop-shadow-[0_2px_10px_rgb(6_43_22/0.55)] sm:text-5xl lg:text-[3.4rem]"
               >
                 {page.title}
               </h1>
               {page.lead && (
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-steel-light drop-shadow-[0_1px_6px_rgb(7_22_42/0.55)] sm:mt-5 sm:text-lg">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-steel-light drop-shadow-[0_1px_6px_rgb(6_43_22/0.55)] sm:mt-5 sm:text-lg">
                   {page.lead}
                 </p>
               )}

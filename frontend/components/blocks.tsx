@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatBytes, jsonLd, telHref, whatsappUrl } from "@/lib/content";
@@ -64,6 +65,13 @@ export function ComplianceStrip({ items, title }: { items: Compliance[]; title: 
   );
 }
 
+const WORKFLOW_STEP_IMAGES = [
+  "/images/workflow/step-01.jpg",
+  "/images/workflow/step-02.jpg",
+  "/images/workflow/step-03.jpg",
+  "/images/workflow/step-04.jpg",
+] as const;
+
 export function WorkflowSteps({ steps, title, eyebrow = "Methodology" }: { steps: WorkflowStep[]; title: string; eyebrow?: string }) {
   if (steps.length === 0) return null;
 
@@ -71,17 +79,37 @@ export function WorkflowSteps({ steps, title, eyebrow = "Methodology" }: { steps
     <section aria-labelledby="workflow-title" className="bg-white">
       <div className="wrap py-16 lg:py-20">
         <SectionHeading id="workflow-title" eyebrow={eyebrow} title={title} />
-        <ol data-reveal-stagger className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.number} className="group relative bg-white p-6 transition-colors duration-200 hover:bg-mist/70">
-              <div className="flex items-center gap-3">
-                <span className="font-display text-4xl font-bold text-ink tabular-nums">{s.number}</span>
-                {i < steps.length - 1 && <span aria-hidden className="workflow-line hidden h-0.5 flex-1 bg-signal/50 lg:block" />}
-              </div>
-              <h3 className="mt-4 text-xl">{s.title}</h3>
-              {s.description && <p className="mt-2 text-sm text-steel">{s.description}</p>}
-            </li>
-          ))}
+        <ol data-reveal-stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => {
+            const imgSrc = WORKFLOW_STEP_IMAGES[i] ?? WORKFLOW_STEP_IMAGES[0];
+            return (
+              <li key={s.number} className="hmx-card group relative flex flex-col border border-line bg-white p-5 transition-colors duration-200 hover:bg-mist/50">
+                <div className="relative aspect-[6/5] w-full overflow-hidden bg-white">
+                  <Image
+                    src={imgSrc}
+                    alt={s.title}
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 90vw"
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                {i < steps.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-28 -right-4 z-10 hidden size-7 items-center justify-center rounded-full border border-line bg-white text-hull shadow-xs lg:flex"
+                  >
+                    <ArrowRightIcon size={15} />
+                  </span>
+                )}
+                <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+                  <span className="font-display text-3xl font-bold text-hull tabular-nums">{s.number}</span>
+                  <h3 className="text-xl leading-snug text-navy">{s.title}</h3>
+                </div>
+                {s.description && <p className="mt-2.5 text-base font-medium leading-relaxed text-navy/85">{s.description}</p>}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

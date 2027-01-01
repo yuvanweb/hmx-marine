@@ -2,11 +2,11 @@
 
 /* HMX Marine — navy structure (brochure) + signal orange / hull green (logo). See CLAUDE.md §3. */
 @theme {
-  --color-navy: #0b1f3a;
-  --color-navy-deep: #07162a;
+  --color-navy: #0a4222;
+  --color-navy-deep: #062b16;
   --color-slate: #1e293b;
   --color-steel: #64748b;
-  --color-steel-light: #94a3b8;
+  --color-steel-light: #d2e0d8;
   --color-mist: #f8fafc;
   --color-line: #e2e8f0;
   --color-line-strong: #cbd5e1;
@@ -29,12 +29,21 @@
 
 @layer base {
   html {
+    font-size: 103%;
     scroll-padding-top: 5.5rem;
+    scrollbar-color: var(--color-line-strong) transparent;
     -webkit-tap-highlight-color: transparent;
   }
 
+  @media (min-width: 768px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+
   body {
-    @apply bg-white font-sans text-[15px] leading-relaxed text-slate antialiased;
+    @apply bg-white font-sans text-lg font-medium leading-relaxed text-navy antialiased;
+    caret-color: var(--color-navy);
     font-feature-settings: "cv11", "ss01";
   }
 
@@ -65,19 +74,19 @@
   }
 
   .eyebrow {
-    @apply font-display text-xs font-semibold tracking-[0.18em] text-ink uppercase;
+    @apply font-display text-xs font-semibold tracking-[0.1em] text-ink uppercase;
   }
 
   .eyebrow-dark {
-    @apply font-display text-xs font-semibold tracking-[0.18em] text-signal uppercase;
+    @apply font-display text-xs font-semibold tracking-[0.1em] text-signal uppercase;
   }
 
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2.5 font-display text-[15px] font-semibold tracking-wide whitespace-nowrap transition duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-5 py-2.5 font-display text-[15px] font-semibold tracking-wide whitespace-nowrap transition duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .hmx-card {
-    @apply transition duration-200 hover:-translate-y-0.5 hover:border-navy;
+    @apply overflow-hidden rounded-xl border-slate-200/90 transition duration-200 hover:-translate-y-0.5 hover:border-slate-300;
   }
 
   /* Orange buttons always carry navy text (7.24:1). */
@@ -106,7 +115,7 @@
   }
 
   .field {
-    @apply block w-full border border-line-strong bg-white px-3 py-2.5 text-[15px] text-navy placeholder:text-steel/70 focus:border-navy focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-signal aria-[invalid=true]:border-red-600;
+    @apply block w-full rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-[15px] text-navy placeholder:text-steel/70 focus:border-navy focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-signal aria-[invalid=true]:border-red-600;
   }
 
   .label {
@@ -134,7 +143,7 @@
   }
 
   .prose-cms {
-    @apply max-w-none space-y-4 text-[15px] leading-relaxed text-slate;
+    @apply max-w-none space-y-4 text-lg font-medium leading-relaxed text-navy;
   }
 
   .prose-cms h2 {
@@ -460,32 +469,16 @@
 
   .hmx-card {
     position: relative;
+    box-shadow: 0 1px 3px rgb(10 66 34 / 0.06);
     transition:
-      transform 0.32s cubic-bezier(0.2, 0.75, 0.2, 1),
+      transform 0.25s cubic-bezier(0.2, 0.75, 0.2, 1),
       border-color 0.25s ease,
-      box-shadow 0.32s cubic-bezier(0.2, 0.75, 0.2, 1);
-  }
-
-  .hmx-card::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 3px;
-    background-color: var(--color-signal);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.32s cubic-bezier(0.2, 0.75, 0.2, 1);
+      box-shadow 0.25s cubic-bezier(0.2, 0.75, 0.2, 1);
   }
 
   .hmx-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--color-navy);
-    box-shadow: 0 14px 28px -12px rgb(11 31 58 / 0.22);
-  }
-
-  .hmx-card:hover::after {
-    transform: scaleX(1);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgb(10 66 34 / 0.12);
   }
 
   .hmx-card img {
@@ -553,7 +546,11 @@
 
 /* ───────────────────────── Complete Dark Mode Template (html.dark) ───────────────────────── */
 html.dark body {
-  background-color: #071322;
+  background-color: #051d10;
+  color: #cbd5e1;
+}
+
+html.dark .prose-cms {
   color: #cbd5e1;
 }
 
@@ -567,15 +564,15 @@ html.dark .hmx-logo-dark {
 
 html.dark header.bg-white,
 html.dark .bg-white {
-  background-color: #0b1b30;
+  background-color: #082917;
 }
 
 html.dark .bg-mist {
-  background-color: #071322;
+  background-color: #051d10;
 }
 
 html.dark .bg-line {
-  background-color: #1e293b;
+  background-color: #1a452b;
 }
 
 html.dark h1,
@@ -584,6 +581,10 @@ html.dark h3,
 html.dark h4,
 html.dark .text-navy {
   color: #f8fafc;
+}
+
+html.dark .text-navy\/85 {
+  color: #cbd5e1;
 }
 
 html.dark .bg-navy .text-white,
@@ -614,11 +615,11 @@ html.dark .border-hull {
 
 html.dark .border-line,
 html.dark .divide-line > :not(:first-child) {
-  border-color: #1e293b;
+  border-color: #1a452b;
 }
 
 html.dark .border-line-strong {
-  border-color: #334155;
+  border-color: #285c3d;
 }
 
 html.dark .hover\:border-navy:hover {
@@ -628,12 +629,12 @@ html.dark .hover\:border-navy:hover {
 html.dark .hover\:bg-mist:hover,
 html.dark .hover\:bg-mist\/50:hover,
 html.dark .hover\:bg-mist\/70:hover {
-  background-color: #11243d;
+  background-color: #0c381f;
 }
 
 html.dark .field {
-  background-color: #071322;
-  border-color: #334155;
+  background-color: #051d10;
+  border-color: #285c3d;
   color: #f8fafc;
 }
 
@@ -643,23 +644,23 @@ html.dark .field::placeholder {
 
 html.dark .btn-signal,
 html.dark .bg-signal.text-navy {
-  color: #0b1f3a;
+  color: #0a4222;
 }
 
 html.dark .btn-navy {
-  background-color: #162b47;
-  border-color: #334155;
+  background-color: #0e4a27;
+  border-color: #285c3d;
   color: #f8fafc;
 }
 
 html.dark .btn-navy:hover {
-  background-color: #1e3a5f;
+  background-color: #146335;
   border-color: #ed9936;
 }
 
 html.dark .btn-outline {
-  background-color: #0b1b30;
-  border-color: #334155;
+  background-color: #082917;
+  border-color: #285c3d;
   color: #f8fafc;
 }
 
@@ -671,10 +672,10 @@ html.dark .spec-table th,
 html.dark .spec-table td,
 html.dark .prose-cms th,
 html.dark .prose-cms td {
-  border-color: #1e293b;
+  border-color: #1a452b;
 }
 
 html.dark #mobile-nav {
-  background-color: #071322;
-  border-color: #1e293b;
+  background-color: #051d10;
+  border-color: #1a452b;
 }
