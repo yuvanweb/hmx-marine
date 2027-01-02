@@ -45,9 +45,9 @@ function InteractiveCard({ title, body, note, imageSrc }: CardProps) {
         }`}
       >
         <h2 className="text-2xl sm:text-3xl">{title}</h2>
-        <p className="mt-4 text-base font-medium leading-relaxed text-navy sm:text-lg">{body}</p>
+        <p className="mt-4 text-justify text-base font-medium leading-relaxed text-navy sm:text-lg">{body}</p>
         {note && (
-          <p className="mt-4 border-t border-line pt-4 text-sm font-medium leading-relaxed text-navy/85 sm:text-base">
+          <p className="mt-4 border-t border-line pt-4 text-justify text-sm font-medium leading-relaxed text-navy/85 sm:text-base">
             {note}
           </p>
         )}

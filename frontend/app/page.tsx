@@ -6,9 +6,9 @@ import { ArrowRightIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 import { HomeScrollHero } from "@/components/home-scroll-hero";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { getPage, getSite } from "@/lib/api";
-import { EXCLUDED_SERVICE_SLUGS, section, telHref, text, whatsappUrl } from "@/lib/content";
+import { section, telHref, text, whatsappUrl } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
-import { divisionImage, serviceImage } from "@/lib/topic-images";
+import { divisionImage } from "@/lib/topic-images";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("home");
@@ -22,7 +22,6 @@ export default async function HomePage() {
   const wa = s.whatsapp_enabled ? s.whatsapp_phone_number : null;
 
   const divisions = related.divisions ?? [];
-  const services = (related.featured_services ?? []).filter((svc) => !EXCLUDED_SERVICE_SLUGS.has(svc.slug));
 
   return (
     <>
@@ -91,49 +90,6 @@ export default async function HomePage() {
                     </div>
                   </Link>
                 </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {services.length > 0 && (
-        <section aria-labelledby="featured-title" className="border-t border-line bg-mist">
-          <div className="wrap py-16 lg:py-20">
-            <SectionHeading
-              id="featured-title"
-              eyebrow="Scope & Execution"
-              title={text(section(sec, "featured"), "title", "Detailed Service Capabilities")}
-              action={
-                <Link href="/services" className="btn btn-outline">
-                  View all services <ArrowRightIcon size={18} />
-                </Link>
-              }
-            />
-            <ul data-reveal-stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((svc) => {
-                const baseHref = "/services";
-                const svcImg = svc.hero ?? serviceImage(svc);
-                return (
-                  <li key={svc.slug} className="hmx-card group flex flex-col border border-line bg-white">
-                    <Link href={`${baseHref}#${svc.slug}`} className="relative aspect-[16/9] overflow-hidden border-b border-line bg-navy-deep">
-                      <CmsImage
-                        image={svcImg}
-                        fill
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </Link>
-                    <div className="flex flex-1 flex-col p-5">
-                      <p className="eyebrow">{svc.system_group ?? svc.division?.name}</p>
-                      <h3 className="mt-2 text-xl">
-                        <Link href={`${baseHref}#${svc.slug}`} className="hover:text-ink">
-                          {svc.name}
-                        </Link>
-                      </h3>
-                    </div>
-                  </li>
                 );
               })}
             </ul>
