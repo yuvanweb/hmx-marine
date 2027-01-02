@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { CtaBand, JsonLd, SectionHeading, WorkflowSteps } from "@/components/blocks";
+import { CtaBand, JsonLd, WorkflowSteps } from "@/components/blocks";
 import { CmsImage } from "@/components/cms-image";
 import { Gallery } from "@/components/gallery";
 import { CompassRose } from "@/components/graphics";
 import { MarineBackdrop } from "@/components/marine-backdrop";
 import { PageHero } from "@/components/page-hero";
-import { TeamShowcase } from "@/components/team-showcase";
 import { VisionMissionCards } from "@/components/vision-mission-cards";
 import { getPage, getSite } from "@/lib/api";
 import { section, text } from "@/lib/content";
@@ -15,51 +14,6 @@ import { pageBackground, SECTION_IMAGES } from "@/lib/topic-images";
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("about");
 }
-
-const TEAM_MEMBERS = [
-  {
-    name: "Capt. Rajesh Nair",
-    designation: "Managing Director & Principal Consultant",
-    degree: "M.Sc. Maritime Operations · Master Mariner (FG)",
-    photo: "/images/team/member-1.svg",
-  },
-  {
-    name: "Arvind Krishnan",
-    designation: "Head of Marine Automation & PLC",
-    degree: "M.Tech. Control & Instrumentation Engineering",
-    photo: "/images/team/member-2.svg",
-  },
-  {
-    name: "Vikram Menon",
-    designation: "Chief Electrical & Switchboard Engineer",
-    degree: "B.E. Electrical & Electronics Engineering",
-    photo: "/images/team/member-3.svg",
-  },
-  {
-    name: "Faisal Al-Mansoori",
-    designation: "Lead Commissioning & Sea-Trial Engineer",
-    degree: "B.Sc. Marine Engineering · Class 1 CoC",
-    photo: "/images/team/member-4.svg",
-  },
-  {
-    name: "Suresh Babu",
-    designation: "Senior Instrumentation & Calibration Lead",
-    degree: "B.Tech. Electronics & Instrumentation",
-    photo: "/images/team/member-5.svg",
-  },
-  {
-    name: "Nadeesha Perera",
-    designation: "AI & Computer Vision Systems Lead",
-    degree: "M.Sc. Computer Science & AI Systems",
-    photo: "/images/team/member-6.svg",
-  },
-  {
-    name: "Tariq Al-Hashimi",
-    designation: "UAE Port Logistics & Operations Manager",
-    degree: "BBA Maritime Logistics & Supply Chain",
-    photo: "/images/team/member-7.svg",
-  },
-] as const;
 
 export default async function AboutPage() {
   const [{ data: page, related }, site] = await Promise.all([getPage("about"), getSite()]);
@@ -84,12 +38,12 @@ export default async function AboutPage() {
         <section aria-label="Company overview" className="bg-white">
           <div className="wrap grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:py-16">
             <div className="max-w-4xl space-y-4">
-              {page.lead && <p className="text-lg font-medium leading-relaxed text-navy">{page.lead}</p>}
+              {page.lead && <p className="text-justify text-lg font-medium leading-relaxed text-navy">{page.lead}</p>}
               {page.body && (
                 <div className="prose-cms text-lg font-medium leading-relaxed text-navy" dangerouslySetInnerHTML={{ __html: page.body }} />
               )}
             </div>
-            <figure className="relative aspect-[4/3] overflow-hidden border border-line-strong bg-navy-deep">
+            <figure className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line-strong bg-navy-deep shadow-sm">
               <CmsImage
                 image={page.section_images?.overview ?? SECTION_IMAGES.aboutOverview}
                 fill
@@ -117,19 +71,6 @@ export default async function AboutPage() {
       <div className="border-t border-line">
         <WorkflowSteps steps={related.workflow ?? []} title="Execution Workflow" />
       </div>
-
-      <section aria-labelledby="our-team-title" className="border-t border-line bg-mist">
-        <div className="wrap py-16 lg:py-20">
-          <SectionHeading
-            id="our-team-title"
-            eyebrow="Leadership & Engineers"
-            title="Our Team"
-            text="Marine engineers, automation specialists, and field commissioning leads supporting vessels and industrial operations worldwide."
-          />
-
-          <TeamShowcase members={TEAM_MEMBERS} />
-        </div>
-      </section>
 
       {page.gallery.length > 0 && (
         <section aria-label="Gallery" className="border-t border-line bg-mist">
