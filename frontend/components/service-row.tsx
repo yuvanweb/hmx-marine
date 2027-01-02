@@ -37,7 +37,7 @@ export function ServiceRow({
           : "lg:grid-cols-[15rem_minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center"
       }`}
     >
-      <figure className="relative aspect-[16/10] w-full max-w-sm overflow-hidden border border-line bg-navy-deep lg:max-w-none">
+      <figure className="relative aspect-[16/10] w-full max-w-sm overflow-hidden rounded-xl border border-line bg-navy-deep lg:max-w-none">
         <CmsImage
           image={primaryPhoto}
           fill
@@ -49,8 +49,8 @@ export function ServiceRow({
 
       <div>
         <h3 className="text-xl leading-snug">{service.name}</h3>
-        {service.headline && <p className="mt-1 font-medium text-navy">{service.headline}</p>}
-        {showSummary && service.summary && <p className="mt-2 text-sm text-steel">{service.summary}</p>}
+        {service.headline && <p className="mt-1 text-justify font-medium text-navy">{service.headline}</p>}
+        {showSummary && service.summary && <p className="mt-2 text-justify text-sm text-steel">{service.summary}</p>}
         {service.standards.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Applicable frameworks">
             {service.standards.map((code) => (

@@ -146,6 +146,11 @@
     @apply max-w-none space-y-4 text-lg font-medium leading-relaxed text-navy;
   }
 
+  .prose-cms p {
+    @apply text-justify;
+    text-justify: inter-word;
+  }
+
   .prose-cms h2 {
     @apply pt-2 text-2xl;
   }
